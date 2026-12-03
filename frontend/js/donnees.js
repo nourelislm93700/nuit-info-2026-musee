@@ -8,8 +8,8 @@
 const TRADUCTIONS_DONNEES = {
   fr: { os_donnees: "Capteurs_reels.exe", don_titre: "Données réelles, en direct", don_desc: "Ces informations viennent de vraies API publiques. Chaque bloc indique sa source et l'heure de récupération.", don_iss: "Station spatiale internationale, en direct", don_lat: "Latitude", don_lon: "Longitude", don_alt: "Altitude", don_vit: "Vitesse", don_internet: "Part de l'humanité connectée à Internet", don_jour: "Ce jour-là", don_source: "Source", don_maj: "récupéré à", don_charge: "Connexion au satellite…", don_erreur: "Signal perdu.", don_reessayer: "Réessayer", src_btn: "📡 Source réelle", src_ouvrir: "Lire l'article", src_masquer: "Masquer" },
   en: { os_donnees: "Real_sensors.exe", don_titre: "Real data, live", don_desc: "This information comes from real public APIs. Each block shows its source and when it was fetched.", don_iss: "International Space Station, live", don_lat: "Latitude", don_lon: "Longitude", don_alt: "Altitude", don_vit: "Speed", don_internet: "Share of humanity using the Internet", don_jour: "On this day", don_source: "Source", don_maj: "fetched at", don_charge: "Connecting to satellite…", don_erreur: "Signal lost.", don_reessayer: "Retry", src_btn: "📡 Real source", src_ouvrir: "Read the article", src_masquer: "Hide" },
-  ar: { os_donnees: "Real_sensors.exe", don_titre: "بيانات حقيقية مباشرة", don_desc: "تأتي هذه المعلومات من واجهات برمجة عامة حقيقية. يذكر كل قسم مصدره ووقت جلبه.", don_iss: "محطة الفضاء الدولية، مباشرة", don_lat: "خط العرض", don_lon: "خط الطول", don_alt: "الارتفاع", don_vit: "السرعة", don_internet: "نسبة البشر المتصلين بالإنترنت", don_jour: "في مثل هذا اليوم", don_source: "المصدر", don_maj: "جُلب في", don_charge: "جارٍ الاتصال بالقمر الصناعي…", don_erreur: "انقطعت الإشارة.", don_reessayer: "إعادة المحاولة", src_btn: "📡 المصدر الحقيقي", src_ouvrir: "اقرأ المقال", src_masquer: "إخفاء" },
-  zh: { os_donnees: "Real_sensors.exe", don_titre: "真实数据，实时更新", don_desc: "这些信息来自真实的公共 API。每个模块都标明来源和获取时间。", don_iss: "国际空间站，实时位置", don_lat: "纬度", don_lon: "经度", don_alt: "高度", don_vit: "速度", don_internet: "使用互联网的人口比例", don_jour: "历史上的今天", don_source: "来源", don_maj: "获取于", don_charge: "正在连接卫星…", don_erreur: "信号丢失。", don_reessayer: "重试", src_btn: "📡 真实来源", src_ouvrir: "阅读条目", src_masquer: "隐藏" },
+  ar: { os_donnees: "مستشعرات_حقيقية.exe", don_titre: "بيانات حقيقية مباشرة", don_desc: "تأتي هذه المعلومات من واجهات برمجة عامة حقيقية. يذكر كل قسم مصدره ووقت جلبه.", don_iss: "محطة الفضاء الدولية، مباشرة", don_lat: "خط العرض", don_lon: "خط الطول", don_alt: "الارتفاع", don_vit: "السرعة", don_internet: "نسبة البشر المتصلين بالإنترنت", don_jour: "في مثل هذا اليوم", don_source: "المصدر", don_maj: "جُلب في", don_charge: "جارٍ الاتصال بالقمر الصناعي…", don_erreur: "انقطعت الإشارة.", don_reessayer: "إعادة المحاولة", src_btn: "📡 المصدر الحقيقي", src_ouvrir: "اقرأ المقال", src_masquer: "إخفاء" },
+  zh: { os_donnees: "真实传感器.exe", don_titre: "真实数据，实时更新", don_desc: "这些信息来自真实的公共 API。每个模块都标明来源和获取时间。", don_iss: "国际空间站，实时位置", don_lat: "纬度", don_lon: "经度", don_alt: "高度", don_vit: "速度", don_internet: "使用互联网的人口比例", don_jour: "历史上的今天", don_source: "来源", don_maj: "获取于", don_charge: "正在连接卫星…", don_erreur: "信号丢失。", don_reessayer: "重试", src_btn: "📡 真实来源", src_ouvrir: "阅读条目", src_masquer: "隐藏" },
   es: { os_donnees: "Sensores_reales.exe", don_titre: "Datos reales, en directo", don_desc: "Esta información viene de API públicas reales. Cada bloque indica su fuente y la hora de obtención.", don_iss: "Estación Espacial Internacional, en directo", don_lat: "Latitud", don_lon: "Longitud", don_alt: "Altitud", don_vit: "Velocidad", don_internet: "Parte de la humanidad conectada a Internet", don_jour: "Tal día como hoy", don_source: "Fuente", don_maj: "obtenido a las", don_charge: "Conectando con el satélite…", don_erreur: "Señal perdida.", don_reessayer: "Reintentar", src_btn: "📡 Fuente real", src_ouvrir: "Leer el artículo", src_masquer: "Ocultar" },
   it: { os_donnees: "Sensori_reali.exe", don_titre: "Dati reali, in diretta", don_desc: "Queste informazioni provengono da vere API pubbliche. Ogni blocco indica la fonte e l'ora di recupero.", don_iss: "Stazione Spaziale Internazionale, in diretta", don_lat: "Latitudine", don_lon: "Longitudine", don_alt: "Altitudine", don_vit: "Velocità", don_internet: "Quota dell'umanità connessa a Internet", don_jour: "Accadde oggi", don_source: "Fonte", don_maj: "recuperato alle", don_charge: "Connessione al satellite…", don_erreur: "Segnale perso.", don_reessayer: "Riprova", src_btn: "📡 Fonte reale", src_ouvrir: "Leggi la voce", src_masquer: "Nascondi" },
   pt: { os_donnees: "Sensores_reais.exe", don_titre: "Dados reais, ao vivo", don_desc: "Estas informações vêm de APIs públicas reais. Cada bloco indica a fonte e a hora em que foi obtido.", don_iss: "Estação Espacial Internacional, ao vivo", don_lat: "Latitude", don_lon: "Longitude", don_alt: "Altitude", don_vit: "Velocidade", don_internet: "Parcela da humanidade conectada à Internet", don_jour: "Neste dia", don_source: "Fonte", don_maj: "obtido às", don_charge: "Conectando ao satélite…", don_erreur: "Sinal perdido.", don_reessayer: "Tentar de novo", src_btn: "📡 Fonte real", src_ouvrir: "Ler o artigo", src_masquer: "Ocultar" },
@@ -124,9 +124,12 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DONNEES)) {
         const li = document.createElement("li");
         const page = e.pages?.[0];
         li.append(Object.assign(document.createElement("strong"), { textContent: e.year + " " }));
-        if (page?.content_urls?.desktop?.page) {
-          li.append(Object.assign(document.createElement("a"), { href: page.content_urls.desktop.page, target: "_blank", rel: "noopener", textContent: e.text }));
-        } else li.append(e.text);
+        const texte = page?.content_urls?.desktop?.page
+          ? Object.assign(document.createElement("a"), { href: page.content_urls.desktop.page, target: "_blank", rel: "noopener", textContent: e.text })
+          : Object.assign(document.createElement("span"), { textContent: e.text });
+        li.append(texte);
+        // Flux indisponible dans la langue choisie : on traduit l'anglais par API
+        if (r.l !== langue()) window.traduireApi?.(e.text, r.l, langue()).then((tr) => { if (tr) texte.textContent = tr + " ⇄"; });
         return li;
       }));
       provenance($("#jour-prov"), `${r.l}.wikipedia.org`, `https://${r.l}.wikipedia.org/`, r.quand);
@@ -171,6 +174,8 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DONNEES)) {
       const r = await resume(b.dataset.source);
       const p = document.createElement("p");
       p.textContent = r.texte.length > 420 ? r.texte.slice(0, 420).replace(/\s\S*$/, "") + "…" : r.texte;
+      // Pas d'article dans la langue choisie : traduction de l'anglais par API
+      if (r.site !== langue()) window.traduireApi?.(p.textContent, r.site, langue()).then((tr) => { if (tr) p.textContent = tr + " ⇄"; });
       const prov = document.createElement("small");
       provenance(prov, `${r.site}.wikipedia.org`, r.url, r.quand);
       boite.replaceChildren(p, prov);

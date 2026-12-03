@@ -107,14 +107,17 @@
     const f = $("#modele-erreur").content.firstElementChild.cloneNode(true);
     $$("[data-i18n]", f).forEach((el) => { el.textContent = window.t(el.dataset.i18n); });
     $$("[data-i18n-aria]", f).forEach((el) => el.setAttribute("aria-label", window.t(el.dataset.i18nAria)));
-    $(".erreur-message", f).textContent = window.t(cle || MESSAGES[nbErreurs++ % MESSAGES.length]);
+    const msg = $(".erreur-message", f);
+    msg.dataset.i18n = cle || MESSAGES[nbErreurs++ % MESSAGES.length];
+    msg.textContent = window.t(msg.dataset.i18n);
     const decal = (nbErreurs % 4) * 24;
     f.style.setProperty("--x", `calc(50% - 200px + ${decal}px)`);
     f.style.setProperty("--y", `calc(30% + ${decal}px)`);
     f.querySelectorAll("[data-fermer]").forEach((b) => b.addEventListener("click", () => f.remove()));
     $("[data-reessayer]", f).addEventListener("click", () => {
       f.classList.remove("tremble"); void f.offsetWidth; f.classList.add("tremble");
-      $(".erreur-message", f).textContent = window.t(MESSAGES[nbErreurs++ % MESSAGES.length]);
+      msg.dataset.i18n = MESSAGES[nbErreurs++ % MESSAGES.length];
+      msg.textContent = window.t(msg.dataset.i18n);
     });
     if (!petitEcran()) rendreDeplacable(f);
     $("#bureau").append(f);

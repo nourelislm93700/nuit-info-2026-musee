@@ -22,7 +22,7 @@ const TRADUCTIONS_SMARTPHONE = {
     "tel_voir": "▶ Watch the animation"
   },
   "ar": {
-    "os_smartphone": "Smartphone_2007",
+    "os_smartphone": "الهاتف_الذكي_2007",
     "tel_titre": "2007: الهاتف الذكي باللمس",
     "tel_e1": "شاشة واحدة. لا لوحة مفاتيح بعد اليوم.",
     "tel_e2": "زر واحد. كل شيء بلمسة إصبع.",
@@ -32,7 +32,7 @@ const TRADUCTIONS_SMARTPHONE = {
     "tel_voir": "▶ شاهد الرسوم المتحركة"
   },
   "zh": {
-    "os_smartphone": "Smartphone_2007",
+    "os_smartphone": "智能手机_2007",
     "tel_titre": "2007：触屏智能手机",
     "tel_e1": "一块屏幕。不再需要键盘。",
     "tel_e2": "只有一个按钮。一切尽在指尖。",

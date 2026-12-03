@@ -88,9 +88,10 @@ function afficherSalle(conteneur, oeuvres, tous, allerA) {
       creer("div", { class: "cartel-corps" }, [
         o.epoque === "futur" ? creer("span", { class: "etiquette", text: t("imaginee") }) : null,
         creer("h3", { text: tTitre(o) }),
-        creer("p", { text: o.texte }),
+        (() => { const p = creer("p", { text: tTexte(o) }); window.traduireOeuvre?.(p, o); return p; })(),
         voir,
         o.id === "smartphone" ? creer("button", { type: "button", class: "btn anim", "data-ouvrir": "smartphone", text: t("tel_voir") }) : null,
+        window.ARTICLES_REELS?.[o.id] ? creer("button", { type: "button", class: "btn source", "data-source": o.id, "aria-expanded": "false", text: t("src_btn") }) : null,
       ]),
     ]));
   }
@@ -111,7 +112,8 @@ function creerVisite(oeuvres) {
     $("#guide-arche-annee").textContent = o.annee;
     $("#guide-annee").textContent = `${t("oeuvre")} ${position + 1} · ${o.annee}`;
     $("#guide-titre").textContent = tTitre(o);
-    $("#guide-texte").textContent = o.texte;
+    $("#guide-texte").textContent = tTexte(o);
+    window.traduireOeuvre?.($("#guide-texte"), o);
     $("#guide-epoque").textContent = libelleEpoque(o.epoque);
     $("#guide-pos").textContent = `${position + 1} / ${oeuvres.length}`;
     $("#guide-barre").style.width = `${((position + 1) / oeuvres.length) * 100}%`;
