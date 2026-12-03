@@ -1,0 +1,3 @@
+# components
+
+Morceaux d'interface réutilisables : cartel d'œuvre, frise, guide de visite…
