@@ -28,11 +28,12 @@
   .pop-bas { grid-template-columns: 1fr; }
 }
 
-/* Bureau : avec 11 icônes, on les compacte quand l'écran est bas (une seule colonne, rien sous les fenêtres) */
-@media (min-width: 761px) and (max-height: 920px) {
-  .icones { gap: 2px; top: 8px; }
-  .icone { width: 104px; padding: 3px 2px; font-size: 11px; gap: 2px; }
-  .icone svg { width: 26px; height: 26px; }
+/* Bureau : avec 14 icônes, on les compacte quand l'écran est bas (une seule colonne, rien sous les fenêtres) */
+@media (min-width: 761px) and (max-height: 1000px) {
+  .icones { gap: 1px; top: 6px; }
+  .icone { width: 108px; padding: 2px; font-size: 10.5px; gap: 1px; }
+  .icone span { max-width: 104px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .icone svg { width: 24px; height: 24px; }
 }
 
 /* Fond d'écran vivant (carte des naissances et décès) + gadget compteur */

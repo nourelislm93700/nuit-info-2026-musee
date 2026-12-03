@@ -1,0 +1,21 @@
+/* Défi DocAgent : fenêtre DocAgent.exe */
+.docagent .contenu { display: grid; gap: 10px; }
+.da-entree { display: grid; gap: 6px; }
+.da-ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.da-ligne select { font: 13px var(--font-os); padding: 3px 4px; border: 1px solid #2b2d2e; background: #f4f2ea; max-width: 100%; }
+#da-texte { width: 100%; min-height: 120px; resize: vertical; font: 14px/1.5 var(--font-mono); padding: 8px; background: #f4f2ea; border: 1px solid #7d8182; box-shadow: inset 1px 1px 0 #555; color: #161616; }
+.da-confid { display: inline-flex; gap: 6px; align-items: center; }
+.da-journal { list-style: none; margin: 0; padding: 8px 10px; background: var(--ecran); color: #cfdccf; font: 12px/1.5 var(--font-mono); max-height: 150px; overflow: auto; border: 2px inset #7d8182; min-height: 3em; }
+.da-journal b { color: var(--vert); font-weight: normal; }
+.da-resultats { display: grid; gap: 10px; }
+.da-resultats h3 { font: 26px/1 var(--font-pixel); margin: 0; }
+.da-bloc { background: #f1efe7; border: 1px solid #8a8e90; padding: 8px 10px; }
+.da-bloc h4 { margin: 0 0 6px; font: bold 13px var(--font-os); }
+.da-bloc p { margin: 0; font-size: 13px; }
+.da-fautes, .da-alertes { margin: 0 0 6px; padding-inline-start: 18px; font-size: 13px; display: grid; gap: 4px; }
+.da-fautes del { color: #b0244f; }
+.da-fautes ins { color: #1f6b33; text-decoration: none; font-weight: bold; }
+.da-fautes small { color: var(--encre-douce); }
+.btn.mini { min-height: 22px; padding: 1px 8px; font-size: 11px; margin-inline-start: 6px; }
+.da-alertes li { color: #7a4e12; }
+.da-synthese, .da-json { margin: 0; white-space: pre-wrap; font: 12px/1.45 var(--font-mono); background: var(--ecran); color: #d9e6d9; padding: 8px; max-height: 220px; overflow: auto; }

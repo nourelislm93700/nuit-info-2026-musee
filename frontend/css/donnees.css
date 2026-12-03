@@ -46,3 +46,4 @@
 .source-reelle small { color: #7f9482; }
 
 @media (max-width: 760px) { .iss { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .iss-point::after { animation: none; } .iss-point { transition: none; } }
