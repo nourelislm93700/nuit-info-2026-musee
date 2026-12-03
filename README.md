@@ -20,30 +20,37 @@ frontend/              Site web (HTML / CSS / JS sans framework)
   assets/
     images/  icons/  fonts/
 
-backend/               API Node.js + Express
-  package.json
-  src/
-    server.js          Démarrage du serveur (port 3000)
-    routes/            Définition des routes /api/...
-    controllers/       Logique de chaque route
-    models/            Structure des données (Oeuvre, Salle…)
-    middlewares/       Middlewares (logs, erreurs…)
-    config/            Configuration
+backend/               API Java Spring Boot (Maven)
+  pom.xml              Dépendances et build
+  src/main/java/com/nuitinfo/musee/
+    MuseeApplication.java   Démarrage (port 8080)
+    controller/        Routes REST /api/... (OeuvreController)
+    service/           Logique métier (OeuvreService)
+    repository/        Accès aux données (OeuvreRepository)
+    model/             Objets métier (Oeuvre)
+    config/            Configuration (CORS…)
+  src/main/resources/
+    application.properties
     data/oeuvres.json  Les œuvres du musée
-  tests/               Tests
+  src/test/java/...    Tests
 
 docs/                  Sujet, défis choisis, notes d'équipe
 ```
 
 ## Lancer le projet
 
+Prérequis : **Java 17+** et **Maven** (ou IntelliJ IDEA, qui gère Maven tout seul).
+
 ```bash
 cd backend
-npm install
-npm start
+mvn spring-boot:run
 ```
 
-Puis ouvrir http://localhost:3000 (le backend sert aussi le frontend).
+Puis ouvrir http://localhost:8080 (Spring Boot sert aussi le dossier `frontend/`).
+
+API : `GET /api/oeuvres`, `GET /api/oeuvres?epoque=passe|futur`, `GET /api/oeuvres/{id}`.
+
+Avec IntelliJ : ouvrir le dossier `backend/` (il détecte `pom.xml`), puis lancer `MuseeApplication`. Dans ce cas, régler le dossier de travail sur `backend/` pour que le site soit servi.
 
 ## Palette
 
