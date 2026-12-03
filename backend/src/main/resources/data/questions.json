@@ -1,0 +1,158 @@
+[
+  {
+    "id": "smartphone-2007", "epoque": "passe", "oeuvre": "smartphone", "vrai": true,
+    "affirmation": "Le premier iPhone, qui popularise le smartphone tactile, a été présenté en 2007.",
+    "explication": "Steve Jobs le présente en janvier 2007. En quelques années, l'écran tactile remplace le clavier sur presque tous les téléphones.",
+    "indice": "Cherchez la toute première œuvre de la salle du passé."
+  },
+  {
+    "id": "higgs-2002", "epoque": "passe", "oeuvre": "higgs", "vrai": false,
+    "affirmation": "Le boson de Higgs a été découvert au CERN en 2002.",
+    "explication": "C'est le 4 juillet 2012 que les expériences ATLAS et CMS du CERN annoncent sa découverte, près de cinquante ans après sa prédiction en 1964.",
+    "indice": "Le grand collisionneur du CERN (LHC), qui l'a mis en évidence, n'a démarré qu'en 2008."
+  },
+  {
+    "id": "crispr-nobel", "epoque": "passe", "oeuvre": "crispr", "vrai": true,
+    "affirmation": "Emmanuelle Charpentier et Jennifer Doudna ont reçu le prix Nobel de chimie 2020 pour les ciseaux génétiques CRISPR.",
+    "explication": "Elles décrivent l'outil CRISPR-Cas9 en 2012 et sont récompensées huit ans plus tard, un délai très court pour un prix Nobel.",
+    "indice": "Le cartel « Les ciseaux génétiques CRISPR » de la salle du passé donne la réponse."
+  },
+  {
+    "id": "fusee-nasa", "epoque": "passe", "oeuvre": "fusee", "vrai": false,
+    "affirmation": "En 2015, c'est la NASA qui réussit la première à faire revenir se poser debout le premier étage d'une fusée orbitale.",
+    "explication": "C'est l'entreprise SpaceX, avec une fusée Falcon 9, le 21 décembre 2015. Les propulseurs de la navette spatiale de la NASA, eux, retombaient en mer sous parachute.",
+    "indice": "Ce jour-là, c'est une fusée Falcon 9 qui se pose à Cap Canaveral."
+  },
+  {
+    "id": "cop21", "epoque": "passe", "oeuvre": "accord-paris", "vrai": true,
+    "affirmation": "L'Accord de Paris sur le climat a été adopté en 2015, lors de la COP21.",
+    "explication": "Adopté le 12 décembre 2015, il engage presque tous les pays du monde à limiter le réchauffement bien en dessous de 2 °C.",
+    "indice": "COP21 signifie « 21e conférence des parties » ; elle s'est tenue au Bourget, près de Paris."
+  },
+  {
+    "id": "trou-noir-voie-lactee", "epoque": "passe", "oeuvre": "trou-noir", "vrai": false,
+    "affirmation": "La toute première image d'un trou noir, publiée en 2019, montre celui qui se trouve au centre de notre galaxie, la Voie lactée.",
+    "explication": "L'image de 2019 montre le trou noir géant de la galaxie M87, à 55 millions d'années-lumière. Celui de la Voie lactée, Sagittarius A*, n'a été photographié qu'en 2022.",
+    "indice": "Relisez le cartel « La première image d'un trou noir » : quelle galaxie y est nommée ?"
+  },
+  {
+    "id": "webb-noel", "epoque": "passe", "oeuvre": "webb", "vrai": true,
+    "affirmation": "Le télescope spatial James Webb a été lancé le jour de Noël 2021.",
+    "explication": "Il décolle le 25 décembre 2021 à bord d'une fusée Ariane 5, depuis Kourou en Guyane, et observe l'Univers dans l'infrarouge.",
+    "indice": "Le cartel du télescope James Webb mentionne un jour de fête."
+  },
+  {
+    "id": "alphafold-physique", "epoque": "passe", "oeuvre": "alphafold", "vrai": false,
+    "affirmation": "Les créateurs d'AlphaFold, l'IA qui prédit la forme des protéines, ont reçu le prix Nobel de physique 2024.",
+    "explication": "Demis Hassabis et John Jumper ont reçu le Nobel de chimie 2024, avec David Baker. Le Nobel de physique 2024 récompensait John Hopfield et Geoffrey Hinton pour les réseaux de neurones artificiels.",
+    "indice": "Les protéines sont des molécules : quelle discipline les étudie ?"
+  },
+  {
+    "id": "arnm-semaines", "epoque": "passe", "oeuvre": "arnm", "vrai": false,
+    "affirmation": "La technologie des vaccins à ARN messager a été inventée en quelques semaines, en 2020.",
+    "explication": "Les vaccins ont été conçus très vite en 2020, mais la technologie était le fruit de décennies de recherche, notamment celles de Katalin Karikó et Drew Weissman.",
+    "indice": "Le cartel des vaccins à ARN messager parle de « décennies »."
+  },
+  {
+    "id": "kariko-nobel", "epoque": "passe", "oeuvre": "arnm", "vrai": true,
+    "affirmation": "Katalin Karikó et Drew Weissman ont reçu le prix Nobel de médecine 2023 pour leurs travaux sur l'ARN messager.",
+    "explication": "Leurs découvertes, publiées à partir de 2005, ont rendu l'ARN messager utilisable dans des vaccins sans déclencher d'inflammation excessive.",
+    "indice": "Ce prix est arrivé trois ans après le début de la vaccination contre le Covid-19."
+  },
+  {
+    "id": "nif-2022", "epoque": "passe", "oeuvre": "fusion-nif", "vrai": true,
+    "affirmation": "En 2022, aux États-Unis, une expérience de fusion nucléaire a libéré plus d'énergie que celle apportée par les lasers à la cible.",
+    "explication": "Le 5 décembre 2022, au National Ignition Facility, 2,05 mégajoules de laser ont produit environ 3,15 mégajoules d'énergie de fusion.",
+    "indice": "C'est la dernière œuvre de la salle du passé."
+  },
+  {
+    "id": "fusion-electricite-2022", "epoque": "passe", "oeuvre": "fusion-reseau", "vrai": false,
+    "affirmation": "Dès 2022, une centrale à fusion nucléaire alimentait des foyers en électricité.",
+    "explication": "En 2022, la fusion n'a fonctionné que le temps d'une expérience de laboratoire, sans produire d'électricité. Dans nos souvenirs de 2046, la première centrale à fusion reliée au réseau date de 2035.",
+    "indice": "Comparez la salle du passé et la salle du futur : la fusion apparaît dans les deux."
+  },
+  {
+    "id": "ingenuity", "epoque": "passe", "oeuvre": null, "vrai": true,
+    "affirmation": "En 2021, le petit hélicoptère Ingenuity a réalisé le premier vol motorisé sur une autre planète : Mars.",
+    "explication": "Arrivé avec le rover Perseverance, il décolle le 19 avril 2021. Prévu pour 5 vols, il en fera 72.",
+    "indice": "L'atmosphère de Mars est très fine, mais elle existe."
+  },
+  {
+    "id": "philae", "epoque": "passe", "oeuvre": null, "vrai": true,
+    "affirmation": "En 2014, la mission européenne Rosetta a posé un petit robot, Philae, sur une comète.",
+    "explication": "Le 12 novembre 2014, après dix ans de voyage, Philae se pose sur la comète 67P/Tchourioumov-Guérassimenko. Une première dans l'histoire.",
+    "indice": "Le robot porte le nom d'une île du Nil, comme la pierre de Rosette a donné son nom à la sonde."
+  },
+  {
+    "id": "ondes-hubble", "epoque": "passe", "oeuvre": null, "vrai": false,
+    "affirmation": "Les ondes gravitationnelles ont été détectées pour la première fois en 2015 par le télescope spatial Hubble.",
+    "explication": "La détection du 14 septembre 2015 revient aux deux détecteurs LIGO, aux États-Unis : des instruments au sol qui mesurent des variations de longueur infimes, pas un télescope. Prix Nobel de physique 2017.",
+    "indice": "Ces ondes ne sont pas de la lumière : un télescope ne peut pas les voir."
+  },
+  {
+    "id": "paludisme-2021", "epoque": "passe", "oeuvre": null, "vrai": true,
+    "affirmation": "L'Organisation mondiale de la santé a recommandé un premier vaccin contre le paludisme en 2021.",
+    "explication": "En octobre 2021, l'OMS recommande le vaccin RTS,S pour les enfants des régions touchées. Un second vaccin, R21, suit en 2023.",
+    "indice": "Ce vaccin a été recommandé pendant la pandémie de Covid-19."
+  },
+  {
+    "id": "face-cachee-apollo", "epoque": "passe", "oeuvre": null, "vrai": false,
+    "affirmation": "Les astronautes d'Apollo 11 se sont posés sur la face cachée de la Lune.",
+    "explication": "Toutes les missions Apollo se sont posées sur la face visible. Le premier engin posé sur la face cachée est la sonde chinoise Chang'e 4, le 3 janvier 2019.",
+    "indice": "Depuis la face cachée, impossible de parler directement avec la Terre."
+  },
+  {
+    "id": "genome-sans-trou", "epoque": "passe", "oeuvre": null, "vrai": true,
+    "affirmation": "Le premier génome humain « sans trou » n'a été publié qu'en 2022, près de vingt ans après la fin du projet Génome humain.",
+    "explication": "En 2003, environ 8 % du génome restait illisible. Le consortium Telomere-to-Telomere publie en 2022 une séquence complète (le chromosome Y suivra en 2023).",
+    "indice": "Certaines régions très répétitives de l'ADN ne pouvaient pas être lues avec les machines des années 2000."
+  },
+  {
+    "id": "malala", "epoque": "passe", "oeuvre": null, "vrai": true,
+    "affirmation": "En 2014, Malala Yousafzai est devenue, à 17 ans, la plus jeune lauréate de l'histoire du prix Nobel de la paix.",
+    "explication": "Elle partage ce prix avec Kailash Satyarthi, pour leur combat pour le droit des enfants à l'éducation.",
+    "indice": "Elle militait pour l'école des filles au Pakistan."
+  },
+  {
+    "id": "ia-echecs-2016", "epoque": "passe", "oeuvre": null, "vrai": false,
+    "affirmation": "En 2016, une IA a battu pour la première fois un champion du monde aux échecs.",
+    "explication": "C'était en 1997 : Deep Blue, d'IBM, bat Garry Kasparov. En 2016, c'est au jeu de go qu'AlphaGo bat Lee Sedol, l'un des meilleurs joueurs du monde.",
+    "indice": "Le jeu concerné en 2016 se joue avec des pierres noires et blanches."
+  },
+  {
+    "id": "traducteur-2029", "epoque": "futur", "oeuvre": "traducteur", "vrai": true,
+    "affirmation": "D'après nos souvenirs de 2046, le traducteur universel hors ligne apparaît en 2029.",
+    "explication": "Une petite IA frugale traduit toutes les langues sans connexion : plus personne n'est exclu d'une conversation, d'un soin ou d'un cours à cause de sa langue.",
+    "indice": "C'est la toute première œuvre de la salle du futur."
+  },
+  {
+    "id": "fusion-2041", "epoque": "futur", "oeuvre": "fusion-reseau", "vrai": false,
+    "affirmation": "D'après la salle du futur, la première centrale à fusion reliée au réseau électrique date de 2041.",
+    "explication": "Nos souvenirs la placent en 2035. En 2041, ce sont les villes-forêts qui entrent au musée.",
+    "indice": "Elle se trouve au milieu de la salle du futur."
+  },
+  {
+    "id": "reparation-20ans", "epoque": "futur", "oeuvre": "reparation", "vrai": true,
+    "affirmation": "Selon le musée, grâce au droit universel à la réparation, un téléphone dure vingt ans.",
+    "explication": "En 2032, tous les objets sont vendus avec leurs plans et leurs pièces ; les ateliers de quartier remplacent les décharges.",
+    "indice": "Relisez le cartel de 2032 dans la salle du futur."
+  },
+  {
+    "id": "grippe-annuelle", "epoque": "futur", "oeuvre": "vaccin-grippe", "vrai": false,
+    "affirmation": "Selon le musée, le vaccin universel contre la grippe de 2038 demande encore une injection chaque année.",
+    "explication": "Une seule injection protège contre toutes les grippes, présentes et futures : c'est ce qui le rend « universel ».",
+    "indice": "Le mot « universel » est un bon indice."
+  },
+  {
+    "id": "villes-voitures", "epoque": "futur", "oeuvre": "villes-forets", "vrai": false,
+    "affirmation": "D'après la salle du futur, dans les villes-forêts de 2041, les rues sont réservées aux voitures autonomes.",
+    "explication": "Les rues sont libérées des voitures individuelles et deviennent des forêts qui rafraîchissent la ville et se parcourent à pied.",
+    "indice": "Le cartel parle de rues « libérées »."
+  },
+  {
+    "id": "baleines", "epoque": "futur", "oeuvre": "ocean", "vrai": true,
+    "affirmation": "Selon le musée, en 2044, les baleines reviennent en nombre grâce aux aires protégées et à la fin du plastique jetable.",
+    "explication": "C'est « L'océan guéri », la dernière œuvre de la salle du futur : les grands récifs repartent eux aussi.",
+    "indice": "C'est la toute dernière œuvre du musée."
+  }
+]

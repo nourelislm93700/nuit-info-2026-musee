@@ -24,8 +24,28 @@
         <li><a href="#salle-passe">Salle du passé</a></li>
         <li><a href="#salle-futur">Salle du futur</a></li>
         <li><a href="#visite">Visite guidée</a></li>
+        <li><a href="#jeu">Le duel</a></li>
       </ul>
     </nav>
+    <div class="jetons-menu-wrapper">
+      <button type="button" class="jetons-pastille" id="jetons-pastille" aria-expanded="false" aria-controls="menu-carte-solde" aria-label="Jetons de mémoire. Ouvrir le menu du solde">
+        <svg class="jeton-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M8 18v-6a4 4 0 0 1 8 0v6Z"/></svg>
+        <span id="jetons-solde">0</span>
+        <span class="jetons-mot" aria-hidden="true">jetons</span>
+      </button>
+
+      <div class="carte-solde menu-solde" id="menu-carte-solde" hidden>
+        <p class="annee">Solde</p>
+        <p class="solde"><span id="portefeuille-solde">0</span> <span id="portefeuille-unite">jeton</span></p>
+        <dl class="compteurs">
+          <div><dt>Gagnés au total</dt><dd id="portefeuille-total">0</dd></div>
+          <div><dt>Œuvres découvertes</dt><dd id="portefeuille-oeuvres">0</dd></div>
+          <div><dt>Connaissances acquises</dt><dd id="portefeuille-savoirs">0</dd></div>
+          <div><dt>Bluffs démasqués</dt><dd id="portefeuille-bluffs">0</dd></div>
+        </dl>
+        <a href="#jetons" class="btn btn-ghost btn-petit menu-solde-lien">Badges et historique →</a>
+      </div>
+    </div>
   </header>
 
   <main id="contenu">
@@ -108,6 +128,53 @@
           <button type="button" class="btn btn-primary" id="guide-suiv">Suivant →</button>
         </div>
       </div>
+      <p class="visite-jetons small">Chaque œuvre lue dans la visite guidée vous rapporte un jeton de mémoire, et la visite complète cinq de plus.</p>
+    </section>
+
+    <!-- LE DUEL DE MNÉMO -->
+    <section id="jeu" class="section jeu" aria-labelledby="jeu-titre">
+      <div class="section-head">
+        <p class="annee">Salle 3 · Le duel</p>
+        <h2 id="jeu-titre">Le duel de MNÉMO</h2>
+        <p>MNÉMO, l'IA conservatrice du musée, connaît toutes les réponses. À chaque manche elle vous conseille… mais elle joue contre vous et garde les jetons que vous perdez. Vrai, faux, ou bluff ?</p>
+      </div>
+      <div class="duel" id="duel">
+        <noscript><p>Le duel a besoin de JavaScript.</p></noscript>
+      </div>
+    </section>
+
+    <!-- JETONS -->
+    <section id="jetons" class="section portefeuille" aria-labelledby="jetons-titre">
+      <div class="section-head">
+        <p class="annee">Vestiaire · vos jetons</p>
+        <h2 id="jetons-titre">Vos jetons de mémoire</h2>
+        <p>Chaque souvenir transmis vaut un jeton. Gagnez-en en visitant le musée et en apprenant, misez-les dans le duel contre MNÉMO. Ils restent enregistrés dans ce navigateur.</p>
+      </div>
+      <div class="portefeuille-grille">
+        <div class="carte-bareme">
+          <h3>Gagner et dépenser</h3>
+          <ul class="bareme">
+            <li><span>Lire une œuvre dans la visite guidée</span><strong>+1</strong></li>
+            <li><span>Terminer la visite guidée</span><strong>+5</strong></li>
+            <li><span>Bonne réponse dans le duel</span><strong>mise × 2</strong></li>
+            <li><span>Nouvelle connaissance (première bonne réponse à une question)</span><strong>+1</strong></li>
+            <li><span>Bluff de MNÉMO démasqué</span><strong>+1</strong></li>
+            <li><span>Victoire contre MNÉMO</span><strong>+3</strong></li>
+            <li class="depense"><span>Miser sur une manche</span><strong>−1 à −3</strong></li>
+            <li class="depense"><span>Consulter les archives pendant le duel</span><strong>−1</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="badges-tete">
+        <h3>Badges</h3>
+        <p class="annee" id="badges-compte"></p>
+      </div>
+      <ul class="badges" id="badges"></ul>
+      <details class="historique">
+        <summary>Derniers mouvements</summary>
+        <ol id="historique"></ol>
+      </details>
+      <button type="button" class="btn btn-ghost btn-petit" id="jetons-reset">Remettre mes jetons à zéro</button>
     </section>
   </main>
 
@@ -116,7 +183,14 @@
     <p class="small">Salle du passé : faits réels. Salle du futur : œuvres imaginées par l'équipe.</p>
   </footer>
 
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
   <script src="js/data.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/components/jetons.js"></script>
+  <script src="js/components/portefeuille.js"></script>
+  <script src="js/components/mnemo.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/pages/jeu.js"></script>
 </body>
 </html>
