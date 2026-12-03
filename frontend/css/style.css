@@ -1,0 +1,65 @@
+/* Musée 2046 — palette et bases (design system « Musée 2046 ») */
+:root {
+  /* Couleurs */
+  --papier: #f6f1e7;       /* fond de page */
+  --papier-2: #ebe2d0;     /* cartes, cartels, salles */
+  --encre: #1e1b2e;        /* texte principal */
+  --encre-douce: #5c566b;  /* texte secondaire */
+  --trait: #d6cbb5;        /* séparateurs (décoratif) */
+  --passe: #b8782a;        /* salles 2006–2026 : aplats, titres >= 24px */
+  --passe-texte: #8a5513;  /* liens / petits textes du passé */
+  --futur: #0b6e6c;        /* salles 2026–2046, boutons principaux */
+  --futur-clair: #d3e8e4;  /* encarts du futur */
+  --glitch: #d6336c;       /* souvenirs qui s'effacent, anomalies */
+
+  /* Typographie */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Espacements */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 32px;
+  --space-4: 64px;
+
+  /* Arrondis */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-full: 999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0 0 var(--space-2); }
+h1 { font-size: 64px; line-height: 1; letter-spacing: -0.02em; }
+h2 { font-size: 40px; line-height: 44px; }
+h3 { font-size: 28px; line-height: 34px; font-weight: 500; }
+
+a { color: var(--passe-texte); }
+:focus-visible { outline: 3px solid var(--futur); outline-offset: 2px; }
+
+.annee { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.06em; color: var(--encre-douce); }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--space-2); top: var(--space-2); background: var(--encre); color: var(--papier); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.btn { display: inline-block; padding: 12px var(--space-3); border-radius: var(--radius-full); font-weight: 600; text-decoration: none; border: 2px solid var(--futur); cursor: pointer; font: inherit; }
+.btn-primary { background: var(--futur); color: var(--papier); }
+.btn-ghost { background: transparent; color: var(--futur); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* À compléter : header, hero, frise, salles, visite guidée… */
