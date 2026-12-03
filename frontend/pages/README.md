@@ -1,0 +1,3 @@
+# pages
+
+Autres pages HTML : mentions légales, à propos, crédits…
