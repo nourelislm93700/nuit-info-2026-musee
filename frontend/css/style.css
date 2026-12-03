@@ -1,4 +1,4 @@
-/* Musée 2046 — palette et bases (design system « Musée 2046 ») */
+/* Musée 2046 — styles (palette du design system « Musée 2046 ») */
 :root {
   /* Couleurs */
   --papier: #f6f1e7;       /* fond de page */
@@ -27,10 +27,13 @@
   --radius-sm: 4px;
   --radius-md: 12px;
   --radius-full: 999px;
+
+  --largeur: 1160px;
 }
 
+/* ---------- Bases ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
   margin: 0;
   background: var(--papier);
@@ -39,27 +42,179 @@ body {
   font-size: 17px;
   line-height: 26px;
 }
-
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0 0 var(--space-2); }
-h1 { font-size: 64px; line-height: 1; letter-spacing: -0.02em; }
-h2 { font-size: 40px; line-height: 44px; }
-h3 { font-size: 28px; line-height: 34px; font-weight: 500; }
-
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0 0 var(--space-2); text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -0.02em; }
+h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.1; }
+h3 { font-size: 24px; line-height: 30px; font-weight: 500; }
+p { margin: 0 0 var(--space-2); }
 a { color: var(--passe-texte); }
-:focus-visible { outline: 3px solid var(--futur); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--futur); outline-offset: 3px; border-radius: var(--radius-sm); }
 
-.annee { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.06em; color: var(--encre-douce); }
+.annee { font-family: var(--font-mono); font-size: 14px; line-height: 20px; letter-spacing: 0.06em; color: var(--encre-douce); margin: 0 0 var(--space-1); }
+.small { font-size: 14px; line-height: 20px; }
 
-.skip { position: absolute; left: -9999px; }
-.skip:focus { left: var(--space-2); top: var(--space-2); background: var(--encre); color: var(--papier); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); }
+.skip { position: absolute; left: -9999px; top: var(--space-2); z-index: 100; }
+.skip:focus { left: var(--space-2); background: var(--encre); color: var(--papier); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.btn { display: inline-block; padding: 12px var(--space-3); border-radius: var(--radius-full); font-weight: 600; text-decoration: none; border: 2px solid var(--futur); cursor: pointer; font: inherit; }
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: 12px 28px; border-radius: var(--radius-full);
+  border: 2px solid var(--futur); font: 600 16px/24px var(--font-sans);
+  text-decoration: none; cursor: pointer; transition: background .2s, color .2s, transform .2s;
+}
+.btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--futur); color: var(--papier); }
+.btn-primary:hover { background: #095957; border-color: #095957; }
 .btn-ghost { background: transparent; color: var(--futur); }
+.btn-ghost:hover { background: var(--futur-clair); }
+.btn:disabled { opacity: .4; cursor: default; transform: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+/* ---------- En-tête ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  padding: 14px max(var(--space-3), calc((100% - var(--largeur)) / 2));
+  background: rgba(246, 241, 231, .92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--trait);
+}
+.logo { display: flex; align-items: center; gap: 10px; color: var(--encre); text-decoration: none; font: 600 22px/1 var(--font-display); }
+.logo-arche { width: 18px; height: 24px; fill: var(--futur); }
+.site-header ul { display: flex; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+.site-header nav a { color: var(--encre); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 0; border-bottom: 2px solid transparent; }
+.site-header nav a:hover { border-color: var(--passe); }
+
+/* ---------- Accueil ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-4); align-items: center;
+  max-width: var(--largeur); margin: 0 auto; padding: 88px var(--space-3) 96px;
+}
+.hero .lead { font-size: 20px; line-height: 31px; color: var(--encre-douce); max-width: 34em; margin: var(--space-3) 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.glitch-text { position: relative; color: var(--futur); white-space: nowrap; }
+.glitch-text::after {
+  content: attr(data-text); position: absolute; left: 0; top: 0; color: var(--glitch);
+  clip-path: inset(0 0 100% 0); animation: glitch 6s steps(1) infinite;
+}
+@keyframes glitch {
+  0%, 92%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  93% { clip-path: inset(20% 0 55% 0); transform: translate(-3px, 1px); }
+  95% { clip-path: inset(60% 0 10% 0); transform: translate(3px, -1px); }
+  97% { clip-path: inset(40% 0 35% 0); transform: translate(-2px, 0); }
 }
 
-/* À compléter : header, hero, frise, salles, visite guidée… */
+/* Composition de couleurs (bandes de la frise + arches) */
+.hero-art { position: relative; aspect-ratio: 5 / 3; border-radius: var(--radius-md); overflow: hidden; background: var(--papier-2); }
+.hero-art .band { position: absolute; top: 0; bottom: 0; }
+.band-passe { left: 0; width: 37%; background: var(--passe); }
+.band-glitch { left: 37%; width: 3.4%; top: 22% !important; bottom: 45% !important; background: var(--glitch); }
+.band-futur { left: 40.4%; width: 46.6%; background: var(--futur); }
+.band-encre { right: 0; width: 13%; background: var(--encre); }
+.hero-art .arche { position: absolute; bottom: 0; width: 10%; height: 39%; background: var(--papier-2); border-radius: 999px 999px 0 0; }
+.a1 { left: 5%; } .a2 { left: 21.7%; } .a3 { left: 43.4%; } .a4 { left: 58.4%; } .a5 { left: 73.4%; }
+.hero-art .legende { position: absolute; top: 14px; font: 500 13px/1 var(--font-mono); letter-spacing: .06em; color: var(--papier); }
+.hero-art .l-passe { left: 14px; color: var(--encre); }
+.hero-art .l-futur { left: calc(40.4% + 14px); }
+
+/* ---------- Sections ---------- */
+.section { max-width: var(--largeur); margin: 0 auto; padding: var(--space-4) var(--space-3); }
+.section-head { max-width: 720px; margin-bottom: var(--space-3); }
+.section-head p:not(.annee) { color: var(--encre-douce); font-size: 18px; line-height: 28px; }
+
+/* ---------- Frise ---------- */
+.filtres { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-3); }
+.filtre {
+  font: 600 15px/20px var(--font-sans); padding: 8px 18px; border-radius: var(--radius-full);
+  border: 1.5px solid var(--encre-douce); background: transparent; color: var(--encre); cursor: pointer;
+}
+.filtre[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: var(--papier); }
+
+.frise {
+  list-style: none; margin: 0; padding: 40px 4px 12px;
+  display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory;
+  position: relative;
+}
+.frise::before { content: ""; position: absolute; left: 0; right: 0; top: 52px; height: 2px; background: var(--trait); min-width: 100%; }
+.frise li { flex: 0 0 200px; scroll-snap-align: start; position: relative; }
+.frise li[hidden] { display: none; }
+.frise .point {
+  display: block; width: 26px; height: 26px; border-radius: 50%;
+  border: 4px solid var(--papier); background: var(--passe); position: relative; z-index: 1; margin-bottom: var(--space-2);
+  box-shadow: 0 0 0 2px var(--passe);
+}
+.frise .futur .point { background: var(--futur); box-shadow: 0 0 0 2px var(--futur); }
+.frise button {
+  all: unset; display: block; cursor: pointer; padding: var(--space-2); border-radius: var(--radius-md);
+  background: var(--papier-2); min-height: 132px; width: 100%; box-sizing: border-box; transition: background .2s, transform .2s;
+}
+.frise button:hover { transform: translateY(-3px); }
+.frise .futur button { background: var(--futur-clair); }
+.frise button:focus-visible { outline: 3px solid var(--futur); outline-offset: 3px; }
+.frise .annee { font-size: 15px; color: var(--encre); font-weight: 500; }
+.frise .titre { font: 500 18px/24px var(--font-display); }
+.frise .bascule { flex: 0 0 120px; display: flex; flex-direction: column; align-items: center; }
+.frise .bascule .point { background: var(--glitch); box-shadow: 0 0 0 2px var(--glitch); }
+.frise .bascule p { font: 500 13px/18px var(--font-mono); text-align: center; color: var(--encre-douce); }
+.frise .bascule strong { display: block; font-size: 20px; color: var(--glitch); margin-bottom: 4px; }
+
+/* ---------- Salles ---------- */
+.salle { border-top: 1px solid var(--trait); }
+.salle-passe .section-head h2 { color: var(--encre); }
+.salle-passe .section-head .annee { color: var(--passe-texte); }
+.salle-futur .section-head .annee { color: var(--futur); }
+.cartels { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--space-3) var(--space-2); }
+.cartel { display: flex; flex-direction: column; background: var(--papier-2); border-radius: var(--radius-md); overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.cartel:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -18px rgba(30, 27, 46, .45); }
+.cartel-visuel { position: relative; height: 150px; background: var(--passe); display: flex; align-items: flex-end; justify-content: center; }
+.salle-futur .cartel-visuel { background: var(--futur); }
+.cartel-visuel .arche { width: 46%; height: 78%; background: var(--papier-2); border-radius: 999px 999px 0 0; display: flex; align-items: center; justify-content: center; }
+.cartel-visuel .arche span { font: 600 30px/1 var(--font-display); color: var(--encre); letter-spacing: -0.01em; }
+.cartel-corps { padding: var(--space-2) 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.cartel-corps h3 { font-size: 21px; line-height: 27px; margin-bottom: var(--space-1); }
+.cartel-corps p { font-size: 15.5px; line-height: 24px; color: var(--encre-douce); margin-bottom: var(--space-2); }
+.cartel-corps .voir { margin-top: auto; align-self: flex-start; font: 600 14px/20px var(--font-sans); color: var(--futur); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.salle-passe .cartel-corps .voir { color: var(--passe-texte); }
+.etiquette { display: inline-block; font: 500 12px/1 var(--font-mono); letter-spacing: .06em; padding: 5px 8px; border-radius: var(--radius-sm); background: var(--futur-clair); color: var(--futur); margin-bottom: var(--space-1); }
+
+/* ---------- Visite guidée ---------- */
+.visite { padding-bottom: 96px; }
+.guide {
+  display: grid; grid-template-columns: 220px 1fr; gap: var(--space-3) var(--space-4); align-items: center;
+  background: var(--encre); color: var(--papier); border-radius: var(--radius-md); padding: var(--space-4);
+}
+.guide:focus { outline: none; }
+.guide-arche { width: 100%; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; background: var(--passe); display: flex; align-items: center; justify-content: center; transition: background .3s; }
+.guide.futur .guide-arche { background: var(--futur); }
+.guide-arche span { font: 600 44px/1 var(--font-display); color: var(--papier); }
+.guide.passe .guide-arche span { color: var(--encre); }
+.guide-corps .annee { color: #c9c2d6; }
+.guide-corps h3 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; }
+.guide-corps p { font-size: 18px; line-height: 29px; color: #e6e0d4; }
+.guide-epoque { display: inline-block; font: 500 13px/1 var(--font-mono); letter-spacing: .06em; padding: 6px 10px; border-radius: var(--radius-sm); background: rgba(246, 241, 231, .12); }
+.guide-nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); border-top: 1px solid rgba(246, 241, 231, .18); padding-top: var(--space-3); }
+.guide-nav .annee { color: #c9c2d6; margin: 0; }
+.guide .btn-ghost { color: var(--papier); border-color: var(--papier); }
+.guide .btn-ghost:hover { background: rgba(246, 241, 231, .12); }
+.guide .btn-primary { background: var(--papier); color: var(--encre); border-color: var(--papier); }
+.progression { height: 4px; background: rgba(246, 241, 231, .18); border-radius: 4px; flex: 1; max-width: 320px; overflow: hidden; }
+.progression span { display: block; height: 100%; background: var(--passe); transition: width .3s; }
+.guide.futur .progression span { background: #3fb3ae; }
+
+/* ---------- Pied de page ---------- */
+.site-footer { background: var(--papier-2); border-top: 1px solid var(--trait); padding: var(--space-3) max(var(--space-3), calc((100% - var(--largeur)) / 2)); color: var(--encre-douce); }
+.site-footer p { margin: 0 0 4px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .site-header { flex-wrap: wrap; padding: 12px var(--space-2); }
+  .site-header ul { gap: var(--space-2); flex-wrap: wrap; }
+  .hero { grid-template-columns: 1fr; padding: 48px var(--space-2) 64px; gap: var(--space-3); }
+  .section { padding: 48px var(--space-2); }
+  .guide { grid-template-columns: 1fr; padding: var(--space-3); }
+  .guide-arche { width: 140px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
