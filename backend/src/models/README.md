@@ -1,0 +1,3 @@
+# models
+
+Structure des données du musée : Oeuvre (id, annee, epoque, titre, texte), Salle…
