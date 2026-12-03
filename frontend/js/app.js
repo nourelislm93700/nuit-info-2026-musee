@@ -90,6 +90,7 @@ function afficherSalle(conteneur, oeuvres, tous, allerA) {
         creer("h3", { text: tTitre(o) }),
         creer("p", { text: o.texte }),
         voir,
+        o.id === "smartphone" ? creer("button", { type: "button", class: "btn anim", "data-ouvrir": "smartphone", text: t("tel_voir") }) : null,
       ]),
     ]));
   }
