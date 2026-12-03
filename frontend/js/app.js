@@ -1,7 +1,8 @@
 // Point d'entrée du front : frise, salles et visite guidée.
 // Les données viennent de l'API du backend (GET /api/oeuvres) ou, en secours, de js/data.js.
 
-const API_URL = "http://localhost:3000/api/oeuvres";
+// Relatif : marche quand Spring Boot sert le site (http://localhost:8080).
+const API_URL = "/api/oeuvres";
 
 async function chargerOeuvres() {
   try {
