@@ -19,7 +19,7 @@ async function chargerOeuvres() {
 }
 
 const $ = (sel) => document.querySelector(sel);
-const libelleEpoque = (e) => (e === "passe" ? "Passé réel" : "Futur vu en 2046");
+const libelleEpoque = (e) => (e === "passe" ? t("ep_passe") : t("ep_futur"));
 
 function creer(tag, attrs = {}, enfants = []) {
   const el = document.createElement(tag);
@@ -42,18 +42,23 @@ function afficherFrise(oeuvres, allerA) {
     if (!basculePlacee && o.epoque === "futur") {
       liste.append(creer("li", { class: "bascule", "data-epoque": "bascule", "aria-hidden": "true" }, [
         creer("span", { class: "point" }),
-        creer("p", {}, [creer("strong", { text: "2026" }), "Aujourd'hui"]),
+        creer("p", {}, [creer("strong", { text: "2026" }), t("aujourdhui")]),
       ]));
       basculePlacee = true;
     }
-    const bouton = creer("button", { type: "button", "aria-label": `${o.annee}, ${o.titre} : voir dans la visite guidée` }, [
+    const bouton = creer("button", { type: "button", "aria-label": `${o.annee}, ${tTitre(o)} : ${t("voir_visite")}` }, [
       creer("p", { class: "annee", text: String(o.annee) }),
-      creer("p", { class: "titre", text: o.titre }),
+      creer("p", { class: "titre", text: tTitre(o) }),
     ]);
     bouton.addEventListener("click", () => allerA(i, true));
     liste.append(creer("li", { class: o.epoque, "data-epoque": o.epoque }, [creer("span", { class: "point", "aria-hidden": "true" }), bouton]));
   });
 
+}
+
+/* ---------- Filtres de la frise (liés une seule fois) ---------- */
+function lierFiltres() {
+  const liste = $("#frise-liste");
   document.querySelectorAll(".filtre").forEach((btn) => {
     btn.addEventListener("click", () => {
       const filtre = btn.dataset.filtre;
@@ -65,7 +70,7 @@ function afficherFrise(oeuvres, allerA) {
         li.hidden = !montrer || (ep === "bascule" && filtre !== "tout");
         if (montrer && ep !== "bascule") visibles++;
       });
-      $("#frise-statut").textContent = `${visibles} œuvres affichées`;
+      $("#frise-statut").textContent = `${visibles} ${t("affichees")}`;
       liste.scrollTo({ left: 0 });
     });
   });
@@ -76,13 +81,13 @@ function afficherSalle(conteneur, oeuvres, tous, allerA) {
   conteneur.replaceChildren();
   for (const o of oeuvres) {
     const index = tous.indexOf(o);
-    const voir = creer("button", { type: "button", class: "voir", text: "Écouter le guide →" });
+    const voir = creer("button", { type: "button", class: "voir", text: t("ecouter") });
     voir.addEventListener("click", () => allerA(index, true));
     conteneur.append(creer("article", { class: "cartel" }, [
       creer("div", { class: "cartel-visuel", "aria-hidden": "true" }, [creer("div", { class: "arche" }, [creer("span", { text: String(o.annee) })])]),
       creer("div", { class: "cartel-corps" }, [
-        o.epoque === "futur" ? creer("span", { class: "etiquette", text: "Œuvre imaginée" }) : null,
-        creer("h3", { text: o.titre }),
+        o.epoque === "futur" ? creer("span", { class: "etiquette", text: t("imaginee") }) : null,
+        creer("h3", { text: tTitre(o) }),
         creer("p", { text: o.texte }),
         voir,
       ]),
@@ -103,8 +108,8 @@ function creerVisite(oeuvres) {
     guide.classList.toggle("passe", o.epoque === "passe");
     guide.classList.toggle("futur", o.epoque === "futur");
     $("#guide-arche-annee").textContent = o.annee;
-    $("#guide-annee").textContent = `Œuvre ${position + 1} · ${o.annee}`;
-    $("#guide-titre").textContent = o.titre;
+    $("#guide-annee").textContent = `${t("oeuvre")} ${position + 1} · ${o.annee}`;
+    $("#guide-titre").textContent = tTitre(o);
     $("#guide-texte").textContent = o.texte;
     $("#guide-epoque").textContent = libelleEpoque(o.epoque);
     $("#guide-pos").textContent = `${position + 1} / ${oeuvres.length}`;
@@ -112,7 +117,7 @@ function creerVisite(oeuvres) {
     prec.disabled = position === 0;
     suiv.disabled = position === oeuvres.length - 1;
     if (focus) {
-      document.getElementById("visite").scrollIntoView({ behavior: "smooth" });
+      window.ouvrirFenetre?.("visite");
       guide.focus({ preventScroll: true });
     }
   }
@@ -120,20 +125,29 @@ function creerVisite(oeuvres) {
   prec.addEventListener("click", () => afficher(position - 1));
   suiv.addEventListener("click", () => afficher(position + 1));
   guide.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") afficher(position - 1);
-    if (e.key === "ArrowRight") afficher(position + 1);
+    const rtl = document.documentElement.dir === "rtl";
+    if (e.key === "ArrowLeft") afficher(position + (rtl ? 1 : -1));
+    if (e.key === "ArrowRight") afficher(position + (rtl ? -1 : 1));
   });
 
   afficher(0);
-  return afficher;
+  return { afficher, rafraichir: () => afficher(position) };
 }
 
 /* ---------- Démarrage ---------- */
 chargerOeuvres().then((oeuvres) => {
   oeuvres = [...oeuvres].sort((a, b) => a.annee - b.annee);
   if (!oeuvres.length) return;
-  const allerA = creerVisite(oeuvres);
-  afficherFrise(oeuvres, allerA);
-  afficherSalle($("#cartels-passe"), oeuvres.filter((o) => o.epoque === "passe"), oeuvres, allerA);
-  afficherSalle($("#cartels-futur"), oeuvres.filter((o) => o.epoque === "futur"), oeuvres, allerA);
+  const visite = creerVisite(oeuvres);
+  const allerA = visite.afficher;
+  lierFiltres();
+  const rendre = () => {
+    afficherFrise(oeuvres, allerA);
+    afficherSalle($("#cartels-passe"), oeuvres.filter((o) => o.epoque === "passe"), oeuvres, allerA);
+    afficherSalle($("#cartels-futur"), oeuvres.filter((o) => o.epoque === "futur"), oeuvres, allerA);
+    document.querySelectorAll(".filtre").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtre === "tout")));
+    visite.rafraichir();
+  };
+  rendre();
+  document.addEventListener("langue", rendre);
 });
