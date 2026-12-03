@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musée 2046 — Les réussites de l'Humanité</title>
+  <meta name="description" content="Un musée en ligne des réussites de l'Humanité, de 2006 à 2046. Nuit de l'Info 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="logo" href="#accueil" aria-label="Musée 2046, accueil">
+      <svg class="logo-arche" viewBox="0 0 24 32" aria-hidden="true"><path d="M0 32V12A12 12 0 0 1 24 12V32Z"/></svg>
+      <span>Musée 2046</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#frise">La frise</a></li>
+        <li><a href="#salle-passe">Salle du passé</a></li>
+        <li><a href="#salle-futur">Salle du futur</a></li>
+        <li><a href="#visite">Visite guidée</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero">
+      <div class="hero-text">
+        <p class="annee">Journal de bord · retour de 2046</p>
+        <h1>Les réussites de l'Humanité, de 2006 à 2046</h1>
+        <p class="lead">Nous sommes allés en 2046. Là-bas, l'humanité a trouvé une façon plus intelligente de vivre. Revenus en 2026, nos souvenirs s'effacent déjà : ce musée est notre façon de les transmettre avant qu'il ne soit trop tard.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#visite">Commencer la visite</a>
+          <a class="btn btn-ghost" href="#frise">Voir la frise</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="band band-passe"></span>
+        <span class="band band-glitch"></span>
+        <span class="band band-futur"></span>
+        <span class="band band-encre"></span>
+        <span class="arche a1"></span><span class="arche a2"></span>
+        <span class="arche a3"></span><span class="arche a4"></span><span class="arche a5"></span>
+      </div>
+    </section>
+
+    <!-- FRISE -->
+    <section id="frise" class="section" aria-labelledby="frise-titre">
+      <div class="section-head">
+        <h2 id="frise-titre">La frise du temps</h2>
+        <p>Quarante ans de réussites. À gauche de 2026, ce qui a vraiment eu lieu ; à droite, ce que nous avons vu en 2046.</p>
+      </div>
+      <div class="filtres" role="group" aria-label="Filtrer la frise">
+        <button type="button" class="filtre" data-filtre="tout" aria-pressed="true">Tout</button>
+        <button type="button" class="filtre" data-filtre="passe" aria-pressed="false">Passé réel (2006–2026)</button>
+        <button type="button" class="filtre" data-filtre="futur" aria-pressed="false">Futur vu (2026–2046)</button>
+      </div>
+      <ol class="frise" id="frise-liste"></ol>
+      <p class="sr-only" aria-live="polite" id="frise-statut"></p>
+    </section>
+
+    <!-- SALLE DU PASSÉ -->
+    <section id="salle-passe" class="section salle salle-passe" aria-labelledby="passe-titre">
+      <div class="section-head">
+        <p class="annee">Salle 1 · 2006 → 2026</p>
+        <h2 id="passe-titre">Salle du passé réel</h2>
+        <p>Des découvertes et des inventions qui ont vraiment eu lieu, et qui ont rendu le futur possible.</p>
+      </div>
+      <div class="cartels" id="cartels-passe"></div>
+    </section>
+
+    <!-- SALLE DU FUTUR -->
+    <section id="salle-futur" class="section salle salle-futur" aria-labelledby="futur-titre">
+      <div class="section-head">
+        <p class="annee">Salle 2 · 2026 → 2046</p>
+        <h2 id="futur-titre">Salle du futur vu</h2>
+        <p>Ce que nous avons vu en 2046. Ces œuvres sont imaginées : à vous de les rendre réelles.</p>
+      </div>
+      <div class="cartels" id="cartels-futur"></div>
+    </section>
+
+    <!-- VISITE GUIDÉE -->
+    <section id="visite" class="section visite" aria-labelledby="visite-titre">
+      <div class="section-head">
+        <h2 id="visite-titre">Visite guidée</h2>
+        <p>Suivez le guide, œuvre par œuvre. Flèches gauche et droite du clavier pour avancer.</p>
+      </div>
+      <div class="guide" id="guide" tabindex="-1">
+        <div class="guide-arche" aria-hidden="true"></div>
+        <div class="guide-corps" aria-live="polite">
+          <p class="annee" id="guide-annee"></p>
+          <h3 id="guide-titre"></h3>
+          <p id="guide-texte"></p>
+          <p class="guide-epoque" id="guide-epoque"></p>
+        </div>
+        <div class="guide-nav">
+          <button type="button" class="btn btn-ghost" id="guide-prec">← Précédent</button>
+          <span class="annee" id="guide-pos"></span>
+          <button type="button" class="btn btn-primary" id="guide-suiv">Suivant →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Musée 2046 · Nuit de l'Info 2026, sujet 1 : le Musée des réussites de l'Humanité.</p>
+    <p class="small">Salle du passé : faits réels. Salle du futur : œuvres imaginées par l'équipe.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
