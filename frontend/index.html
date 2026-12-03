@@ -10,6 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/smartphone.css">
+  <link rel="stylesheet" href="css/donnees.css">
+  <link rel="stylesheet" href="css/population.css">
+  <link rel="stylesheet" href="css/chronologie.css">
+  <link rel="stylesheet" href="css/onboarding.css">
+  <link rel="stylesheet" href="css/glitch.css">
 </head>
 <body>
   <a class="skip" href="#fen-journal" data-i18n="skip">Aller au contenu</a>
@@ -23,7 +28,7 @@
 
   <main class="bureau" id="bureau">
     <!-- Icônes du bureau -->
-    <nav class="icones" aria-label="Bureau">
+    <nav class="icones" aria-label="Bureau" data-i18n-aria="aria_bureau">
       <button class="icone" data-ouvrir="journal" type="button">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1" width="10" height="14" fill="#e8e4d8"/><rect x="3" y="1" width="10" height="14" fill="none" stroke="#2b2d2e"/><rect x="5" y="4" width="6" height="1" fill="#4a4d4e"/><rect x="5" y="6" width="6" height="1" fill="#4a4d4e"/><rect x="5" y="8" width="4" height="1" fill="#4a4d4e"/><rect x="5" y="11" width="5" height="1" fill="#d6336c"/></svg>
         <span data-i18n="os_journal">Journal de bord</span>
@@ -48,6 +53,18 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1" width="8" height="14" fill="#1d2022"/><rect x="4" y="1" width="8" height="14" fill="none" stroke="#9aa"/><rect x="5" y="3" width="6" height="9" fill="#5fb3e8"/><rect x="6" y="4" width="1" height="1" fill="#8fd694"/><rect x="8" y="4" width="1" height="1" fill="#e0a040"/><rect x="6" y="6" width="1" height="1" fill="#d6336c"/><rect x="8" y="6" width="1" height="1" fill="#fff"/><rect x="7" y="13" width="2" height="1" fill="#777"/></svg>
         <span data-i18n="os_smartphone">Smartphone_2007</span>
       </button>
+      <button class="icone" data-ouvrir="donnees" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="7" y="7" width="2" height="8" fill="#808080"/><rect x="5" y="14" width="6" height="1" fill="#4a4d4e"/><rect x="6" y="5" width="4" height="3" fill="#cfcbc0"/><rect x="6" y="5" width="4" height="3" fill="none" stroke="#2b2d2e" stroke-width=".5"/><rect x="3" y="2" width="1" height="1" fill="#8fd694"/><rect x="2" y="3" width="1" height="3" fill="#8fd694"/><rect x="3" y="6" width="1" height="1" fill="#8fd694"/><rect x="12" y="2" width="1" height="1" fill="#8fd694"/><rect x="13" y="3" width="1" height="3" fill="#8fd694"/><rect x="12" y="6" width="1" height="1" fill="#8fd694"/><rect x="7" y="2" width="2" height="2" fill="#e0a040"/></svg>
+        <span data-i18n="os_donnees">Capteurs_reels.exe</span>
+      </button>
+      <button class="icone" data-ouvrir="population" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#0d140f"/><rect x="2" y="2" width="12" height="12" fill="none" stroke="#8fd694"/><rect x="4" y="5" width="2" height="2" fill="#8fd694"/><rect x="7" y="4" width="3" height="2" fill="#8fd694"/><rect x="5" y="9" width="2" height="3" fill="#8fd694"/><rect x="10" y="8" width="2" height="2" fill="#8fd694"/><rect x="8" y="7" width="1" height="1" fill="#d6336c"/><rect x="11" y="11" width="1" height="1" fill="#e0a040"/></svg>
+        <span data-i18n="f_population">Population_mondiale.exe</span>
+      </button>
+      <button class="icone" data-ouvrir="alertes" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L15 14 H1 Z" fill="#e0a040"/><path d="M8 1 L15 14 H1 Z" fill="none" stroke="#2b2d2e"/><rect x="7" y="5" width="2" height="5" fill="#111"/><rect x="7" y="11" width="2" height="2" fill="#111"/></svg>
+        <span data-i18n="f_alertes">Alertes_mondiales.exe</span>
+      </button>
       <button class="icone" data-ouvrir="corbeille" type="button">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="4" width="10" height="11" fill="#a9b0b2"/><rect x="3" y="4" width="10" height="11" fill="none" stroke="#2b2d2e"/><rect x="2" y="2" width="12" height="2" fill="#808080"/><rect x="6" y="6" width="1" height="7" fill="#4a4d4e"/><rect x="9" y="6" width="1" height="7" fill="#4a4d4e"/></svg>
         <span data-i18n="os_corbeille">Corbeille</span>
@@ -55,9 +72,9 @@
     </nav>
 
     <!-- Fenêtre : Journal de bord (accueil) -->
-    <section class="fenetre" id="fen-journal" data-app="journal" data-titre="Journal_2046.txt" role="dialog" aria-labelledby="titre-journal" style="--x:150px;--y:28px;--w:620px">
+    <section class="fenetre" id="fen-journal" data-app="journal" data-titre="Journal_2046.txt" data-i18n-titre="f_journal" role="dialog" aria-labelledby="titre-journal" style="--x:150px;--y:28px;--w:620px">
       <header class="barre-titre">
-        <span class="titre" id="titre-journal">Journal_2046.txt — Bloc-notes</span>
+        <span class="titre" id="titre-journal" data-i18n="f_journal_long">Journal_2046.txt — Bloc-notes</span>
         <span class="commandes">
           <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
@@ -70,7 +87,7 @@
         <div class="image-corrompue" aria-hidden="true">
           <span class="band band-passe"></span><span class="band band-glitch"></span><span class="band band-futur"></span><span class="band band-encre"></span>
           <span class="arche a1"></span><span class="arche a2"></span><span class="arche a3"></span><span class="arche a4"></span><span class="arche a5"></span>
-          <span class="legende">IMG_2046.JPG — 37 % récupéré</span>
+          <span class="legende" data-i18n="img_legende">IMG_2046.JPG — 37 % récupéré</span>
         </div>
         <div class="actions">
           <button type="button" class="btn btn-primary" data-ouvrir="visite" data-i18n="btn_visite">Commencer la visite</button>
@@ -80,9 +97,9 @@
     </section>
 
     <!-- Fenêtre : Frise -->
-    <section class="fenetre" id="fen-frise" data-app="frise" data-titre="Frise.exe" role="dialog" aria-labelledby="frise-titre" hidden style="--x:210px;--y:90px;--w:760px">
+    <section class="fenetre" id="fen-frise" data-app="frise" data-titre="Frise.exe" data-i18n-titre="f_frise" role="dialog" aria-labelledby="frise-titre" hidden style="--x:210px;--y:90px;--w:760px">
       <header class="barre-titre">
-        <span class="titre">Frise.exe</span>
+        <span class="titre" data-i18n="f_frise">Frise.exe</span>
         <span class="commandes">
           <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
@@ -91,7 +108,7 @@
       <div class="contenu">
         <h2 id="frise-titre" data-i18n="frise_titre">La frise du temps</h2>
         <p class="desc" data-i18n="frise_desc">Quarante ans de réussites.</p>
-        <div class="filtres" role="group" aria-label="Filtrer la frise">
+        <div class="filtres" role="group" aria-label="Filtrer la frise" data-i18n-aria="aria_filtres">
           <button type="button" class="filtre" data-filtre="tout" aria-pressed="true" data-i18n="filtre_tout">Tout</button>
           <button type="button" class="filtre" data-filtre="passe" aria-pressed="false" data-i18n="filtre_passe">Passé réel (2006–2026)</button>
           <button type="button" class="filtre" data-filtre="futur" aria-pressed="false" data-i18n="filtre_futur">Futur vu (2026–2046)</button>
@@ -102,15 +119,15 @@
     </section>
 
     <!-- Fenêtre : Salle du passé -->
-    <section class="fenetre explorateur" id="fen-passe" data-app="passe" data-titre="C:\Salle_passe" role="dialog" aria-labelledby="passe-titre" hidden style="--x:120px;--y:60px;--w:780px">
+    <section class="fenetre explorateur" id="fen-passe" data-app="passe" data-titre="C:\Salle_passe" data-i18n-titre="f_passe" role="dialog" aria-labelledby="passe-titre" hidden style="--x:120px;--y:60px;--w:780px">
       <header class="barre-titre">
-        <span class="titre">C:\Musee\Salle_passe</span>
+        <span class="titre" data-i18n="f_passe_long">C:\Musee\Salle_passe</span>
         <span class="commandes">
           <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="adresse" aria-hidden="true">C:\Musee\Salle_passe\ <span class="clignote">_</span></div>
+      <div class="adresse" aria-hidden="true"><span data-i18n="f_passe_long">C:\Musee\Salle_passe</span>\ <span class="clignote">_</span></div>
       <div class="contenu">
         <p class="annee" data-i18n="passe_kicker">Salle 1 · 2006 → 2026</p>
         <h2 id="passe-titre" data-i18n="passe_titre">Salle du passé réel</h2>
@@ -120,15 +137,15 @@
     </section>
 
     <!-- Fenêtre : Salle du futur -->
-    <section class="fenetre explorateur futur" id="fen-futur" data-app="futur" data-titre="C:\Salle_futur" role="dialog" aria-labelledby="futur-titre" hidden style="--x:170px;--y:80px;--w:780px">
+    <section class="fenetre explorateur futur" id="fen-futur" data-app="futur" data-titre="C:\Salle_futur" data-i18n-titre="f_futur" role="dialog" aria-labelledby="futur-titre" hidden style="--x:170px;--y:80px;--w:780px">
       <header class="barre-titre">
-        <span class="titre">C:\Musee\Salle_futur</span>
+        <span class="titre" data-i18n="f_futur_long">C:\Musee\Salle_futur</span>
         <span class="commandes">
           <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="adresse" aria-hidden="true">C:\Musee\Salle_futur\ <span class="clignote">_</span></div>
+      <div class="adresse" aria-hidden="true"><span data-i18n="f_futur_long">C:\Musee\Salle_futur</span>\ <span class="clignote">_</span></div>
       <div class="contenu">
         <p class="annee" data-i18n="futur_kicker">Salle 2 · 2026 → 2046</p>
         <h2 id="futur-titre" data-i18n="futur_titre">Salle du futur vu</h2>
@@ -138,9 +155,9 @@
     </section>
 
     <!-- Fenêtre : Visite guidée (terminal) -->
-    <section class="fenetre terminal" id="fen-visite" data-app="visite" data-titre="Visite_guidee.exe" role="dialog" aria-labelledby="visite-titre" hidden style="--x:240px;--y:110px;--w:680px">
+    <section class="fenetre terminal" id="fen-visite" data-app="visite" data-titre="Visite_guidee.exe" data-i18n-titre="f_visite" role="dialog" aria-labelledby="visite-titre" hidden style="--x:240px;--y:110px;--w:680px">
       <header class="barre-titre">
-        <span class="titre">Visite_guidee.exe</span>
+        <span class="titre" data-i18n="f_visite">Visite_guidee.exe</span>
         <span class="commandes">
           <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
@@ -168,9 +185,9 @@
     </section>
 
     <!-- Fenêtre : présentation 2007 (animation au défilement) -->
-    <section class="fenetre" id="fen-smartphone" data-app="smartphone" data-titre="Smartphone_2007.exe" role="dialog" aria-labelledby="tel-titre" hidden style="--x:330px;--y:30px;--w:560px">
+    <section class="fenetre" id="fen-smartphone" data-app="smartphone" data-titre="Smartphone_2007.exe" data-i18n-titre="f_smartphone" role="dialog" aria-labelledby="tel-titre" hidden style="--x:330px;--y:30px;--w:560px">
       <header class="barre-titre">
-        <span class="titre">Smartphone_2007.exe</span>
+        <span class="titre" data-i18n="f_smartphone">Smartphone_2007.exe</span>
         <span class="commandes">
           <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
@@ -203,7 +220,100 @@
     </section>
 
     <!-- Fenêtre : Corbeille -->
-    <section class="fenetre petite" id="fen-corbeille" data-app="corbeille" data-titre="Corbeille" role="dialog" aria-labelledby="titre-corbeille" hidden style="--x:300px;--y:160px;--w:380px">
+    <section class="fenetre donnees" id="fen-donnees" data-app="donnees" data-titre="Capteurs_reels.exe" data-i18n-titre="os_donnees" role="dialog" aria-labelledby="donnees-titre" hidden style="--x:260px;--y:40px;--w:720px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="os_donnees">Capteurs_reels.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
+        <div>
+          <h2 id="donnees-titre" data-i18n="don_titre">Données réelles, en direct</h2>
+          <p class="desc" data-i18n="don_desc">Ces informations viennent de vraies API publiques.</p>
+        </div>
+        <section class="capteur" aria-labelledby="iss-titre">
+          <h3 id="iss-titre" data-i18n="don_iss">Station spatiale internationale, en direct</h3>
+          <div class="iss">
+            <div class="carte-monde" aria-hidden="true"><span class="iss-point" id="iss-point" hidden></span></div>
+            <dl aria-live="polite">
+              <dt data-i18n="don_lat">Latitude</dt><dd id="iss-lat">…</dd>
+              <dt data-i18n="don_lon">Longitude</dt><dd id="iss-lon">…</dd>
+              <dt data-i18n="don_alt">Altitude</dt><dd id="iss-alt">…</dd>
+              <dt data-i18n="don_vit">Vitesse</dt><dd id="iss-vit">…</dd>
+            </dl>
+          </div>
+          <small class="prov" id="iss-prov" data-i18n="don_charge">Connexion au satellite…</small>
+        </section>
+        <section class="capteur" aria-labelledby="internet-titre">
+          <h3 id="internet-titre" data-i18n="don_internet">Part de l'humanité connectée à Internet</h3>
+          <ul class="internet-liste" id="internet-liste"></ul>
+          <small class="prov" id="internet-prov" data-i18n="don_charge">Connexion au satellite…</small>
+        </section>
+        <section class="capteur" aria-labelledby="jour-titre">
+          <h3 id="jour-titre"><span data-i18n="don_jour">Ce jour-là</span> · <span id="jour-date"></span></h3>
+          <ul class="jour-liste" id="jour-liste"></ul>
+          <small class="prov" id="jour-prov" data-i18n="don_charge">Connexion au satellite…</small>
+        </section>
+      </div>
+    </section>
+
+    <section class="fenetre population" id="fen-population" data-app="population" data-titre="Population_mondiale.exe" data-i18n-titre="f_population" role="dialog" aria-labelledby="pop-titre" hidden style="--x:300px;--y:24px;--w:700px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_population">Population_mondiale.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
+        <h2 id="pop-titre" data-i18n="pop_titre">Population mondiale, en direct</h2>
+        <div class="compteurs">
+          <div class="compteur vivants"><span data-i18n="pop_vivants">Humains vivants</span><strong id="pop-vivants">…</strong></div>
+          <div class="compteur nes"><span data-i18n="pop_nes">Naissances aujourd'hui</span><strong id="pop-nes">…</strong></div>
+          <div class="compteur morts"><span data-i18n="pop_morts">Décès aujourd'hui</span><strong id="pop-morts">…</strong></div>
+          <div class="compteur croit"><span data-i18n="pop_croissance">Croissance aujourd'hui</span><strong id="pop-croissance">…</strong></div>
+        </div>
+        <p class="pop-rythme" id="pop-rythme"></p>
+        <canvas class="pop-carte" id="pop-carte" aria-hidden="true"></canvas>
+        <div class="pop-bas">
+          <div>
+            <div class="pop-legende"><span class="n"><i></i><span data-i18n="pop_naissance">Naissance</span></span><span class="m"><i></i><span data-i18n="pop_deces">Décès</span></span></div>
+            <ul class="pop-flux" id="pop-flux" aria-live="off"></ul>
+          </div>
+          <p class="pop-note" id="pop-note" data-i18n="pop_charge">Recensement en cours…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fenetre alertes" id="fen-alertes" data-app="alertes" data-titre="Alertes_mondiales.exe" data-i18n-titre="f_alertes" role="dialog" aria-labelledby="ch-titre" hidden style="--x:200px;--y:36px;--w:760px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_alertes">Alertes_mondiales.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
+        <div>
+          <h2 id="ch-titre" data-i18n="ch_titre">Le fil du monde, 2006 → 2026</h2>
+          <p class="desc" data-i18n="ch_desc">Les grands tournants de l'époque.</p>
+        </div>
+        <div class="ch-controles">
+          <label><span data-i18n="ch_annee">Année</span> <select id="ch-annee"></select></label>
+          <div class="ch-cats" id="ch-cats" role="group" data-i18n-aria="aria_filtres" aria-label="Filtrer"></div>
+        </div>
+        <div class="ch-controles">
+          <button type="button" class="btn" id="ch-toggle"></button>
+          <button type="button" class="btn" id="ch-lecture"></button>
+          <button type="button" class="btn btn-primary" id="ch-rejouer" data-i18n="ch_rejouer">↻ Rejouer les alertes</button>
+        </div>
+        <ol class="ch-fil" id="ch-fil"></ol>
+      </div>
+    </section>
+
+    <section class="fenetre petite" id="fen-corbeille" data-app="corbeille" data-titre="Corbeille" data-i18n-titre="f_corbeille" role="dialog" aria-labelledby="titre-corbeille" hidden style="--x:300px;--y:160px;--w:380px">
       <header class="barre-titre">
         <span class="titre" id="titre-corbeille" data-i18n="os_corbeille">Corbeille</span>
         <span class="commandes">
@@ -213,6 +323,26 @@
       <div class="contenu"><p data-i18n="corbeille_vide">La corbeille est vide.</p></div>
     </section>
   </main>
+
+  <!-- Modèle d'alerte plein écran (js/chronologie.js) -->
+  <template id="alerte-modele">
+    <div class="alerte-ecran" role="alertdialog" aria-modal="true" aria-labelledby="al-titre">
+      <div class="al-boite">
+        <div class="al-barre"><span class="al-etiquette"></span><button type="button" class="cmd fermer al-croix">×</button></div>
+        <div class="al-grille">
+          <div>
+            <span class="al-badge"></span>
+            <p class="al-annee"></p>
+            <h2 class="al-titre" id="al-titre"></h2>
+            <p class="al-texte"></p>
+            <ul class="al-chiffres"></ul>
+            <div class="al-actions"><button type="button" class="btn btn-primary al-details"></button><button type="button" class="btn al-fermer"></button></div>
+          </div>
+          <div class="al-image"></div>
+        </div>
+      </div>
+    </div>
+  </template>
 
   <!-- Modèle de pop-up d'erreur -->
   <template id="modele-erreur">
@@ -238,7 +368,7 @@
     <button type="button" class="demarrer" id="demarrer" aria-expanded="false" aria-controls="menu-demarrer">
       <span class="orbe" aria-hidden="true"></span><span data-i18n="os_demarrer">Démarrer</span>
     </button>
-    <div class="taches" id="taches" role="toolbar" aria-label="Fenêtres ouvertes"></div>
+    <div class="taches" id="taches" role="toolbar" aria-label="Fenêtres ouvertes" data-i18n-aria="aria_taches"></div>
     <div class="zone-notif">
       <label class="langue">
         <span class="sr-only" data-i18n="langue">Langue</span>
@@ -250,7 +380,7 @@
 
   <!-- Menu Démarrer -->
   <div class="menu-demarrer" id="menu-demarrer" hidden>
-    <p class="menu-utilisateur">SURVIVANT_01</p>
+    <p class="menu-utilisateur" data-i18n="utilisateur">SURVIVANT_01</p>
     <ul>
       <li><button type="button" data-ouvrir="journal" data-i18n="os_journal">Journal de bord</button></li>
       <li><button type="button" data-ouvrir="frise" data-i18n="nav_frise">La frise</button></li>
@@ -258,6 +388,9 @@
       <li><button type="button" data-ouvrir="futur" data-i18n="nav_futur">Salle du futur</button></li>
       <li><button type="button" data-ouvrir="visite" data-i18n="nav_visite">Visite guidée</button></li>
       <li><button type="button" data-ouvrir="smartphone" data-i18n="os_smartphone">Smartphone_2007</button></li>
+      <li><button type="button" data-ouvrir="donnees" data-i18n="os_donnees">Capteurs_reels.exe</button></li>
+      <li><button type="button" data-ouvrir="population" data-i18n="f_population">Population_mondiale.exe</button></li>
+      <li><button type="button" data-ouvrir="alertes" data-i18n="f_alertes">Alertes_mondiales.exe</button></li>
     </ul>
     <button type="button" class="eteindre" id="eteindre" data-i18n="os_eteindre">Éteindre</button>
   </div>
@@ -265,9 +398,17 @@
   <p class="pied sr-only" data-i18n="footer2">Salle du passé : faits réels. Salle du futur : œuvres imaginées par l'équipe.</p>
 
   <script src="js/i18n.js"></script>
+  <script src="js/i18n-extra.js"></script>
+  <script src="js/traduction-api.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/donnees.js"></script>
+  <script src="js/population.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/chronologie.js"></script>
+  <script src="js/smartphone.js"></script>
   <script src="js/os.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/smartphone.js"></script>
+  <script src="js/glitch.js"></script>
+  <script src="js/onboarding.js"></script>
 </body>
 </html>
