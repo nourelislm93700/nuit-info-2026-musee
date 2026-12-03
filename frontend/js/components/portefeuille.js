@@ -65,35 +65,38 @@
   }
 
   function rendrePortefeuille() {
-    if (!$("#portefeuille-solde")) return;
-    const s = J.stats();
-    $("#portefeuille-solde").textContent = String(J.solde());
-    $("#portefeuille-unite").textContent = J.solde() > 1 ? "jetons" : "jeton";
-    $("#portefeuille-total").textContent = String(J.totalGagne());
-    $("#portefeuille-oeuvres").textContent = texteAvecTotal(s.oeuvres, totaux.oeuvres);
-    $("#portefeuille-savoirs").textContent = texteAvecTotal(s.connaissances, totaux.questions);
-    $("#portefeuille-bluffs").textContent = String(s.bluffsDemasques);
+    if ($("#portefeuille-solde")) {
+      const s = J.stats();
+      $("#portefeuille-solde").textContent = String(J.solde());
+      $("#portefeuille-unite").textContent = J.solde() > 1 ? "jetons" : "jeton";
+      $("#portefeuille-total").textContent = String(J.totalGagne());
+      $("#portefeuille-oeuvres").textContent = texteAvecTotal(s.oeuvres, totaux.oeuvres);
+      $("#portefeuille-savoirs").textContent = texteAvecTotal(s.connaissances, totaux.questions);
+      $("#portefeuille-bluffs").textContent = String(s.bluffsDemasques);
 
-    const badges = J.badges();
-    $("#badges-compte").textContent = `${badges.filter((b) => b.obtenu).length} / ${badges.length}`;
-    $("#badges").replaceChildren(...badges.map((b) =>
-      creer("li", { class: `badge${b.obtenu ? " obtenu" : ""}` }, [
-        creer("span", { class: "badge-medaille", "aria-hidden": "true" }),
-        creer("div", {}, [
-          creer("p", { class: "badge-nom", text: b.nom }),
-          creer("p", { class: "badge-desc", text: b.description }),
-          creer("p", { class: "badge-etat", text: b.obtenu ? `Obtenu · ${dateCourte(b.date)}` : "À débloquer" }),
-        ]),
-      ])));
+      const badges = J.badges();
+      $("#badges-compte").textContent = `${badges.filter((b) => b.obtenu).length} / ${badges.length}`;
+      $("#badges").replaceChildren(...badges.map((b) =>
+        creer("li", { class: `badge${b.obtenu ? " obtenu" : ""}` }, [
+          creer("span", { class: "badge-medaille", "aria-hidden": "true" }),
+          creer("div", {}, [
+            creer("p", { class: "badge-nom", text: b.nom }),
+            creer("p", { class: "badge-desc", text: b.description }),
+            creer("p", { class: "badge-etat", text: b.obtenu ? `Obtenu · ${dateCourte(b.date)}` : "À débloquer" }),
+          ]),
+        ])));
+    }
 
-    const histo = J.historique().slice(0, 10);
-    $("#historique").replaceChildren(...(histo.length
-      ? histo.map((h) => creer("li", { class: h.delta > 0 ? "plus" : "moins" }, [
-        creer("span", { class: "delta", text: `${h.delta > 0 ? "+" : "−"}${Math.abs(h.delta)}` }),
-        creer("span", { text: h.raison || "—" }),
-        creer("span", { class: "quand", text: dateCourte(h.date) }),
-      ]))
-      : [creer("li", { class: "vide", text: "Aucun mouvement pour l'instant." })]));
+    if ($("#historique")) {
+      const histo = J.historique().slice(0, 30);
+      $("#historique").replaceChildren(...(histo.length
+        ? histo.map((h) => creer("li", { class: h.delta > 0 ? "plus" : "moins" }, [
+          creer("span", { class: "delta", text: `${h.delta > 0 ? "+" : "−"}${Math.abs(h.delta)}` }),
+          creer("span", { text: h.raison || "—" }),
+          creer("span", { class: "quand", text: dateCourte(h.date) }),
+        ]))
+        : [creer("li", { class: "vide", text: "Aucun mouvement pour l'instant." })]));
+    }
   }
 
   // Remise à zéro en deux clics, pour éviter les accidents (sans boîte de dialogue).
@@ -160,7 +163,7 @@
       }
     });
 
-    // Ferme si l'utilisateur clique sur "Badges et historique →"
+    // Ferme le menu au clic sur "Historique →"
     const lien = menu.querySelector(".menu-solde-lien");
     if (lien) {
       lien.addEventListener("click", () => basculer(false));

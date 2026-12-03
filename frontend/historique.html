@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historique des jetons — Musée 2046</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Musée 2046, accueil">
+      <svg class="logo-arche" viewBox="0 0 24 32" aria-hidden="true"><path d="M0 32V12A12 12 0 0 1 24 12V32Z"/></svg>
+      <span>Musée 2046</span>
+    </a>
+    <button type="button" class="btn btn-ghost btn-petit" onclick="window.close()">Fermer la fenêtre</button>
+  </header>
+
+  <main class="section">
+    <div class="section-head">
+      <p class="annee">Vestiaire · vos jetons</p>
+      <h1>Derniers mouvements</h1>
+      <p>Retrouvez l'historique de vos gains et dépenses de jetons de mémoire.</p>
+    </div>
+
+    <div class="historique">
+      <ol id="historique"></ol>
+    </div>
+  </main>
+
+  <script src="js/components/jetons.js"></script>
+  <script src="js/components/portefeuille.js"></script>
+</body>
+</html>
