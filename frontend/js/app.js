@@ -1,20 +1,139 @@
 // Point d'entrée du front : frise, salles et visite guidée.
-// Les données viennent de l'API du backend (GET /api/oeuvres) ou, en secours, de js/data.js.
+// Les données viennent de l'API Spring Boot (GET /api/oeuvres) ou, en secours, de js/data.js.
 
 // Relatif : marche quand Spring Boot sert le site (http://localhost:8080).
 const API_URL = "/api/oeuvres";
 
 async function chargerOeuvres() {
+  // index.html ouvert directement (file://) : pas d'API, on prend js/data.js.
+  if (location.protocol === "file:") return window.OEUVRES || [];
   try {
     const res = await fetch(API_URL);
     if (!res.ok) throw new Error(res.status);
-    return await res.json();
+    const data = await res.json();
+    if (Array.isArray(data) && data.length) return data;
+    throw new Error("vide");
   } catch {
     return window.OEUVRES || [];
   }
 }
 
+const $ = (sel) => document.querySelector(sel);
+const libelleEpoque = (e) => (e === "passe" ? "Passé réel" : "Futur vu en 2046");
+
+function creer(tag, attrs = {}, enfants = []) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") el.textContent = v;
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v);
+  }
+  for (const e of [].concat(enfants)) if (e) el.append(e);
+  return el;
+}
+
+/* ---------- Frise ---------- */
+function afficherFrise(oeuvres, allerA) {
+  const liste = $("#frise-liste");
+  liste.replaceChildren();
+  let basculePlacee = false;
+
+  oeuvres.forEach((o, i) => {
+    if (!basculePlacee && o.epoque === "futur") {
+      liste.append(creer("li", { class: "bascule", "data-epoque": "bascule", "aria-hidden": "true" }, [
+        creer("span", { class: "point" }),
+        creer("p", {}, [creer("strong", { text: "2026" }), "Aujourd'hui"]),
+      ]));
+      basculePlacee = true;
+    }
+    const bouton = creer("button", { type: "button", "aria-label": `${o.annee}, ${o.titre} : voir dans la visite guidée` }, [
+      creer("p", { class: "annee", text: String(o.annee) }),
+      creer("p", { class: "titre", text: o.titre }),
+    ]);
+    bouton.addEventListener("click", () => allerA(i, true));
+    liste.append(creer("li", { class: o.epoque, "data-epoque": o.epoque }, [creer("span", { class: "point", "aria-hidden": "true" }), bouton]));
+  });
+
+  document.querySelectorAll(".filtre").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filtre = btn.dataset.filtre;
+      document.querySelectorAll(".filtre").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      let visibles = 0;
+      liste.querySelectorAll("li").forEach((li) => {
+        const ep = li.dataset.epoque;
+        const montrer = filtre === "tout" || ep === filtre;
+        li.hidden = !montrer || (ep === "bascule" && filtre !== "tout");
+        if (montrer && ep !== "bascule") visibles++;
+      });
+      $("#frise-statut").textContent = `${visibles} œuvres affichées`;
+      liste.scrollTo({ left: 0 });
+    });
+  });
+}
+
+/* ---------- Salles ---------- */
+function afficherSalle(conteneur, oeuvres, tous, allerA) {
+  conteneur.replaceChildren();
+  for (const o of oeuvres) {
+    const index = tous.indexOf(o);
+    const voir = creer("button", { type: "button", class: "voir", text: "Écouter le guide →" });
+    voir.addEventListener("click", () => allerA(index, true));
+    conteneur.append(creer("article", { class: "cartel" }, [
+      creer("div", { class: "cartel-visuel", "aria-hidden": "true" }, [creer("div", { class: "arche" }, [creer("span", { text: String(o.annee) })])]),
+      creer("div", { class: "cartel-corps" }, [
+        o.epoque === "futur" ? creer("span", { class: "etiquette", text: "Œuvre imaginée" }) : null,
+        creer("h3", { text: o.titre }),
+        creer("p", { text: o.texte }),
+        voir,
+      ]),
+    ]));
+  }
+}
+
+/* ---------- Visite guidée ---------- */
+function creerVisite(oeuvres) {
+  const guide = $("#guide");
+  const prec = $("#guide-prec");
+  const suiv = $("#guide-suiv");
+  let position = 0;
+
+  function afficher(i, focus = false) {
+    position = Math.max(0, Math.min(oeuvres.length - 1, i));
+    const o = oeuvres[position];
+    guide.classList.toggle("passe", o.epoque === "passe");
+    guide.classList.toggle("futur", o.epoque === "futur");
+    $("#guide-arche-annee").textContent = o.annee;
+    $("#guide-annee").textContent = `Œuvre ${position + 1} · ${o.annee}`;
+    $("#guide-titre").textContent = o.titre;
+    $("#guide-texte").textContent = o.texte;
+    $("#guide-epoque").textContent = libelleEpoque(o.epoque);
+    $("#guide-pos").textContent = `${position + 1} / ${oeuvres.length}`;
+    $("#guide-barre").style.width = `${((position + 1) / oeuvres.length) * 100}%`;
+    prec.disabled = position === 0;
+    suiv.disabled = position === oeuvres.length - 1;
+    if (focus) {
+      document.getElementById("visite").scrollIntoView({ behavior: "smooth" });
+      guide.focus({ preventScroll: true });
+    }
+  }
+
+  prec.addEventListener("click", () => afficher(position - 1));
+  suiv.addEventListener("click", () => afficher(position + 1));
+  guide.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") afficher(position - 1);
+    if (e.key === "ArrowRight") afficher(position + 1);
+  });
+
+  afficher(0);
+  return afficher;
+}
+
+/* ---------- Démarrage ---------- */
 chargerOeuvres().then((oeuvres) => {
-  console.log(`${oeuvres.length} œuvres chargées`);
-  // À compléter : afficher la frise, les cartels et la visite guidée.
+  oeuvres = [...oeuvres].sort((a, b) => a.annee - b.annee);
+  if (!oeuvres.length) return;
+  const allerA = creerVisite(oeuvres);
+  afficherFrise(oeuvres, allerA);
+  afficherSalle($("#cartels-passe"), oeuvres.filter((o) => o.epoque === "passe"), oeuvres, allerA);
+  afficherSalle($("#cartels-futur"), oeuvres.filter((o) => o.epoque === "futur"), oeuvres, allerA);
 });
