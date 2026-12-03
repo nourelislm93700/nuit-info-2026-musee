@@ -11,7 +11,7 @@ const GUIDE_TRADUCTIONS = {
     toast: "Guide fermé. Vous le retrouverez dans le menu Démarrer.", menu: "Guide de démarrage", langue: "Langue du guide",
     etapes: [
       { titre: "Bienvenue en 2046", texte: "Cet ordinateur d'avant-guerre a survécu. Il contient le musée des réussites de l'humanité, de 2006 à 2046.", astuce: "Déplacez une fenêtre en la tenant par sa barre de titre. La touche Échap ferme la fenêtre active." },
-      { titre: "Les salles du musée", texte: "Ouvrez les icônes du bureau : salle du passé réel, salle du futur imaginé, frise et visite guidée.", astuce: "Votre langue et vos réglages restent dans ce navigateur (localStorage) : rien n'est envoyé à un serveur." },
+      { titre: "Les salles du musée", texte: "Ouvrez les icônes du bureau : salle du passé réel, salle du futur imaginé, frise et visite guidée.", astuce: "Vos préférences restent sur votre appareil. Aucune donnée personnelle n'est envoyée : seuls les textes à traduire passent par une API." },
       { titre: "Le monde réel, en direct", texte: "Station spatiale, population mondiale, grandes alertes : ces fenêtres interrogent de vraies API publiques et citent leurs sources.", astuce: "Les réponses des API sont gardées en cache : moins de requêtes, donc moins d'énergie consommée." },
       { titre: "À votre façon", texte: "7 langues, traduction des contenus par API, et un écran abîmé qui grésille de temps en temps.", astuce: "Si votre système demande de réduire les animations, les glitches et le scintillement s'arrêtent tout seuls." },
     ],
@@ -23,7 +23,7 @@ const GUIDE_TRADUCTIONS = {
     toast: "Guide closed. You'll find it again in the Start menu.", menu: "Getting started guide", langue: "Guide language",
     etapes: [
       { titre: "Welcome to 2046", texte: "This pre-war computer survived. It holds the museum of humanity's achievements, from 2006 to 2046.", astuce: "Move a window by dragging its title bar. The Escape key closes the active window." },
-      { titre: "The museum rooms", texte: "Open the desktop icons: the real past room, the imagined future room, the timeline and the guided tour.", astuce: "Your language and settings stay in this browser (localStorage): nothing is sent to a server." },
+      { titre: "The museum rooms", texte: "Open the desktop icons: the real past room, the imagined future room, the timeline and the guided tour.", astuce: "Your preferences stay on your device. No personal data is sent: only the texts to translate go through an API." },
       { titre: "The real world, live", texte: "Space station, world population, major alerts: these windows query real public APIs and cite their sources.", astuce: "API responses are cached: fewer requests means less energy used." },
       { titre: "Your way", texte: "7 languages, content translated by API, and a damaged screen that crackles now and then.", astuce: "If your system asks for reduced motion, glitches and flicker stop on their own." },
     ],
@@ -35,7 +35,7 @@ const GUIDE_TRADUCTIONS = {
     toast: "أُغلق الدليل. ستجده مجددًا في قائمة ابدأ.", menu: "دليل البدء", langue: "لغة الدليل",
     etapes: [
       { titre: "مرحبًا بك في 2046", texte: "نجا هذا الحاسوب من زمن ما قبل الحرب. وهو يضم متحف إنجازات البشرية من 2006 إلى 2046.", astuce: "حرّك النافذة بسحب شريط عنوانها. يغلق مفتاح Échap النافذة النشطة." },
-      { titre: "قاعات المتحف", texte: "افتح أيقونات سطح المكتب: قاعة الماضي الحقيقي، وقاعة المستقبل المتخيَّل، والخط الزمني، والجولة المرشدة.", astuce: "تبقى لغتك وإعداداتك في هذا المتصفح (localStorage): لا يُرسل شيء إلى أي خادم." },
+      { titre: "قاعات المتحف", texte: "افتح أيقونات سطح المكتب: قاعة الماضي الحقيقي، وقاعة المستقبل المتخيَّل، والخط الزمني، والجولة المرشدة.", astuce: "تبقى تفضيلاتك على جهازك. لا تُرسَل أي بيانات شخصية: فقط النصوص المراد ترجمتها تمر عبر واجهة برمجة." },
       { titre: "العالم الحقيقي، مباشرة", texte: "محطة الفضاء، وسكان العالم، والتنبيهات الكبرى: تستعلم هذه النوافذ واجهات برمجة عامة حقيقية وتذكر مصادرها.", astuce: "تُحفظ ردود الواجهات مؤقتًا: طلبات أقل تعني طاقة أقل." },
       { titre: "على طريقتك", texte: "7 لغات، وترجمة المحتوى عبر واجهة برمجة، وشاشة متضررة تطقطق بين حين وآخر.", astuce: "إذا طلب نظامك تقليل الحركة، تتوقف التشويشات والوميض تلقائيًا." },
     ],
@@ -47,7 +47,7 @@ const GUIDE_TRADUCTIONS = {
     toast: "指南已关闭。可以在开始菜单中再次找到它。", menu: "入门指南", langue: "指南语言",
     etapes: [
       { titre: "欢迎来到 2046 年", texte: "这台战前的电脑幸存了下来。它保存着 2006 年至 2046 年人类成就的博物馆。", astuce: "拖动标题栏即可移动窗口。按 Esc 键关闭当前窗口。" },
-      { titre: "博物馆展厅", texte: "打开桌面图标：真实的过去展厅、想象的未来展厅、时间线和导览。", astuce: "你的语言和设置只保存在本浏览器中（localStorage），不会发送到任何服务器。" },
+      { titre: "博物馆展厅", texte: "打开桌面图标：真实的过去展厅、想象的未来展厅、时间线和导览。", astuce: "你的偏好设置只保存在你的设备上。不会发送任何个人数据：只有需要翻译的文本会经过 API。" },
       { titre: "真实世界，实时呈现", texte: "空间站、世界人口、重大警报：这些窗口查询真实的公共 API 并注明来源。", astuce: "API 的响应会被缓存：请求越少，耗能越少。" },
       { titre: "随心所欲", texte: "7 种语言、通过 API 翻译内容，还有一块不时闪烁的破损屏幕。", astuce: "如果系统要求减少动画，故障效果和闪烁会自动停止。" },
     ],
@@ -59,7 +59,7 @@ const GUIDE_TRADUCTIONS = {
     toast: "Guía cerrada. La encontrarás de nuevo en el menú Inicio.", menu: "Guía de inicio", langue: "Idioma de la guía",
     etapes: [
       { titre: "Bienvenido a 2046", texte: "Este ordenador de antes de la guerra sobrevivió. Contiene el museo de los logros de la humanidad, de 2006 a 2046.", astuce: "Mueve una ventana arrastrando su barra de título. La tecla Escape cierra la ventana activa." },
-      { titre: "Las salas del museo", texte: "Abre los iconos del escritorio: la sala del pasado real, la sala del futuro imaginado, la cronología y la visita guiada.", astuce: "Tu idioma y tus ajustes se quedan en este navegador (localStorage): no se envía nada a ningún servidor." },
+      { titre: "Las salas del museo", texte: "Abre los iconos del escritorio: la sala del pasado real, la sala del futuro imaginado, la cronología y la visita guiada.", astuce: "Tus preferencias se quedan en tu dispositivo. No se envía ningún dato personal: solo los textos que hay que traducir pasan por una API." },
       { titre: "El mundo real, en directo", texte: "Estación espacial, población mundial, grandes alertas: estas ventanas consultan API públicas reales y citan sus fuentes.", astuce: "Las respuestas de las API se guardan en caché: menos peticiones, menos energía consumida." },
       { titre: "A tu manera", texte: "7 idiomas, contenidos traducidos por API y una pantalla dañada que chisporrotea de vez en cuando.", astuce: "Si tu sistema pide reducir el movimiento, los fallos visuales y el parpadeo se detienen solos." },
     ],
@@ -71,7 +71,7 @@ const GUIDE_TRADUCTIONS = {
     toast: "Guida chiusa. La ritroverai nel menu Start.", menu: "Guida introduttiva", langue: "Lingua della guida",
     etapes: [
       { titre: "Benvenuto nel 2046", texte: "Questo computer d'anteguerra è sopravvissuto. Contiene il museo dei successi dell'umanità, dal 2006 al 2046.", astuce: "Sposta una finestra trascinando la sua barra del titolo. Il tasto Esc chiude la finestra attiva." },
-      { titre: "Le sale del museo", texte: "Apri le icone del desktop: la sala del passato reale, la sala del futuro immaginato, la cronologia e la visita guidata.", astuce: "La tua lingua e le tue impostazioni restano in questo browser (localStorage): nulla viene inviato a un server." },
+      { titre: "Le sale del museo", texte: "Apri le icone del desktop: la sala del passato reale, la sala del futuro immaginato, la cronologia e la visita guidata.", astuce: "Le tue preferenze restano sul tuo dispositivo. Nessun dato personale viene inviato: solo i testi da tradurre passano da un'API." },
       { titre: "Il mondo reale, in diretta", texte: "Stazione spaziale, popolazione mondiale, grandi allerte: queste finestre interrogano vere API pubbliche e ne citano le fonti.", astuce: "Le risposte delle API vengono messe in cache: meno richieste, meno energia consumata." },
       { titre: "A modo tuo", texte: "7 lingue, contenuti tradotti via API e uno schermo danneggiato che ogni tanto sfrigola.", astuce: "Se il tuo sistema chiede di ridurre le animazioni, glitch e sfarfallio si fermano da soli." },
     ],
@@ -83,7 +83,7 @@ const GUIDE_TRADUCTIONS = {
     toast: "Guia fechado. Você o encontra de novo no menu Iniciar.", menu: "Guia de primeiros passos", langue: "Idioma do guia",
     etapes: [
       { titre: "Bem-vindo a 2046", texte: "Este computador de antes da guerra sobreviveu. Ele guarda o museu das conquistas da humanidade, de 2006 a 2046.", astuce: "Mova uma janela arrastando a barra de título. A tecla Esc fecha a janela ativa." },
-      { titre: "As salas do museu", texte: "Abra os ícones da área de trabalho: a sala do passado real, a sala do futuro imaginado, a linha do tempo e a visita guiada.", astuce: "Seu idioma e suas configurações ficam neste navegador (localStorage): nada é enviado a um servidor." },
+      { titre: "As salas do museu", texte: "Abra os ícones da área de trabalho: a sala do passado real, a sala do futuro imaginado, a linha do tempo e a visita guiada.", astuce: "Suas preferências ficam no seu dispositivo. Nenhum dado pessoal é enviado: só os textos a traduzir passam por uma API." },
       { titre: "O mundo real, ao vivo", texte: "Estação espacial, população mundial, grandes alertas: estas janelas consultam APIs públicas reais e citam suas fontes.", astuce: "As respostas das APIs ficam em cache: menos requisições, menos energia gasta." },
       { titre: "Do seu jeito", texte: "7 idiomas, conteúdos traduzidos por API e uma tela danificada que chia de vez em quando.", astuce: "Se o seu sistema pedir menos movimento, as falhas visuais e a cintilação param sozinhas." },
     ],

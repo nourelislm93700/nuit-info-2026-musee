@@ -76,6 +76,12 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
     $("#pop-nes").textContent = nombre(aujourdhui * naissancesSec());
     $("#pop-morts").textContent = nombre(aujourdhui * decesSec());
     $("#pop-croissance").textContent = "+" + nombre(aujourdhui * (naissancesSec() - decesSec()));
+    const g = $("#pop-gadget-vivants");
+    if (g) {
+      g.textContent = $("#pop-vivants").textContent;
+      $("#pop-gadget-nes").textContent = "＋" + $("#pop-nes").textContent;
+      $("#pop-gadget-morts").textContent = "†" + $("#pop-morts").textContent;
+    }
   }
   function textesFixes() {
     if (!D) return;
@@ -84,8 +90,10 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
     $("#pop-note").textContent = window.t("pop_note").replace("{a}", D.anneePop).replace("{b}", D.anneeTaux);
   }
 
-  // ---------- Carte ----------
-  let canvas, ctx, largeur = 0, hauteur = 0;
+  // ---------- Cartes : fond d'écran du bureau + fenêtre ----------
+  // Une seule boucle anime les deux. Les flashs sont stockés en coordonnées 0..1 pour servir aux deux cartes.
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cartes = []; // { canvas, ctx, l, h, fond }
   let cumulN = [], cumulM = [], totalN = 0, totalM = 0;
   const flashs = [];
   let resteN = 0, resteM = 0;
@@ -102,15 +110,22 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
     while (lo < hi) { const mid = (lo + hi) >> 1; if (cumul[mid] < x) lo = mid + 1; else hi = mid; }
     return D.pays[lo];
   }
-  const proj = (p) => [((p.lon + 180) / 360) * largeur, ((90 - p.lat) / 180) * hauteur];
+  const norm = (p) => [(p.lon + 180) / 360, (90 - p.lat) / 180];
 
-  function dimensionner() {
-    const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    largeur = r.width; hauteur = r.height;
-    canvas.width = Math.round(largeur * dpr); canvas.height = Math.round(hauteur * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function ajouterCarte(canvas, fond) {
+    const c = { canvas, ctx: canvas.getContext("2d"), l: 0, h: 0, fond };
+    cartes.push(c);
+    return c;
   }
+  function dimensionner(c) {
+    const r = c.canvas.getBoundingClientRect();
+    const dpr = Math.min(fond(c) ? 1 : 2, devicePixelRatio || 1); // le fond d'écran reste en basse résolution (moins de calcul)
+    c.l = r.width; c.h = r.height;
+    c.canvas.width = Math.max(1, Math.round(c.l * dpr)); c.canvas.height = Math.max(1, Math.round(c.h * dpr));
+    c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  const fond = (c) => c.fond;
+  const visible = (c) => c.canvas.offsetParent !== null && c.l > 0;
 
   const nomPays = (p) => {
     try { return new Intl.DisplayNames([langue()], { type: "region" }).of(p.iso2) || p.nom; } catch { return p.nom; }
@@ -121,6 +136,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
   }
   function afficherFlux() {
     const ul = $("#pop-flux");
+    if (!ul) return;
     ul.replaceChildren(...flux.map((e) => {
       const li = document.createElement("li");
       li.className = e.type;
@@ -129,74 +145,107 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
     }));
   }
 
-  function dessiner(t) {
-    ctx.clearRect(0, 0, largeur, hauteur);
-    // quadrillage
-    ctx.strokeStyle = "rgba(143,214,148,.10)"; ctx.lineWidth = 1;
-    for (let i = 1; i < 12; i++) { const x = Math.round((i / 12) * largeur) + .5; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, hauteur); ctx.stroke(); }
-    for (let i = 1; i < 6; i++) { const y = Math.round((i / 6) * hauteur) + .5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(largeur, y); ctx.stroke(); }
-    // pays : un carré par capitale, taille selon la population
+  function dessiner(c, t) {
+    const { ctx, l, h } = c;
+    ctx.clearRect(0, 0, l, h);
+    const a = c.fond ? 0.55 : 1; // le fond d'écran est plus discret
+    ctx.strokeStyle = `rgba(143,214,148,${0.10 * a})`; ctx.lineWidth = 1;
+    for (let i = 1; i < 12; i++) { const x = Math.round((i / 12) * l) + .5; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let i = 1; i < 6; i++) { const y = Math.round((i / 6) * h) + .5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(l, y); ctx.stroke(); }
+    const echelle = c.fond ? 1.6 : 1;
+    ctx.fillStyle = `rgba(143,214,148,${0.38 * a})`;
     for (const p of D.pays) {
-      const [x, y] = proj(p);
-      const s = Math.max(2, Math.min(9, Math.sqrt(p.pop / 1e6) * 0.55));
-      ctx.fillStyle = "rgba(143,214,148,.38)";
-      ctx.fillRect(Math.round(x - s / 2), Math.round(y - s / 2), Math.round(s), Math.round(s));
+      const [nx, ny] = norm(p);
+      const s = Math.max(2, Math.min(9, Math.sqrt(p.pop / 1e6) * 0.55)) * echelle;
+      ctx.fillRect(Math.round(nx * l - s / 2), Math.round(ny * h - s / 2), Math.round(s), Math.round(s));
     }
-    // flashs
-    for (let i = flashs.length - 1; i >= 0; i--) {
-      const f = flashs[i], age = (t - f.t) / 1400;
-      if (age > 1) { flashs.splice(i, 1); continue; }
-      const r = 3 + age * 16;
-      ctx.strokeStyle = f.type === "nais" ? `rgba(143,214,148,${1 - age})` : `rgba(214,51,108,${1 - age})`;
+    for (const f of flashs) {
+      const age = (t - f.t) / 1400;
+      if (age > 1) continue;
+      const x = f.nx * l, y = f.ny * h, r = (3 + age * 16) * echelle;
+      ctx.strokeStyle = f.type === "nais" ? `rgba(143,214,148,${(1 - age) * a})` : `rgba(214,51,108,${(1 - age) * a})`;
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(f.x - r, f.y - r, r * 2, r * 2);
-      ctx.fillStyle = f.type === "nais" ? `rgba(220,255,225,${1 - age})` : `rgba(255,170,190,${1 - age})`;
-      ctx.fillRect(f.x - 2, f.y - 2, 4, 4);
+      ctx.strokeRect(x - r, y - r, r * 2, r * 2);
+      ctx.fillStyle = f.type === "nais" ? `rgba(220,255,225,${(1 - age) * a})` : `rgba(255,170,190,${(1 - age) * a})`;
+      ctx.fillRect(x - 2, y - 2, 4, 4);
     }
   }
 
-  let animation = null, dernier = 0, dernierTexte = 0;
+  let animation = null, dernier = 0, dernierTexte = 0, dernierFond = 0;
   function boucle(t) {
     const dt = Math.min(0.5, (t - (dernier || t)) / 1000);
     dernier = t;
-    resteN += naissancesSec() * dt; resteM += decesSec() * dt;
-    let nouveau = false;
-    while (resteN >= 1) { resteN--; const p = tirer(cumulN, totalN); const [x, y] = proj(p); flashs.push({ x, y, t, type: "nais" }); if (Math.random() < 0.08) { annoncer("nais", p); nouveau = true; } }
-    while (resteM >= 1) { resteM--; const p = tirer(cumulM, totalM); const [x, y] = proj(p); flashs.push({ x, y, t, type: "deces" }); if (Math.random() < 0.08) { annoncer("deces", p); nouveau = true; } }
-    if (flashs.length > 200) flashs.splice(0, flashs.length - 200);
-    dessiner(t);
-    if (t - dernierTexte > 100) { compteurs(); dernierTexte = t; }
-    if (nouveau) afficherFlux();
+    if (!calme) {
+      resteN += naissancesSec() * dt; resteM += decesSec() * dt;
+      let nouveau = false;
+      for (const [type, cumul, total] of [["nais", cumulN, totalN], ["deces", cumulM, totalM]]) {
+        while ((type === "nais" ? resteN : resteM) >= 1) {
+          if (type === "nais") resteN--; else resteM--;
+          const p = tirer(cumul, total);
+          const [nx, ny] = norm(p);
+          flashs.push({ nx, ny, t, type });
+          if (Math.random() < 0.08) { annoncer(type, p); nouveau = true; }
+        }
+      }
+      while (flashs.length && t - flashs[0].t > 1400) flashs.shift();
+      if (flashs.length > 200) flashs.splice(0, flashs.length - 200);
+      if (nouveau) afficherFlux();
+    }
+    for (const c of cartes) {
+      if (!visible(c)) continue;
+      if (c.fond) { if (t - dernierFond < 50) continue; } // fond d'écran : 20 images/s suffisent
+      dessiner(c, t);
+    }
+    if (t - dernierFond >= 50) dernierFond = t;
+    if (t - dernierTexte > (calme ? 1000 : 100)) { compteurs(); dernierTexte = t; }
     animation = requestAnimationFrame(boucle);
   }
-  const demarrer = () => { if (!animation && D) { dernier = 0; dimensionner(); animation = requestAnimationFrame(boucle); } };
+  const demarrer = () => { if (!animation && D) { dernier = 0; cartes.forEach(dimensionner); animation = requestAnimationFrame(boucle); } };
   const arreter = () => { cancelAnimationFrame(animation); animation = null; };
 
   document.addEventListener("DOMContentLoaded", () => {
     const fen = document.getElementById("fen-population");
-    if (!fen) return;
-    canvas = document.getElementById("pop-carte");
-    ctx = canvas.getContext("2d");
+    const bureau = document.getElementById("bureau");
+    if (!fen || !bureau) return;
+
+    // Fond d'écran : la carte vivante derrière les icônes et les fenêtres
+    const toile = document.createElement("canvas");
+    toile.className = "pop-fond";
+    toile.setAttribute("aria-hidden", "true");
+    bureau.prepend(toile);
+    ajouterCarte(toile, true);
+    const carteFenetre = ajouterCarte(document.getElementById("pop-carte"), false);
+
+    // Gadget façon barre latérale Vista : compteur discret, un clic ouvre la fenêtre
+    const gadget = document.createElement("button");
+    gadget.type = "button";
+    gadget.className = "pop-gadget";
+    gadget.dataset.ouvrir = "population";
+    gadget.innerHTML = '<span class="g-titre"></span><strong id="pop-gadget-vivants">…</strong><span class="g-ligne"><span class="n" id="pop-gadget-nes"></span> <span class="m" id="pop-gadget-morts"></span></span>';
+    bureau.append(gadget);
+    const libelleGadget = () => { gadget.querySelector(".g-titre").textContent = window.t("pop_vivants"); gadget.setAttribute("aria-label", window.t("pop_titre")); };
+    libelleGadget();
+
     let chargement = null;
-    const suivre = async () => {
-      if (fen.hidden || document.hidden) { arreter(); return; }
+    const lancer = async () => {
+      if (document.hidden) { arreter(); return; }
       if (!D) {
         chargement ||= chargerDonnees().then((d) => { D = d; preparerTirage(); textesFixes(); compteurs(); })
           .catch(() => {
             chargement = null;
             const b = Object.assign(document.createElement("button"), { type: "button", className: "btn", textContent: window.t("don_reessayer") });
-            b.addEventListener("click", suivre);
+            b.addEventListener("click", lancer);
             $("#pop-note").replaceChildren("⚠ " + window.t("don_erreur") + " ", b);
-            window.glitchEcran?.("tranches");
           });
         await chargement;
       }
-      if (!fen.hidden) demarrer();
+      demarrer();
     };
-    new MutationObserver(suivre).observe(fen, { attributes: true, attributeFilter: ["hidden"] });
-    document.addEventListener("visibilitychange", suivre);
-    addEventListener("resize", () => { if (animation) dimensionner(); });
-    document.addEventListener("langue", () => { textesFixes(); afficherFlux(); });
-    suivre();
+    // Quand la fenêtre s'ouvre, sa carte prend la bonne taille
+    new MutationObserver(() => { if (!fen.hidden) requestAnimationFrame(() => dimensionner(carteFenetre)); }).observe(fen, { attributes: true, attributeFilter: ["hidden"] });
+    document.addEventListener("visibilitychange", lancer);
+    addEventListener("resize", () => cartes.forEach(dimensionner));
+    document.addEventListener("langue", () => { textesFixes(); afficherFlux(); libelleGadget(); });
+    lancer();
   });
 })();
