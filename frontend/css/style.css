@@ -457,3 +457,136 @@ button.jetons-pastille {
 .carte-solde.menu-solde dd {
   color: #b07856;
 }
+
+/* Groupe pastille + bouton 3 points verticaux */
+.header-jetons-groupe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-points-verticaux {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1.5px solid var(--trait);
+  border-radius: 50%;
+  background: var(--papier-2);
+  color: var(--encre);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-points-verticaux:hover {
+  background: var(--encre);
+  border-color: var(--encre);
+  color: var(--papier);
+}
+
+.btn-points-verticaux svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Pop-up "Vos jetons de mémoire" */
+.popup-jetons {
+  border: 1px solid var(--trait);
+  border-radius: var(--radius-md);
+  background: var(--papier);
+  color: var(--encre);
+  padding: 0;
+  width: min(820px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(30, 27, 46, 0.35);
+}
+
+.popup-jetons::backdrop {
+  background: rgba(30, 27, 46, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.popup-jetons-contenu {
+  position: relative;
+  padding: var(--space-3);
+  border-top: 0;
+}
+
+.popup-fermer {
+  position: sticky;
+  top: 0;
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--trait);
+  background: var(--papier-2);
+  color: var(--encre);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.popup-fermer:hover {
+  background: var(--encre);
+  border-color: var(--encre);
+  color: var(--papier);
+}
+
+/* Conteneur droit du header (Badges + Jetons) */
+.header-actions-droite {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Bouton Badges dans le site-header */
+.site-header .badges-pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--trait);
+  background: var(--papier-2);
+  color: var(--encre);
+  font: 600 14px/20px var(--font-sans);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.site-header .badges-pastille:hover {
+  background: var(--papier);
+  border-color: var(--passe);
+  transform: translateY(-1px);
+}
+
+.badge-icone-header {
+  width: 14px;
+  height: 18px;
+  border-radius: 999px 999px 0 0;
+  background: var(--passe);
+  box-shadow: inset 0 -5px 0 var(--futur);
+}
+
+.site-header .badges-pastille .annee {
+  margin: 0;
+  font-size: 13px;
+  color: var(--passe-texte);
+}
+
+/* Adaptation mobile */
+@media (max-width: 860px) {
+  .header-actions-droite {
+    order: 1;
+    margin-left: auto;
+  }
+}

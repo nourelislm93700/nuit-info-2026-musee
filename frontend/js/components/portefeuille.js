@@ -170,6 +170,94 @@
     }
   }
 
+  /* ---------- Pop-up "Vos jetons de mémoire" ---------- */
+  function brancherPopupJetons() {
+    const btnOuvrir = $("#btn-popup-jetons");
+    const popup = $("#popup-jetons");
+    const btnFermer = $("#fermer-popup-jetons");
+    if (!btnOuvrir || !popup) return;
+
+    btnOuvrir.addEventListener("click", () => {
+      // Ferme le petit menu du solde s'il était ouvert
+      const menu = $("#menu-carte-solde");
+      const pastille = $("#jetons-pastille");
+      if (menu && !menu.hidden) {
+        menu.hidden = true;
+        if (pastille) pastille.setAttribute("aria-expanded", "false");
+      }
+      popup.showModal();
+    });
+
+    if (btnFermer) {
+      btnFermer.addEventListener("click", () => popup.close());
+    }
+
+    // Ferme si on clique à l'extérieur de la boîte (sur le backdrop)
+    popup.addEventListener("click", (e) => {
+      if (e.target === popup) {
+        popup.close();
+      }
+    });
+  }
+
+  /* ---------- Pop-up "Vos badges" ---------- */
+  function brancherPopupBadges() {
+    const btnOuvrir = $("#btn-popup-badges");
+    const popup = $("#popup-badges");
+    const btnFermer = $("#fermer-popup-badges");
+    if (!btnOuvrir || !popup) return;
+
+    btnOuvrir.addEventListener("click", () => {
+      // Ferme le menu déroulant du solde s'il était ouvert
+      const menu = $("#menu-carte-solde");
+      const pastille = $("#jetons-pastille");
+      if (menu && !menu.hidden) {
+        menu.hidden = true;
+        if (pastille) pastille.setAttribute("aria-expanded", "false");
+      }
+      popup.showModal();
+    });
+
+    if (btnFermer) {
+      btnFermer.addEventListener("click", () => popup.close());
+    }
+
+    popup.addEventListener("click", (e) => {
+      if (e.target === popup) {
+        popup.close();
+      }
+    });
+  }
+
+  /* ---------- Pop-up "Derniers mouvements" (Historique) ---------- */
+  function brancherPopupHistorique() {
+    const btnOuvrir = $("#btn-popup-historique");
+    const popup = $("#popup-historique");
+    const btnFermer = $("#fermer-popup-historique");
+    if (!btnOuvrir || !popup) return;
+
+    btnOuvrir.addEventListener("click", () => {
+      // Ferme le menu déroulant du solde
+      const menu = $("#menu-carte-solde");
+      const pastille = $("#jetons-pastille");
+      if (menu && !menu.hidden) {
+        menu.hidden = true;
+        if (pastille) pastille.setAttribute("aria-expanded", "false");
+      }
+      popup.showModal();
+    });
+
+    if (btnFermer) {
+      btnFermer.addEventListener("click", () => popup.close());
+    }
+
+    popup.addEventListener("click", (e) => {
+      if (e.target === popup) {
+        popup.close();
+      }
+    });
+  }
+
   window.Portefeuille = {
     /** Indique combien d'œuvres ou de questions existent, pour afficher « 3 / 16 ». */
     definirTotal(nom, n) {
@@ -179,8 +267,11 @@
     notifier,
   };
   
-  brancherRemiseAZero();
   brancherMenuSolde();
+  brancherPopupJetons();
+  brancherPopupBadges();
+  brancherPopupHistorique();
+  brancherRemiseAZero();
   majPastille(false);
   rendrePortefeuille();
   // Premiers jetons offerts à la première visite (une seule fois).

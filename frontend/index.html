@@ -27,23 +27,42 @@
         <li><a href="#jeu">Le duel</a></li>
       </ul>
     </nav>
-    <div class="jetons-menu-wrapper">
-      <button type="button" class="jetons-pastille" id="jetons-pastille" aria-expanded="false" aria-controls="menu-carte-solde" aria-label="Jetons de mémoire. Ouvrir le menu du solde">
-        <svg class="jeton-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M8 18v-6a4 4 0 0 1 8 0v6Z"/></svg>
-        <span id="jetons-solde">0</span>
-        <span class="jetons-mot" aria-hidden="true">jetons</span>
+
+    <div class="header-actions-droite">
+      <button type="button" class="badges-tete badges-pastille" id="btn-popup-badges" aria-haspopup="dialog" aria-controls="popup-badges" aria-label="Voir mes badges">
+        <span class="badge-icone-header" aria-hidden="true"></span>
+        <span>Badges</span>
+        <span class="annee" id="badges-compte">0 / 6</span>
       </button>
 
-      <div class="carte-solde menu-solde" id="menu-carte-solde" hidden>
-        <p class="annee">Solde</p>
-        <p class="solde"><span id="portefeuille-solde">0</span> <span id="portefeuille-unite">jeton</span></p>
-        <dl class="compteurs">
-          <div><dt>Gagnés au total</dt><dd id="portefeuille-total">0</dd></div>
-          <div><dt>Œuvres découvertes</dt><dd id="portefeuille-oeuvres">0</dd></div>
-          <div><dt>Connaissances acquises</dt><dd id="portefeuille-savoirs">0</dd></div>
-          <div><dt>Bluffs démasqués</dt><dd id="portefeuille-bluffs">0</dd></div>
-        </dl>
-        <a href="historique.html" target="_blank" rel="noopener" class="btn btn-ghost btn-petit menu-solde-lien">Historique →</a>
+      <div class="header-jetons-groupe">
+        <div class="jetons-menu-wrapper">
+          <button type="button" class="jetons-pastille" id="jetons-pastille" aria-expanded="false" aria-controls="menu-carte-solde" aria-label="Jetons de mémoire. Ouvrir le menu du solde">
+            <svg class="jeton-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M8 18v-6a4 4 0 0 1 8 0v6Z"/></svg>
+            <span id="jetons-solde">0</span>
+            <span class="jetons-mot" aria-hidden="true">jetons</span>
+          </button>
+
+          <div class="carte-solde menu-solde" id="menu-carte-solde" hidden>
+            <p class="annee">Solde</p>
+            <p class="solde"><span id="portefeuille-solde">0</span> <span id="portefeuille-unite">jeton</span></p>
+            <dl class="compteurs">
+              <div><dt>Gagnés au total</dt><dd id="portefeuille-total">0</dd></div>
+              <div><dt>Œuvres découvertes</dt><dd id="portefeuille-oeuvres">0</dd></div>
+              <div><dt>Connaissances acquises</dt><dd id="portefeuille-savoirs">0</dd></div>
+              <div><dt>Bluffs démasqués</dt><dd id="portefeuille-bluffs">0</dd></div>
+            </dl>
+            <button type="button" id="btn-popup-historique" aria-haspopup="dialog" aria-controls="popup-historique" class="btn btn-ghost btn-petit menu-solde-lien">Historique →</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-points-verticaux" id="btn-popup-jetons" aria-haspopup="dialog" aria-controls="popup-jetons" aria-label="Plus d'options : ouvrir Vos jetons de mémoire" title="Vos jetons de mémoire">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="12" cy="19" r="2"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
@@ -143,14 +162,17 @@
       </div>
     </section>
 
-    <!-- JETONS -->
-    <section id="jetons" class="section portefeuille" aria-labelledby="jetons-titre">
-      <div class="section-head">
-        <p class="annee">Vestiaire · vos jetons</p>
-        <h2 id="jetons-titre">Vos jetons de mémoire</h2>
-        <p>Chaque souvenir transmis vaut un jeton. Gagnez-en en visitant le musée et en apprenant, misez-les dans le duel contre MNÉMO. Ils restent enregistrés dans ce navigateur.</p>
-      </div>
-      <div class="portefeuille-grille">
+    <!-- POP-UP JETONS -->
+    <dialog id="popup-jetons" class="popup-jetons" aria-labelledby="jetons-titre">
+      <div class="popup-jetons-contenu portefeuille">
+        <button type="button" class="popup-fermer" id="fermer-popup-jetons" aria-label="Fermer la fenêtre">✕</button>
+
+        <div class="section-head">
+          <p class="annee">Vestiaire · vos jetons</p>
+          <h2 id="jetons-titre">Vos jetons de mémoire</h2>
+          <p>Chaque souvenir transmis vaut un jeton. Gagnez-en en visitant le musée et en apprenant, misez-les dans le duel contre MNÉMO. Ils restent enregistrés dans ce navigateur.</p>
+        </div>
+
         <div class="carte-bareme">
           <h3>Gagner et dépenser</h3>
           <ul class="bareme">
@@ -164,14 +186,41 @@
             <li class="depense"><span>Consulter les archives pendant le duel</span><strong>−1</strong></li>
           </ul>
         </div>
+        <button type="button" class="btn btn-ghost btn-petit" id="jetons-reset">Remettre mes jetons à zéro</button>
       </div>
-      <div class="badges-tete">
-        <h3>Badges</h3>
-        <p class="annee" id="badges-compte"></p>
+    </dialog>
+
+    <!-- POP-UP BADGES -->
+    <dialog id="popup-badges" class="popup-jetons" aria-labelledby="popup-badges-titre">
+      <div class="popup-jetons-contenu portefeuille">
+        <button type="button" class="popup-fermer" id="fermer-popup-badges" aria-label="Fermer la fenêtre des badges">✕</button>
+
+        <div class="section-head">
+          <p class="annee">Vestiaire · récompenses</p>
+          <h2 id="popup-badges-titre">Vos badges</h2>
+          <p>Débloquez des badges en explorant le musée et en démasquant les bluffs de MNÉMO.</p>
+        </div>
+
+        <ul class="badges" id="badges"></ul>
       </div>
-      <ul class="badges" id="badges"></ul>
-      <button type="button" class="btn btn-ghost btn-petit" id="jetons-reset">Remettre mes jetons à zéro</button>
-    </section>
+    </dialog>
+
+    <!-- POP-UP HISTORIQUE -->
+    <dialog id="popup-historique" class="popup-jetons" aria-labelledby="popup-historique-titre">
+      <div class="popup-jetons-contenu portefeuille">
+        <button type="button" class="popup-fermer" id="fermer-popup-historique" aria-label="Fermer l'historique">✕</button>
+
+        <div class="section-head">
+          <p class="annee">Vestiaire · vos jetons</p>
+          <h2 id="popup-historique-titre">Derniers mouvements</h2>
+          <p>Retrouvez l'historique de vos gains et dépenses de jetons de mémoire.</p>
+        </div>
+
+        <div class="historique">
+          <ol id="historique"></ol>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">
