@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#contenu">Aller au contenu</a>
+  <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
 
   <header class="site-header">
     <a class="logo" href="#accueil" aria-label="Musée 2046, accueil">
@@ -20,24 +20,29 @@
     </a>
     <nav aria-label="Navigation principale">
       <ul>
-        <li><a href="#frise">La frise</a></li>
-        <li><a href="#salle-passe">Salle du passé</a></li>
-        <li><a href="#salle-futur">Salle du futur</a></li>
-        <li><a href="#visite">Visite guidée</a></li>
+        <li><a href="#frise" data-i18n="nav_frise">La frise</a></li>
+        <li><a href="#salle-passe" data-i18n="nav_passe">Salle du passé</a></li>
+        <li><a href="#salle-futur" data-i18n="nav_futur">Salle du futur</a></li>
+        <li><a href="#visite" data-i18n="nav_visite">Visite guidée</a></li>
       </ul>
     </nav>
+    <label class="langue">
+      <span class="sr-only" data-i18n="langue">Langue</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+      <select id="langue"></select>
+    </label>
   </header>
 
   <main id="contenu">
     <!-- ACCUEIL -->
     <section id="accueil" class="hero">
       <div class="hero-text">
-        <p class="annee">Journal de bord · retour de 2046</p>
-        <h1>Les réussites de l'Humanité, de 2006 à <span class="glitch-text" data-text="2046">2046</span></h1>
-        <p class="lead">Nous sommes allés en 2046. Là-bas, l'humanité a trouvé une façon plus intelligente de vivre. Revenus en 2026, nos souvenirs s'effacent déjà : ce musée est notre façon de les transmettre avant qu'il ne soit trop tard.</p>
+        <p class="annee" data-i18n="hero_kicker">Journal de bord · retour de 2046</p>
+        <h1><span data-i18n="hero_titre">Les réussites de l'Humanité, de 2006 à</span> <span class="glitch-text" data-text="2046">2046</span></h1>
+        <p class="lead" data-i18n="hero_lead">Hé, il y a quelque chose que tu dois savoir…</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#visite">Commencer la visite</a>
-          <a class="btn btn-ghost" href="#frise">Voir la frise</a>
+          <a class="btn btn-primary" href="#visite" data-i18n="btn_visite">Commencer la visite</a>
+          <a class="btn btn-ghost" href="#frise" data-i18n="btn_frise">Voir la frise</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -55,13 +60,13 @@
     <!-- FRISE -->
     <section id="frise" class="section" aria-labelledby="frise-titre">
       <div class="section-head">
-        <h2 id="frise-titre">La frise du temps</h2>
-        <p>Quarante ans de réussites. À gauche de 2026, ce qui a vraiment eu lieu ; à droite, ce que nous avons vu en 2046.</p>
+        <h2 id="frise-titre" data-i18n="frise_titre">La frise du temps</h2>
+        <p data-i18n="frise_desc">Quarante ans de réussites. À gauche de 2026, ce qui a vraiment eu lieu ; à droite, ce que nous avons vu en 2046.</p>
       </div>
       <div class="filtres" role="group" aria-label="Filtrer la frise">
-        <button type="button" class="filtre" data-filtre="tout" aria-pressed="true">Tout</button>
-        <button type="button" class="filtre" data-filtre="passe" aria-pressed="false">Passé réel (2006–2026)</button>
-        <button type="button" class="filtre" data-filtre="futur" aria-pressed="false">Futur vu (2026–2046)</button>
+        <button type="button" class="filtre" data-filtre="tout" aria-pressed="true" data-i18n="filtre_tout">Tout</button>
+        <button type="button" class="filtre" data-filtre="passe" aria-pressed="false" data-i18n="filtre_passe">Passé réel (2006–2026)</button>
+        <button type="button" class="filtre" data-filtre="futur" aria-pressed="false" data-i18n="filtre_futur">Futur vu (2026–2046)</button>
       </div>
       <ol class="frise" id="frise-liste"></ol>
       <p class="sr-only" aria-live="polite" id="frise-statut"></p>
@@ -70,9 +75,9 @@
     <!-- SALLE DU PASSÉ -->
     <section id="salle-passe" class="section salle salle-passe" aria-labelledby="passe-titre">
       <div class="section-head">
-        <p class="annee">Salle 1 · 2006 → 2026</p>
-        <h2 id="passe-titre">Salle du passé réel</h2>
-        <p>Des découvertes et des inventions qui ont vraiment eu lieu, et qui ont rendu le futur possible.</p>
+        <p class="annee" data-i18n="passe_kicker">Salle 1 · 2006 → 2026</p>
+        <h2 id="passe-titre" data-i18n="passe_titre">Salle du passé réel</h2>
+        <p data-i18n="passe_desc">Des découvertes et des inventions qui ont vraiment eu lieu, et qui ont rendu le futur possible.</p>
       </div>
       <div class="cartels" id="cartels-passe"></div>
     </section>
@@ -80,9 +85,9 @@
     <!-- SALLE DU FUTUR -->
     <section id="salle-futur" class="section salle salle-futur" aria-labelledby="futur-titre">
       <div class="section-head">
-        <p class="annee">Salle 2 · 2026 → 2046</p>
-        <h2 id="futur-titre">Salle du futur vu</h2>
-        <p>Ce que nous avons vu en 2046. Ces œuvres sont imaginées : à vous de les rendre réelles.</p>
+        <p class="annee" data-i18n="futur_kicker">Salle 2 · 2026 → 2046</p>
+        <h2 id="futur-titre" data-i18n="futur_titre">Salle du futur vu</h2>
+        <p data-i18n="futur_desc">Ce que nous avons vu en 2046. Ces œuvres sont imaginées : à vous de les rendre réelles.</p>
       </div>
       <div class="cartels" id="cartels-futur"></div>
     </section>
@@ -90,8 +95,8 @@
     <!-- VISITE GUIDÉE -->
     <section id="visite" class="section visite" aria-labelledby="visite-titre">
       <div class="section-head">
-        <h2 id="visite-titre">Visite guidée</h2>
-        <p>Suivez le guide, œuvre par œuvre. Flèches gauche et droite du clavier pour avancer.</p>
+        <h2 id="visite-titre" data-i18n="visite_titre">Visite guidée</h2>
+        <p data-i18n="visite_desc">Suivez le guide, œuvre par œuvre. Flèches gauche et droite du clavier pour avancer.</p>
       </div>
       <div class="guide" id="guide" tabindex="0" aria-roledescription="visite guidée">
         <div class="guide-arche" aria-hidden="true"><span id="guide-arche-annee"></span></div>
@@ -102,20 +107,21 @@
           <p class="guide-epoque" id="guide-epoque"></p>
         </div>
         <div class="guide-nav">
-          <button type="button" class="btn btn-ghost" id="guide-prec">← Précédent</button>
+          <button type="button" class="btn btn-ghost" id="guide-prec" data-i18n="prec">← Précédent</button>
           <div class="progression" aria-hidden="true"><span id="guide-barre"></span></div>
           <span class="annee" id="guide-pos"></span>
-          <button type="button" class="btn btn-primary" id="guide-suiv">Suivant →</button>
+          <button type="button" class="btn btn-primary" id="guide-suiv" data-i18n="suiv">Suivant →</button>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Musée 2046 · Nuit de l'Info 2026, sujet 1 : le Musée des réussites de l'Humanité.</p>
-    <p class="small">Salle du passé : faits réels. Salle du futur : œuvres imaginées par l'équipe.</p>
+    <p data-i18n="footer1">Musée 2046 · Nuit de l'Info 2026, sujet 1 : le Musée des réussites de l'Humanité.</p>
+    <p class="small" data-i18n="footer2">Salle du passé : faits réels. Salle du futur : œuvres imaginées par l'équipe.</p>
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>
