@@ -33,7 +33,7 @@
     <section id="accueil" class="hero">
       <div class="hero-text">
         <p class="annee">Journal de bord · retour de 2046</p>
-        <h1>Les réussites de l'Humanité, de 2006 à 2046</h1>
+        <h1>Les réussites de l'Humanité, de 2006 à <span class="glitch-text" data-text="2046">2046</span></h1>
         <p class="lead">Nous sommes allés en 2046. Là-bas, l'humanité a trouvé une façon plus intelligente de vivre. Revenus en 2026, nos souvenirs s'effacent déjà : ce musée est notre façon de les transmettre avant qu'il ne soit trop tard.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#visite">Commencer la visite</a>
@@ -47,6 +47,8 @@
         <span class="band band-encre"></span>
         <span class="arche a1"></span><span class="arche a2"></span>
         <span class="arche a3"></span><span class="arche a4"></span><span class="arche a5"></span>
+        <span class="legende l-passe">2006 → 2026</span>
+        <span class="legende l-futur">2026 → 2046</span>
       </div>
     </section>
 
@@ -91,8 +93,8 @@
         <h2 id="visite-titre">Visite guidée</h2>
         <p>Suivez le guide, œuvre par œuvre. Flèches gauche et droite du clavier pour avancer.</p>
       </div>
-      <div class="guide" id="guide" tabindex="-1">
-        <div class="guide-arche" aria-hidden="true"></div>
+      <div class="guide" id="guide" tabindex="0" aria-roledescription="visite guidée">
+        <div class="guide-arche" aria-hidden="true"><span id="guide-arche-annee"></span></div>
         <div class="guide-corps" aria-live="polite">
           <p class="annee" id="guide-annee"></p>
           <h3 id="guide-titre"></h3>
@@ -101,6 +103,7 @@
         </div>
         <div class="guide-nav">
           <button type="button" class="btn btn-ghost" id="guide-prec">← Précédent</button>
+          <div class="progression" aria-hidden="true"><span id="guide-barre"></span></div>
           <span class="annee" id="guide-pos"></span>
           <button type="button" class="btn btn-primary" id="guide-suiv">Suivant →</button>
         </div>
