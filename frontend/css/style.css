@@ -53,8 +53,8 @@ a { color: var(--passe-texte); }
 .annee { font-family: var(--font-mono); font-size: 14px; line-height: 20px; letter-spacing: 0.06em; color: var(--encre-douce); margin: 0 0 var(--space-1); }
 .small { font-size: 14px; line-height: 20px; }
 
-.skip { position: absolute; left: -9999px; top: var(--space-2); z-index: 100; }
-.skip:focus { left: var(--space-2); background: var(--encre); color: var(--papier); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); }
+.skip { position: absolute; inset-inline-start: var(--space-2); top: -100px; z-index: 100; }
+.skip:focus { top: var(--space-2); background: var(--encre); color: var(--papier); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Boutons ---------- */
@@ -204,6 +204,21 @@ a { color: var(--passe-texte); }
 /* ---------- Pied de page ---------- */
 .site-footer { background: var(--papier-2); border-top: 1px solid var(--trait); padding: var(--space-3) max(var(--space-3), calc((100% - var(--largeur)) / 2)); color: var(--encre-douce); }
 .site-footer p { margin: 0 0 4px; }
+
+
+/* ---------- Sélecteur de langue ---------- */
+.langue { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--trait); border-radius: var(--radius-full); padding: 4px 10px; background: var(--papier); }
+.langue:focus-within { border-color: var(--futur); }
+.langue svg { width: 18px; height: 18px; fill: none; stroke: var(--encre-douce); stroke-width: 1.6; }
+.langue select { border: 0; background: transparent; font: 600 14px/20px var(--font-sans); color: var(--encre); cursor: pointer; padding: 2px 0; }
+.langue select:focus { outline: none; }
+
+/* Arabe / chinois : polices système adaptées, pas d'espacement latin */
+:lang(ar) body, :lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) .titre { font-family: "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif; letter-spacing: 0; }
+:lang(zh) body, :lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(zh) .titre { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; letter-spacing: 0; }
+:lang(ar) .annee, :lang(ar) .guide-epoque, :lang(ar) .etiquette, :lang(zh) .annee { letter-spacing: 0; }
+[dir="rtl"] .hero-art { transform: scaleX(-1); }
+[dir="rtl"] .hero-art .legende { transform: scaleX(-1); }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 860px) {
