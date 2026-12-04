@@ -1,4 +1,16 @@
 // « Système d'exploitation » du musée : fenêtres, barre des tâches, menu Démarrer, erreurs, horloge.
+// Chaque fenêtre a trois boutons : Ranger (dans la barre des tâches), Agrandir (grand format, plus de détails) et Fermer.
+
+Object.entries({
+  fr: { os_ranger: "Ranger dans la barre des tâches", os_agrandir: "Agrandir", os_restaurer: "Taille normale" },
+  en: { os_ranger: "Put away in the taskbar", os_agrandir: "Enlarge", os_restaurer: "Normal size" },
+  ar: { os_ranger: "وضع في شريط المهام", os_agrandir: "تكبير", os_restaurer: "الحجم العادي" },
+  zh: { os_ranger: "收到任务栏", os_agrandir: "放大", os_restaurer: "正常大小" },
+  es: { os_ranger: "Guardar en la barra de tareas", os_agrandir: "Ampliar", os_restaurer: "Tamaño normal" },
+  it: { os_ranger: "Metti nella barra delle applicazioni", os_agrandir: "Ingrandisci", os_restaurer: "Dimensione normale" },
+  pt: { os_ranger: "Guardar na barra de tarefas", os_agrandir: "Ampliar", os_restaurer: "Tamanho normal" },
+}).forEach(([l, t]) => { if (window.I18N?.[l]) Object.assign(window.I18N[l], t); });
+
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -65,11 +77,45 @@
   }
   window.ouvrirFenetre = ouvrir;
 
+  /* Agrandir : la fenêtre occupe tout le bureau et affiche plus de détails (voir .agrandie dans style.css) */
+  function agrandir(f, etat = !f.classList.contains("agrandie")) {
+    f.classList.toggle("agrandie", etat);
+    activer(f);
+    libellesCommandes(f);
+    dispatchEvent(new Event("resize")); // globe, cartes et bandeau reprennent la bonne taille
+  }
+  function libellesCommandes(f) {
+    const g = $("[data-agrandir]", f);
+    if (g) {
+      const grand = f.classList.contains("agrandie");
+      g.textContent = grand ? "❐" : "□";
+      g.setAttribute("aria-label", window.t(grand ? "os_restaurer" : "os_agrandir"));
+      g.setAttribute("aria-pressed", String(grand));
+      g.title = g.getAttribute("aria-label");
+    }
+    const r = $("[data-reduire]", f);
+    if (r) { r.setAttribute("aria-label", window.t("os_ranger")); r.title = window.t("os_ranger"); }
+    const x = $(".barre-titre [data-fermer]", f);
+    if (x) x.title = window.t("os_fermer");
+  }
+  // Ajoute le bouton Agrandir entre Ranger et Fermer dans chaque fenêtre du musée
+  function ajouterAgrandir(f) {
+    const cmd = $(".barre-titre .commandes", f);
+    if (!cmd || $("[data-agrandir]", cmd)) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "cmd agrandir";
+    b.dataset.agrandir = "";
+    cmd.insertBefore(b, $("[data-fermer]", cmd));
+    $(".barre-titre", f).addEventListener("dblclick", (e) => { if (!e.target.closest("button")) agrandir(f); });
+    libellesCommandes(f);
+  }
+
   /* Déplacement à la souris / au doigt par la barre de titre */
   function rendreDeplacable(f) {
     const barre = $(".barre-titre", f);
     barre.addEventListener("pointerdown", (e) => {
-      if (petitEcran() || e.target.closest("button")) return;
+      if (petitEcran() || f.classList.contains("agrandie") || e.target.closest("button")) return;
       activer(f);
       const r = f.getBoundingClientRect();
       const bureau = $("#bureau").getBoundingClientRect();
@@ -137,6 +183,8 @@
   /* ---------- Démarrage ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     $$(".fenetre[data-app]").forEach(rendreDeplacable);
+    $$(".fenetre[data-app]").forEach(ajouterAgrandir);
+    document.addEventListener("langue", () => $$(".fenetre[data-app]").forEach(libellesCommandes));
 
     document.addEventListener("click", (e) => {
       const o = e.target.closest("[data-ouvrir]");
@@ -144,6 +192,7 @@
       const f = e.target.closest(".fenetre[data-app]");
       if (e.target.closest("[data-fermer]") && f) fermer(f.dataset.app);
       if (e.target.closest("[data-reduire]") && f) reduire(f.dataset.app);
+      if (e.target.closest("[data-agrandir]") && f) agrandir(f);
       if (!e.target.closest("#menu-demarrer, #demarrer")) fermerMenu();
     });
 
