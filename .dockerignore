@@ -1,0 +1,8 @@
+.git
+.vscode
+.claude
+backend/target
+# Ne jamais mettre la clé API dans l'image : elle se règle dans les variables d'environnement de Render
+backend/docagent.properties
+**/node_modules
+ 
