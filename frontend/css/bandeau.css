@@ -39,6 +39,8 @@ button.bd-item:focus-visible { outline: 2px dashed var(--ambre); outline-offset:
 .bd-detail { color: #9fb0a2; max-width: 60ch; overflow: hidden; text-overflow: ellipsis; }
 .bd-etiquette { background: #e0a040; color: #111; padding: 2px 6px; font: bold 11px/1 var(--font-os); }
 .bd-item.flash { background: rgba(224, 160, 64, .16); }
+.bd-item.projection .bd-fleche { color: #5fb3e8; }
+.bd-projection { border: 1px dashed #5fb3e8; color: #9fd3f5; padding: 1px 5px; font-size: 11px; }
 
 .bd-pause, .bd-fermer {
   flex: none; width: 34px; border: 0; border-inline-start: 1px solid rgba(255, 255, 255, .15); cursor: pointer;

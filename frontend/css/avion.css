@@ -1,0 +1,38 @@
+/* avion.css — Vol_temporel.exe */
+.fenetre.avion .contenu {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr); gap: 14px;
+  background: #07101c; color: #dbe9f6;
+}
+.avion .av-entete { grid-column: 1 / -1; }
+.avion h2 { color: #e6b85c; margin: 0 0 4px; }
+.avion .desc { margin: 0; color: #a9c3d8; max-width: 70ch; }
+.avion :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.av-scene { position: relative; border: 2px solid #2c4a66; border-radius: 10px; overflow: hidden; background: #050a14; }
+.av-scene canvas { display: block; width: 100%; height: auto; aspect-ratio: 640 / 420; }
+.av-hud {
+  position: absolute; inset: 8px 10px auto 10px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  pointer-events: none; text-shadow: 0 1px 3px #000;
+}
+.av-hud #av-annee { font: 2.4rem/1 "VT323", monospace; color: #fff3bf; }
+.av-hud #av-statut { font-size: .9rem; color: #cfe6ff; }
+
+.av-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.av-controles input[type="range"] { flex: 1 1 100%; accent-color: #e6b85c; }
+.av-graduations { display: flex; justify-content: space-between; width: 100%; font-size: .75rem; color: #7fa2bd; }
+
+.av-cote { min-width: 0; max-height: 520px; overflow: auto; padding-inline-end: 4px; }
+.av-cote h3 { margin: 0 0 8px; color: #8fd694; font-size: 1.05rem; }
+.av-carte {
+  background: rgba(255,255,255,.06); border: 1px solid #2c4a66; border-inline-start: 4px solid #e0a040;
+  border-radius: 8px; padding: 8px 10px; margin-bottom: 8px;
+}
+.av-carte.futur { border-inline-start-color: #8fd694; }
+.av-carte p { margin: 4px 0 6px; font-size: .85rem; color: #c3d6e6; }
+.av-badge { margin-inline-start: 8px; font-size: .72rem; padding: 1px 8px; border-radius: 999px; background: #17314a; color: #cfe6ff; }
+.av-vide, .av-note { font-size: .85rem; color: #8fb0c9; }
+
+@media (max-width: 760px) {
+  .fenetre.avion .contenu { grid-template-columns: 1fr; }
+  .av-cote { max-height: none; }
+}

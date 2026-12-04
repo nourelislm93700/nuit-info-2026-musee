@@ -19,3 +19,6 @@
 .btn.mini { min-height: 22px; padding: 1px 8px; font-size: 11px; margin-inline-start: 6px; }
 .da-alertes li { color: #7a4e12; }
 .da-synthese, .da-json { margin: 0; white-space: pre-wrap; font: 12px/1.45 var(--font-mono); background: var(--ecran); color: #d9e6d9; padding: 8px; max-height: 220px; overflow: auto; }
+.da-fiche { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0; font-size: 13px; }
+.da-fiche dt { font-weight: bold; color: var(--encre-douce); }
+.da-fiche dd { margin: 0; overflow-wrap: anywhere; }
