@@ -36,16 +36,17 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_BANDEAU)) {
   async function nouvellesEvenements() {
     const evs = window.EVENEMENTS_CHRONO || [];
     const traduits = await Promise.all(evs.map((ev) => (window.textesEvenement ? window.textesEvenement(ev) : Promise.resolve(langue() === "fr" ? ev.fr : ev.en)).catch(() => ev.en)));
-    return evs.map((ev, i) => ({ type: "evenement", id: ev.id, gravite: ev.gravite, annee: ev.annee, titre: traduits[i].titre, detail: traduits[i].chiffres?.[0] || "" }));
+    return evs.map((ev, i) => ({ type: "evenement", id: ev.id, gravite: ev.gravite, annee: ev.annee, projection: ev.projection, fleche: ev.projection ? "◇" : undefined, titre: traduits[i].titre, detail: traduits[i].chiffres?.[0] || "" }));
   }
 
   function article(n, copie) {
-    const b = elt(n.id ? "button" : "span", `bd-item ${n.gravite || "info"}${n.type === "flash" ? " flash" : ""}`);
+    const b = elt(n.id ? "button" : "span", `bd-item ${n.gravite || "info"}${n.type === "flash" ? " flash" : ""}${n.projection ? " projection" : ""}`);
     if (n.id) { b.type = "button"; b.dataset.id = n.id; }
     if (copie) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
     if (n.type === "flash") b.append(elt("span", "bd-etiquette", window.t("bd_flash")));
     b.append(elt("span", "bd-fleche", n.fleche || FLECHE[n.gravite] || "▲"));
     if (n.annee) b.append(elt("b", "bd-annee", String(n.annee)));
+    if (n.projection) b.append(elt("span", "bd-projection", window.t("ch_projection")));
     b.append(elt("span", "bd-titre", n.titre));
     if (n.valeur) { const v = elt("span", "bd-valeur", n.valeur); if (n.classeValeur) v.classList.add(n.classeValeur); b.append(v); }
     if (n.detail) b.append(elt("span", "bd-detail", n.detail));
