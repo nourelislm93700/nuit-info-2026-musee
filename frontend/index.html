@@ -233,7 +233,7 @@
       </div>
     </section>
 
-    <!-- Fenêtre : Corbeille -->
+    <!-- Fenêtre : Capteurs réels -->
     <section class="fenetre donnees" id="fen-donnees" data-app="donnees" data-titre="Capteurs_reels.exe" data-i18n-titre="os_donnees" role="dialog" aria-labelledby="donnees-titre" hidden style="--x:260px;--y:40px;--w:720px">
       <header class="barre-titre">
         <span class="titre" data-i18n="os_donnees">Capteurs_reels.exe</span>
@@ -378,8 +378,13 @@
       </header>
       <div class="contenu">
         <div>
-          <h2 id="ca-titre" data-i18n="ca_titre">Passé réel ou futur imaginé ?</h2>
-          <p class="desc" data-i18n="ca_regle">Misez vos jetons.</p>
+          <h2 id="ca-titre" data-i18n="ca_titre">Archives 2006–2026 ou chroniques de 2046 ?</h2>
+          <p class="desc" data-i18n="ca_regle">Misez vos jetons : archives 2006–2026 ou chroniques rapportées de 2046 ? Le croupier IA donne son avis… et bluffe 1 fois sur 5.</p>
+        </div>
+        <div class="ca-modes" role="group" aria-label="Modes de jeu">
+          <button type="button" class="filtre ca-mode" data-mode="table" aria-pressed="true">Table Chrono</button>
+          <button type="button" class="filtre ca-mode" data-mode="roue" aria-pressed="false">Roue temporelle</button>
+          <button type="button" class="filtre ca-mode" data-mode="annees" aria-pressed="false">Plus récent / Plus ancien</button>
         </div>
         <div class="ca-barre">
           <span class="ca-compteur"><span data-i18n="ca_jetons">Jetons</span> <strong id="ca-jetons">20</strong></span>
@@ -389,10 +394,11 @@
             <button type="button" class="jeton" data-mise="1" style="--c:#2f6b3d" aria-pressed="true">1</button>
             <button type="button" class="jeton" data-mise="5" style="--c:#b0244f">5</button>
             <button type="button" class="jeton" data-mise="10" style="--c:#1d4d6b">10</button>
+            <button type="button" class="jeton" data-mise="all" style="--c:#8a5a14" data-i18n="ca_allin">Tout miser</button>
           </div>
         </div>
         <div class="ca-outils">
-          <button type="button" class="btn" id="ca-hasard" data-i18n="ca_hasard">🎲 Œuvre au hasard</button>
+          <button type="button" class="btn" id="ca-hasard" data-i18n="ca_hasard">🎰 Machine temporelle</button>
           <span class="ca-roue" id="ca-roue" aria-live="polite">----</span>
           <button type="button" class="btn" id="ca-son" aria-pressed="true">🔊 Son</button>
         </div>
@@ -526,29 +532,30 @@
       <li><button type="button" data-ouvrir="portail" data-i18n="f_portail">Portail_temporel.exe</button></li>
       <li><button type="button" data-ouvrir="casino" data-i18n="f_casino">Casino_temporel.exe</button></li>
       <li><button type="button" data-ouvrir="docagent" data-i18n="f_docagent">DocAgent.exe</button></li>
+      <li><button type="button" data-ouvrir="corbeille" data-i18n="os_corbeille">Corbeille</button></li>
     </ul>
     <button type="button" class="eteindre" id="eteindre" data-i18n="os_eteindre">Éteindre</button>
   </div>
 
   <p class="pied sr-only" data-i18n="footer2">Salle du passé : faits réels. Salle du futur : œuvres imaginées par l'équipe.</p>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/i18n-extra.js"></script>
-  <script src="js/traduction-api.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/donnees.js"></script>
-  <script src="js/population.js"></script>
-  <script src="js/images.js"></script>
-  <script src="js/chronologie.js"></script>
-  <script src="js/bandeau.js"></script>
-  <script src="js/verification.js"></script>
-  <script src="js/casino.js"></script>
-  <script src="js/docagent.js"></script>
-  <script src="js/portail.js"></script>
-  <script src="js/smartphone.js"></script>
-  <script src="js/os.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/glitch.js"></script>
-  <script src="js/onboarding.js"></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/i18n-extra.js" defer></script>
+  <script src="js/traduction-api.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/donnees.js" defer></script>
+  <script src="js/population.js" defer></script>
+  <script src="js/images.js" defer></script>
+  <script src="js/chronologie.js" defer></script>
+  <script src="js/bandeau.js" defer></script>
+  <script src="js/verification.js" defer></script>
+  <script src="js/casino.js" defer></script>
+  <script src="js/docagent.js" defer></script>
+  <script src="js/portail.js" defer></script>
+  <script src="js/smartphone.js" defer></script>
+  <script src="js/os.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/glitch.js" defer></script>
+  <script src="js/onboarding.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+/* Fond d'écran 3D (js/fond3d.js) et icônes du bureau, plus grandes et animées */
+.bureau { background: radial-gradient(ellipse at 60% 45%, #0f2a44 0%, #071423 55%, #030912 100%); }
+.bureau::before { display: none; }
+.fond3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+.pop-fond { display: none; } /* l'ancienne carte plate laisse la place au globe */
+
+/* Icônes : plus grandes, qui flottent doucement, et réagissent au survol */
+.icones { grid-template-rows: repeat(auto-fill, 104px); grid-auto-columns: 118px; gap: 6px 8px; }
+.icone { width: 118px; padding: 6px 4px; border-radius: 12px; animation: flotte 4.5s ease-in-out infinite; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), background .2s; }
+.icone:nth-child(3n + 1) { animation-delay: -1.5s; }
+.icone:nth-child(3n + 2) { animation-delay: -3s; }
+.icone svg { width: 56px; height: 56px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)) drop-shadow(0 0 10px rgba(90, 190, 255, .25)); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.icone span { font-size: 13px; text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, .8); }
+.icone:hover, .icone:focus-visible { animation-play-state: paused; transform: translateY(-6px) scale(1.06); background: rgba(90, 190, 255, .16); }
+.icone:hover svg, .icone:focus-visible svg { transform: rotate(-6deg) scale(1.12); }
+.icone:active svg { transform: scale(.92); }
+@keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* Les fenêtres s'ouvrent à droite de la zone d'icônes (largeur mesurée par js/os.js) */
+.fenetre { left: clamp(12px, max(var(--x), var(--zone-icones, 260px)), calc(100vw - min(var(--w), calc(100vw - 24px)) - 12px)); }
+
+@media (max-width: 760px) {
+  .icone { width: auto; }
+  .fond3d { position: fixed; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icone, .icone svg { animation: none; transition: none; }
+}

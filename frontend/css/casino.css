@@ -1,41 +1,120 @@
-/* Défi All in UX : Casino_temporel.exe — tapis vert usé, jetons, carte qui se retourne */
-.casino .contenu { display: grid; gap: 10px; background: radial-gradient(ellipse at 50% 30%, #1f5a35, #0f2f1c 70%, #0a1f12); color: #e9f2ea; }
-.casino h2 { color: #f3d98b; text-shadow: 0 2px 0 #000; }
-.casino .desc { color: #cfe3d2; }
-.ca-barre { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font: 18px/1 var(--font-pixel); }
-.ca-compteur { background: rgba(0, 0, 0, .35); border: 1px solid #f3d98b55; padding: 4px 10px; border-radius: 4px; }
-.ca-compteur strong { color: #f3d98b; font-weight: normal; font-size: 24px; }
-.ca-mises { display: flex; gap: 6px; align-items: center; font: 14px var(--font-os); }
-.jeton { width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font: bold 13px var(--font-os); color: #fff;
-  border: 3px dashed rgba(255, 255, 255, .8); background: var(--c, #b0244f); box-shadow: 0 2px 0 #000, inset 0 0 0 3px var(--c, #b0244f); }
-.jeton[aria-pressed="true"] { outline: 2px solid #f3d98b; outline-offset: 2px; transform: translateY(-2px); }
-.ca-outils { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.ca-roue { display: inline-block; min-width: 3.2em; text-align: center; font: 22px/1 var(--font-pixel); color: #f3d98b; background: #000; padding: 4px 8px; border: 1px solid #f3d98b66; }
-.ca-chances { margin: 0; font: 12px var(--font-mono); color: #cfe3d2; }
+/* casino-ui.css — Blackjack. À charger après css/casino.css */
+.fenetre.casino {
+  --feutre: #0f3d2a; --feutre-clair: #1a6a46; --or: #e6b85c; --ivoire: #fff8e7;
+  --ok: #7be0a0; --ko: #ff7a90;
+}
+.casino .contenu {
+  background: radial-gradient(120% 80% at 50% 0%, var(--feutre-clair), var(--feutre) 60%, #08241a);
+  color: var(--ivoire);
+}
+.casino h2 { color: var(--or); }
+.casino .desc { color: #cfe6d8; max-width: 62ch; }
+.casino :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-.ca-plateau { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center; }
-.ca-carte { position: relative; width: 220px; aspect-ratio: 5 / 7; perspective: 900px; }
-.ca-face, .ca-dos { position: absolute; inset: 0; border-radius: 10px; padding: 14px; backface-visibility: hidden; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
-.ca-face { background: #f6f1e4; color: #161616; border: 6px double #b0244f; align-items: center; text-align: center; }
-.ca-dos { transform: rotateY(180deg); background: #f6f1e4; color: #161616; border: 6px double var(--ambre-sombre); overflow: auto; justify-content: flex-start; }
-.ca-dos.futur { border-color: var(--vert-sombre); }
-.ca-carte.retournee .ca-face { transform: rotateY(-180deg); }
-.ca-carte.retournee .ca-dos { transform: rotateY(0); }
-.ca-symbole { position: absolute; top: 8px; inset-inline-start: 12px; font-size: 26px; color: #b0244f; }
-.ca-symbole.bas { top: auto; bottom: 8px; inset-inline-start: auto; inset-inline-end: 12px; transform: rotate(180deg); }
-.ca-titre { font: 24px/1.15 var(--font-pixel); margin: 0; }
-.ca-annee { font: 40px/1 var(--font-pixel); margin: 0; }
-.ca-ep { margin: 4px 0 8px; font: bold 13px var(--font-os); }
-.ca-texte { font-size: 12px; line-height: 1.4; margin: 0; }
-.ca-croupier { background: rgba(0, 0, 0, .35); border: 1px solid #f3d98b55; border-radius: 8px; padding: 10px 12px; }
-.ca-avatar { font-size: 26px; display: block; }
-.ca-croupier strong { color: #f3d98b; font: 20px var(--font-pixel); font-weight: normal; }
-.ca-croupier p { margin: 4px 0 0; font: 15px/1.4 var(--font-mono); }
-.ca-paris { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.ca-pari { min-height: 54px; display: grid; gap: 2px; font-size: 15px; }
-.ca-pari small { font: 13px var(--font-mono); color: #3c3d3e; }
-.ca-message { margin: 0; font: 16px/1.3 var(--font-mono); }
-.ca-message.ok { color: #9ff0a6; } .ca-message.ko { color: #ffb0c4; }
-.ca-jackpot { margin: 0; font: 30px/1 var(--font-pixel); color: #f3d98b; text-shadow: 0 0 12px #f3d98b; animation: clignote .5s steps(1) 6; }
-@media (max-width: 760px) { .ca-plateau { grid-template-columns: 1fr; justify-items: center; } }
-@media (prefers-reduced-motion: reduce) { .ca-face, .ca-dos { transition: none; } }
+/* Barre */
+.ca-barre {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+  background: rgba(0,0,0,.35); border: 1px solid #2c6b4c; border-radius: 10px; padding: 8px 12px;
+}
+.ca-barre #ca-son { margin-inline-start: auto; }
+.ca-compteur { display: inline-flex; align-items: baseline; gap: 6px; }
+.ca-compteur strong { font-size: 1.5em; color: var(--or); font-variant-numeric: tabular-nums; }
+.ca-jauge { display: inline-flex; gap: 4px; align-self: center; }
+.ca-jauge i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--or); background: #0a2a1d; }
+.ca-jauge i.on { background: var(--or); box-shadow: 0 0 6px var(--or); }
+
+/* Table de blackjack */
+.bj-table {
+  position: relative; margin-top: 12px; padding: 14px 16px 18px;
+  background: radial-gradient(ellipse at 50% 40%, #1f7a50 0%, #115a3a 55%, #0b3d28 100%);
+  border: 6px solid #4a2a12; border-radius: 24px 24px 160px 160px / 24px 24px 90px 90px;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.55), 0 0 0 2px var(--or);
+  display: grid; gap: 6px; min-height: 380px; grid-template-rows: auto auto auto auto;
+}
+.bj-main { min-height: 130px; }
+.bj-main.vide { opacity: 0; }
+.bj-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.bj-total {
+  background: rgba(0,0,0,.55); color: var(--or); border: 1px solid var(--or);
+  border-radius: 999px; padding: 1px 10px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.bj-cartes { display: flex; padding-inline-start: 4px; }
+.bj-cartes .bj-carte + .bj-carte { margin-inline-start: -26px; }
+
+.bj-centre { text-align: center; line-height: 1.2; border-block: 1px solid rgba(230,184,92,.35); padding: 6px 0; }
+.bj-arc { display: block; color: var(--or); font-weight: 700; letter-spacing: .05em; }
+.bj-arc.petit { font-weight: 400; font-size: .8em; color: #cfe6d8; }
+
+.bj-spot {
+  justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 86px; height: 86px; justify-content: center; border-radius: 50%;
+  border: 2px dashed rgba(230,184,92,.7); font-size: .8em; color: #cfe6d8; margin-top: 6px;
+}
+.bj-pile { font-size: 1.5rem; font-weight: 700; color: var(--or); font-variant-numeric: tabular-nums; }
+
+/* Cartes à jouer */
+.bj-carte {
+  position: relative; width: 66px; height: 94px; border-radius: 8px; flex: none;
+  background: #fffdf6; color: #1b1b1b; border: 1px solid #b9b3a0;
+  box-shadow: 0 4px 10px rgba(0,0,0,.45); font-weight: 700;
+}
+.bj-carte.rouge { color: #c1122f; }
+.bj-carte .coin { position: absolute; white-space: pre; text-align: center; font-size: .95rem; line-height: 1.05; }
+.bj-carte .coin.haut { top: 5px; inset-inline-start: 6px; }
+.bj-carte .coin.bas { bottom: 5px; inset-inline-end: 6px; transform: rotate(180deg); }
+.bj-carte .centre { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; }
+.bj-carte.dos {
+  background:
+    repeating-linear-gradient(45deg, #7a1530 0 6px, #9a2040 6px 12px);
+  border: 4px solid #fffdf6; outline: 1px solid #b9b3a0;
+}
+.bj-carte.neuve { animation: bj-donne .45s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes bj-donne {
+  from { transform: translate(120px, -140px) rotate(25deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Message & commandes */
+.ca-message { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(0,0,0,.35); min-height: 2.2em; }
+.ca-message.ok { border-inline-start: 5px solid var(--ok); color: var(--ok); font-weight: 700; }
+.ca-message.ko { border-inline-start: 5px solid var(--ko); color: var(--ko); font-weight: 700; }
+.bj-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.bj-act { flex: 1 1 110px; padding: 12px 8px; font-weight: 700; border: 2px solid var(--or); border-radius: 10px; color: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.5); }
+.bj-act.tirer { background: linear-gradient(#2f8f55, #175a33); }
+.bj-act.rester { background: linear-gradient(#b8651b, #7a3f0c); }
+.bj-act.doubler { background: linear-gradient(#6b3a8a, #44205c); }
+.bj-act:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.bj-act:disabled { opacity: .4; cursor: not-allowed; }
+.bj-donner { margin-inline-start: auto; }
+.bj-attente { font-style: italic; color: #cfe6d8; }
+
+/* Jetons */
+.ca-mises { display: flex; gap: 8px; align-items: center; }
+.jeton {
+  --c: #2f6b3d; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; color: #fff; font: 700 .85rem/1 inherit;
+  border: 3px dashed rgba(255,255,255,.85); background: var(--c);
+  box-shadow: 0 3px 0 rgba(0,0,0,.45), inset 0 0 0 4px var(--c); transition: transform .12s;
+}
+.jeton:hover { transform: translateY(-3px); }
+.jeton:active { transform: translateY(1px); }
+
+/* Archive & historique */
+.bj-archive {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px;
+  background: linear-gradient(160deg, #fff3d6, #f1d9a2); color: #2b1a00; border-radius: 10px; padding: 8px 12px;
+  border: 2px solid #5c3d0c;
+}
+.bj-archive span { flex: 1 1 200px; }
+.ca-historique { margin-top: 14px; }
+.ca-historique h3 { margin: 0 0 6px; color: var(--or); font-size: 1rem; }
+.ca-historique ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ca-historique li { padding: 2px 10px; border-radius: 999px; font-size: .8rem; background: rgba(0,0,0,.4); border: 1px solid #cfe6d8; font-variant-numeric: tabular-nums; }
+.ca-historique li.ok { color: var(--ok); border-color: var(--ok); }
+.ca-historique li.ko { color: var(--ko); border-color: var(--ko); }
+
+@media (max-width: 560px) {
+  .bj-carte { width: 56px; height: 80px; }
+  .bj-cartes .bj-carte + .bj-carte { margin-inline-start: -22px; }
+  .bj-donner { margin-inline-start: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .bj-carte.neuve { animation: none; } }

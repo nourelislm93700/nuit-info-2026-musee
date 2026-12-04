@@ -55,3 +55,6 @@
 .da-alertes small { color: var(--encre-douce); }
 .da-alertes .cliquable { cursor: pointer; text-decoration: underline dotted; }
 .da-journal .da-attente { color: #e8c35a; }
+.da-fiche { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0; font-size: 13px; }
+.da-fiche dt { font-weight: bold; color: var(--encre-douce); }
+.da-fiche dd { margin: 0; overflow-wrap: anywhere; }
