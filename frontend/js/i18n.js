@@ -21,7 +21,7 @@ window.I18N = {
     prec: "← Précédent", suiv: "Suivant →",
     footer1: "Musée 2046 · Nuit de l'Info 2026, sujet 1 : le Musée des réussites de l'Humanité.",
     footer2: "Salle du passé : faits réels. Salle du futur : œuvres imaginées par l'équipe.",
-    ecouter: "Écouter le guide →", imaginee: "Œuvre imaginée", oeuvre: "Œuvre",
+    ecouter: "Écouter le guide →", voter: "Voter pour", imaginee: "Œuvre imaginée", oeuvre: "Œuvre",
     ep_passe: "Passé réel", ep_futur: "Futur vu en 2046", aujourdhui: "Aujourd'hui", affichees: "œuvres affichées",
     voir_visite: "voir dans la visite guidée",
     titres: {}
@@ -46,7 +46,7 @@ window.I18N = {
     prec: "← Previous", suiv: "Next →",
     footer1: "Musée 2046 · Nuit de l'Info 2026, topic 1: the Museum of Humanity's Achievements.",
     footer2: "Past room: real facts. Future room: works imagined by the team.",
-    ecouter: "Listen to the guide →", imaginee: "Imagined work", oeuvre: "Work",
+    ecouter: "Listen to the guide →", voter: "Vote for", imaginee: "Imagined work", oeuvre: "Work",
     ep_passe: "Real past", ep_futur: "Future seen in 2046", aujourdhui: "Today", affichees: "works shown",
     voir_visite: "open in the guided tour",
     titres: {

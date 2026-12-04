@@ -175,6 +175,7 @@ a { color: var(--passe-texte); }
 .cartel-corps p { font-size: 15.5px; line-height: 24px; color: var(--encre-douce); margin-bottom: var(--space-2); }
 .cartel-corps .voir { margin-top: auto; align-self: flex-start; font: 600 14px/20px var(--font-sans); color: var(--futur); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .salle-passe .cartel-corps .voir { color: var(--passe-texte); }
+.cartel-corps .vote { align-self: flex-start; margin-bottom: var(--space-1); font: 600 14px/20px var(--font-sans); color: var(--glitch); background: none; border: 1px solid currentColor; border-radius: var(--radius-sm); padding: 2px 10px; cursor: pointer; }
 .etiquette { display: inline-block; font: 500 12px/1 var(--font-mono); letter-spacing: .06em; padding: 5px 8px; border-radius: var(--radius-sm); background: var(--futur-clair); color: var(--futur); margin-bottom: var(--space-1); }
 
 /* ---------- Visite guidée ---------- */

@@ -18,6 +18,19 @@ async function chargerOeuvres() {
   }
 }
 
+// Votes partagés avec la version terminal (curl -d "id=..." /vote). null : API absente, pas de bouton.
+let VOTES = null;
+
+async function chargerVotes() {
+  if (location.protocol === "file:") return null;
+  try {
+    const res = await fetch("/api/votes");
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
 const $ = (sel) => document.querySelector(sel);
 const libelleEpoque = (e) => (e === "passe" ? t("ep_passe") : t("ep_futur"));
 
@@ -76,6 +89,24 @@ function lierFiltres() {
   });
 }
 
+/* ---------- Votes ---------- */
+function boutonVote(o) {
+  if (!VOTES) return null;
+  const bouton = creer("button", { type: "button", class: "vote", "aria-label": `${t("voter")} ${tTitre(o)}`, text: `♥ ${VOTES[o.id] ?? 0}` });
+  bouton.addEventListener("click", async () => {
+    try {
+      const res = await fetch(`/api/votes/${encodeURIComponent(o.id)}`, { method: "POST" });
+      if (!res.ok) return;
+      const { votes } = await res.json();
+      VOTES[o.id] = votes;
+      bouton.textContent = `♥ ${votes}`;
+    } catch {
+      /* API indisponible : on garde l'ancien compteur */
+    }
+  });
+  return bouton;
+}
+
 /* ---------- Salles ---------- */
 function afficherSalle(conteneur, oeuvres, tous, allerA) {
   conteneur.replaceChildren();
@@ -89,6 +120,7 @@ function afficherSalle(conteneur, oeuvres, tous, allerA) {
         o.epoque === "futur" ? creer("span", { class: "etiquette", text: t("imaginee") }) : null,
         creer("h3", { text: tTitre(o) }),
         creer("p", { text: o.texte }),
+        boutonVote(o),
         voir,
       ]),
     ]));
@@ -135,7 +167,8 @@ function creerVisite(oeuvres) {
 }
 
 /* ---------- Démarrage ---------- */
-chargerOeuvres().then((oeuvres) => {
+Promise.all([chargerOeuvres(), chargerVotes()]).then(([oeuvres, votes]) => {
+  VOTES = votes;
   oeuvres = [...oeuvres].sort((a, b) => a.annee - b.annee);
   if (!oeuvres.length) return;
   const visite = creerVisite(oeuvres);
