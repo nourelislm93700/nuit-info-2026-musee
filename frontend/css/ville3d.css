@@ -1,35 +1,57 @@
-/* Ville_3D.exe : plein écran par-dessus le bureau (js/ville3d.js) */
-.ville3d { position: fixed; inset: 0; z-index: 7000; background: #120a26; color: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
+/* Ville_3D.exe : plein écran par-dessus le bureau (js/ville3d.js) — interface de jeu de ville des années 2000 */
+.ville3d { position: fixed; inset: 0; z-index: 7000; background: #9aa4af; color: #fff; font-family: "Arial Black", "Segoe UI", system-ui, sans-serif; }
 .ville3d[hidden] { display: none; }
 .vi-scene, .vi-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ville3d p { margin: 0; }
+/* texte « jeu » : blanc ou couleur, gros contour noir */
+.vi-coin span, .vi-grand, .vi-quartier, .vi-entrer { text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 3px 6px rgba(0, 0, 0, .6); }
+
 .vi-haut {
-  position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; align-items: center;
-  padding: 8px 18px; border-radius: 999px; background: rgba(10, 14, 30, .65); backdrop-filter: blur(8px);
-  border: 1px solid rgba(110, 200, 255, .45); font-size: 15px; white-space: nowrap;
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 16px; align-items: center;
+  padding: 6px 16px; border-radius: 6px; background: rgba(0, 0, 0, .45); font: 600 14px "Segoe UI", system-ui, sans-serif; white-space: nowrap;
 }
-.vi-titre { font-size: 18px; letter-spacing: 1px; color: #ffd166; text-shadow: 0 0 10px rgba(255, 140, 60, .8); }
+.vi-titre { color: #ffd166; letter-spacing: 1px; }
 .vi-compteur { color: #9fe8c8; font-variant-numeric: tabular-nums; }
-.vi-prochaine { color: #9fd3f5; }
-.vi-fleche { display: inline-block; color: #ffd166; font-size: 20px; transition: transform .1s linear; }
-.vi-carte { position: absolute; right: 16px; bottom: 16px; width: 180px; height: 180px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .7); box-shadow: 0 6px 20px rgba(0, 0, 0, .6); }
+.vi-prochaine { color: #cfe0f0; }
+.vi-fleche { display: inline-block; color: #ffd166; font-size: 20px; }
+
+/* heure et argent en haut à droite */
+.vi-coin { position: absolute; top: 56px; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-variant-numeric: tabular-nums; }
+.vi-heure { font-size: 34px; color: #f2f2f2; letter-spacing: 2px; }
+.vi-argent { font-size: 30px; color: #6fd27a; letter-spacing: 1px; }
+
+/* radar rond en bas à gauche */
+.vi-carte { position: absolute; left: 22px; bottom: 22px; width: 190px; height: 190px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), 0 6px 20px rgba(0, 0, 0, .6); }
+
+/* titre de découverte au centre, nom du quartier en bas à droite */
+.vi-grand {
+  position: absolute; top: 24%; left: 50%; transform: translate(-50%, -10px) scale(.96); max-width: 86vw; text-align: center;
+  font-size: clamp(22px, 3.4vw, 44px); color: #ffd166; opacity: 0; transition: opacity .35s, transform .35s; pointer-events: none;
+}
+.vi-grand.visible { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.vi-quartier { position: absolute; right: 28px; bottom: 70px; font-size: clamp(22px, 3vw, 40px); color: #e8f0ff; font-style: italic; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.vi-quartier.visible { opacity: 1; }
+
 .vi-notif {
-  position: absolute; top: 72px; right: 18px; width: min(360px, 80vw); padding: 14px 16px; border-radius: 14px;
-  background: rgba(10, 14, 30, .82); backdrop-filter: blur(10px); border-inline-start: 6px solid #6ee6a8;
+  position: absolute; top: 150px; right: 18px; width: min(340px, 80vw); padding: 12px 14px; border-radius: 6px;
+  background: rgba(0, 0, 0, .7); border-inline-start: 6px solid #6ee6a8; font: 14px "Segoe UI", system-ui, sans-serif;
   transform: translateX(120%); opacity: 0; transition: transform .45s cubic-bezier(.2, 1.3, .4, 1), opacity .3s;
 }
 .vi-notif.visible { transform: none; opacity: 1; }
 .vi-notif.critique { border-color: #ff5c85; } .vi-notif.majeure { border-color: #f0b450; } .vi-notif.projection { border-color: #6ec8ff; border-style: dashed; }
-.vi-notif .vi-annee { display: block; font: 28px/1 "VT323", monospace; color: #ffd166; }
-.vi-notif strong { display: block; font-size: 17px; margin: 4px 0; }
-.vi-notif p { margin: 0; font-size: 14px; color: #d8e6f5; }
-.vi-entrer { position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%); margin: 0; padding: 10px 20px; border-radius: 10px; background: rgba(255, 209, 102, .92); color: #2a1a00; font-weight: 700; animation: vi-pulse 1s ease-in-out infinite alternate; }
-@keyframes vi-pulse { to { transform: translateX(-50%) scale(1.06); } }
-.vi-aide { position: absolute; bottom: 16px; left: 16px; margin: 0; padding: 6px 12px; border-radius: 8px; background: rgba(10, 14, 30, .6); font-size: 13px; color: #cfe0f0; }
-.vi-etat { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; font-size: 20px; text-shadow: 0 2px 8px #000; }
-.vi-quitter { position: absolute; top: 14px; right: 16px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .6); background: rgba(176, 36, 79, .85); color: #fff; font-weight: 700; cursor: pointer; }
+.vi-notif .vi-annee { display: block; font: 26px/1 "VT323", monospace; color: #ffd166; }
+.vi-notif strong { display: block; font-size: 16px; margin: 4px 0; }
+.vi-notif p { color: #d8e6f5; }
+
+.vi-entrer { position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%); font-size: 22px; color: #fff; animation: vi-pulse .8s ease-in-out infinite alternate; }
+@keyframes vi-pulse { to { color: #ffd166; } }
+.vi-aide { position: absolute; bottom: 14px; left: 230px; right: 20px; text-align: center; font: 12px "Segoe UI", system-ui, sans-serif; color: #f0f4f8; text-shadow: 0 1px 3px #000; }
+.vi-etat { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 22px; text-shadow: 0 2px 8px #000; }
+.vi-quitter { position: absolute; top: 14px; left: 16px; padding: 7px 14px; border-radius: 6px; border: 2px solid rgba(255, 255, 255, .7); background: rgba(150, 30, 50, .85); color: #fff; font: 700 13px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
 .vi-quitter:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
-.vi-tactile { display: none; position: absolute; left: 16px; bottom: 56px; gap: 8px; }
-.vi-tactile button { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .6); background: rgba(10, 14, 30, .6); color: #fff; font-size: 20px; touch-action: none; }
-@media (pointer: coarse) { .vi-tactile { display: flex; } .vi-aide { display: none; } .vi-carte { width: 120px; height: 120px; } }
+.vi-tactile { display: none; position: absolute; right: 16px; bottom: 20px; gap: 8px; flex-wrap: wrap; width: 200px; justify-content: flex-end; }
+.vi-tactile button { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .6); background: rgba(0, 0, 0, .45); color: #fff; font-size: 20px; touch-action: none; }
+@media (pointer: coarse) { .vi-tactile { display: flex; } .vi-aide { display: none; } .vi-carte { width: 130px; height: 130px; } .vi-coin { top: 52px; } .vi-heure { font-size: 24px; } .vi-argent { font-size: 20px; } }
+@media (max-width: 700px) { .vi-haut { font-size: 12px; gap: 8px; top: 56px; } }
 body.en-ville .bandeau, body.en-ville .barre-taches { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .vi-entrer { animation: none; } .vi-notif { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .vi-entrer { animation: none; } .vi-notif, .vi-grand { transition: none; } }
