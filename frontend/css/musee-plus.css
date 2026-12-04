@@ -60,15 +60,8 @@
 .fc-nav { display: flex; justify-content: center; align-items: center; gap: 12px; }
 @media (prefers-reduced-motion: reduce) { .fc-interieur { transition: none; } }
 
-/* Jeux_video.exe (js/jeux.js) : défilé de jaquettes derrière les cartes */
-.jeux .contenu { position: relative; overflow: hidden; padding: 0; background: #0b0f1a; color: #eaf6ff; min-height: 560px; }
-.jx-defile { position: absolute; inset: 0; display: flex; align-items: center; opacity: .28; filter: saturate(1.2) blur(1px); pointer-events: none; }
-.jx-bande { display: flex; gap: 18px; height: 70%; animation: jx-defile 40s linear infinite; }
-.jx-bande img { height: 100%; width: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
-@keyframes jx-defile { to { transform: translateX(-50%); } }
-.jx-devant { position: relative; padding: 16px; text-align: center; }
-.jx-intro { margin: 0 0 6px; font-size: 14px; }
-.jx-recto { background: #10131c; }
-.jx-titre { font-size: 26px; color: #ffd166; padding: 12px; }
-.jx-meta { font-size: 13px; color: #9fd3f5; }
-@media (prefers-reduced-motion: reduce) { .jx-bande { animation: none; } }
+
+/* Menu Démarrer : petites icônes */
+.menu-demarrer li button { display: flex; align-items: center; gap: 10px; }
+.menu-demarrer .md-icone { flex: none; width: 22px; height: 22px; image-rendering: pixelated; }
+.menu-demarrer li button:hover .md-icone, .menu-demarrer li button:focus-visible .md-icone { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .7)); }
