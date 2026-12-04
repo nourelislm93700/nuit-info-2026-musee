@@ -16,9 +16,14 @@
   <link rel="stylesheet" href="css/bandeau.css">
   <link rel="stylesheet" href="css/verification.css">
   <link rel="stylesheet" href="css/casino.css">
+  <link rel="stylesheet" href="css/casino-jeux.css">
+  <link rel="stylesheet" href="css/musee-plus.css">
+  <link rel="stylesheet" href="css/avion.css">
   <link rel="stylesheet" href="css/docagent.css">
   <link rel="stylesheet" href="css/portail.css">
   <link rel="stylesheet" href="css/onboarding.css">
+  <link rel="stylesheet" href="css/fond3d.css">
+  <link rel="stylesheet" href="css/ville3d.css">
   <link rel="stylesheet" href="css/glitch.css">
 </head>
 <body>
@@ -31,6 +36,10 @@
   <main class="bureau" id="bureau">
     <!-- Icônes du bureau -->
     <nav class="icones" aria-label="Bureau" data-i18n-aria="aria_bureau">
+      <button class="icone icone-ville" data-ville3d type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="7" width="3" height="8" fill="#5fb3ff"/><rect x="5" y="3" width="3" height="12" fill="#ff4f8b"/><rect x="9" y="5" width="3" height="10" fill="#ffd166"/><rect x="13" y="8" width="2" height="7" fill="#5fe0a0"/><rect x="6" y="5" width="1" height="1" fill="#fff"/><rect x="6" y="8" width="1" height="1" fill="#fff"/><rect x="10" y="7" width="1" height="1" fill="#fff"/><rect x="0" y="15" width="16" height="1" fill="#2b2d2e"/></svg>
+        <span data-i18n="f_ville">Ville_3D.exe</span>
+      </button>
       <button class="icone" data-ouvrir="journal" type="button">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1" width="10" height="14" fill="#e8e4d8"/><rect x="3" y="1" width="10" height="14" fill="none" stroke="#2b2d2e"/><rect x="5" y="4" width="6" height="1" fill="#4a4d4e"/><rect x="5" y="6" width="6" height="1" fill="#4a4d4e"/><rect x="5" y="8" width="4" height="1" fill="#4a4d4e"/><rect x="5" y="11" width="5" height="1" fill="#d6336c"/></svg>
         <span data-i18n="os_journal">Journal de bord</span>
@@ -75,6 +84,10 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="8" height="11" rx="1" fill="#f6f1e4" stroke="#b0244f"/><rect x="6" y="2" width="8" height="11" rx="1" fill="#f6f1e4" stroke="#2b2d2e"/><path d="M10 5l1.5 2L10 9 8.5 7z" fill="#b0244f"/><circle cx="4" cy="13" r="2.5" fill="#e0a040" stroke="#fff" stroke-dasharray="1 1"/></svg>
         <span data-i18n="f_casino">Casino_temporel.exe</span>
       </button>
+      <button class="icone" data-ouvrir="avion" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L9.2 6 L15 9 L15 10.5 L9 9 L8.6 13 L10.5 14 L10.5 15 L8 14.4 L5.5 15 L5.5 14 L7.4 13 L7 9 L1 10.5 L1 9 L6.8 6 Z" fill="#cfd8e0" stroke="#2b2d2e" stroke-width=".6"/><rect x="7.4" y="2" width="1.2" height="3" fill="#b0244f"/></svg>
+        <span data-i18n="f_avion">Vol_temporel.exe</span>
+      </button>
       <button class="icone" data-ouvrir="docagent" type="button">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1" width="9" height="13" fill="#e8e4d8" stroke="#2b2d2e"/><rect x="5" y="4" width="5" height="1" fill="#4a4d4e"/><rect x="5" y="6" width="5" height="1" fill="#4a4d4e"/><rect x="5" y="8" width="3" height="1" fill="#4a4d4e"/><circle cx="12" cy="12" r="3" fill="#2f6b3d"/><rect x="11" y="11" width="2" height="2" fill="#8fd694"/></svg>
         <span data-i18n="f_docagent">DocAgent.exe</span>
@@ -96,7 +109,7 @@
       </header>
       <div class="contenu hero">
         <p class="annee" data-i18n="hero_kicker">Journal de bord · retour de 2046</p>
-        <h1><span data-i18n="hero_titre">Les réussites de l'Humanité, de 2006 à</span> <span class="glitch-text" data-text="2046">2046</span></h1>
+        <h1><span data-i18n="hero_titre">Les réussites de l'Humanité, de 2006 à</span> <span class="glitch-text" data-text="2046" dir="ltr">2046</span></h1>
         <p class="lead" data-i18n="hero_lead">Hé, il y a quelque chose que tu dois savoir…</p>
         <div class="image-corrompue" aria-hidden="true">
           <span class="band band-passe"></span><span class="band band-glitch"></span><span class="band band-futur"></span><span class="band band-encre"></span>
@@ -127,8 +140,8 @@
           <button type="button" class="filtre" data-filtre="passe" aria-pressed="false" data-i18n="filtre_passe">Passé réel (2006–2026)</button>
           <button type="button" class="filtre" data-filtre="futur" aria-pressed="false" data-i18n="filtre_futur">Futur vu (2026–2046)</button>
         </div>
-        <ol class="frise" id="frise-liste"></ol>
-        <p class="sr-only" aria-live="polite" id="frise-statut"></p>
+        <ol class="frise" id="frise-liste" dir="auto"></ol>
+        <p class="sr-only" aria-live="polite" dir="auto" id="frise-statut"></p>
       </div>
     </section>
 
@@ -141,12 +154,12 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="adresse" aria-hidden="true"><span data-i18n="f_passe_long">C:\Musee\Salle_passe</span>\ <span class="clignote">_</span></div>
+      <div class="adresse" aria-hidden="true" dir="ltr"><span data-i18n="f_passe_long">C:\Musee\Salle_passe</span>\ <span class="clignote">_</span></div>
       <div class="contenu">
         <p class="annee" data-i18n="passe_kicker">Salle 1 · 2006 → 2026</p>
         <h2 id="passe-titre" data-i18n="passe_titre">Salle du passé réel</h2>
         <p class="desc" data-i18n="passe_desc">Des découvertes et des inventions qui ont vraiment eu lieu.</p>
-        <div class="cartels" id="cartels-passe"></div>
+        <div class="cartels" id="cartels-passe" dir="auto"></div>
       </div>
     </section>
 
@@ -159,12 +172,12 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="adresse" aria-hidden="true"><span data-i18n="f_futur_long">C:\Musee\Salle_futur</span>\ <span class="clignote">_</span></div>
+      <div class="adresse" aria-hidden="true" dir="ltr"><span data-i18n="f_futur_long">C:\Musee\Salle_futur</span>\ <span class="clignote">_</span></div>
       <div class="contenu">
         <p class="annee" data-i18n="futur_kicker">Salle 2 · 2026 → 2046</p>
         <h2 id="futur-titre" data-i18n="futur_titre">Salle du futur vu</h2>
         <p class="desc" data-i18n="futur_desc">Ce que nous avons vu en 2046.</p>
-        <div class="cartels" id="cartels-futur"></div>
+        <div class="cartels" id="cartels-futur" dir="auto"></div>
       </div>
     </section>
 
@@ -181,8 +194,8 @@
         <h2 id="visite-titre" data-i18n="visite_titre">Visite guidée</h2>
         <p class="desc" data-i18n="visite_desc">Suivez le guide, œuvre par œuvre.</p>
         <div class="guide" id="guide" tabindex="0" aria-roledescription="visite guidée">
-          <div class="guide-arche" aria-hidden="true"><span id="guide-arche-annee"></span></div>
-          <div class="guide-corps" aria-live="polite">
+          <div class="guide-arche" aria-hidden="true"><span id="guide-arche-annee" dir="ltr"></span></div>
+          <div class="guide-corps" aria-live="polite" dir="auto">
             <p class="annee" id="guide-annee"></p>
             <h3 id="guide-titre"></h3>
             <p id="guide-texte"></p>
@@ -191,7 +204,7 @@
           <div class="guide-nav">
             <button type="button" class="btn" id="guide-prec" data-i18n="prec">← Précédent</button>
             <div class="progression" aria-hidden="true"><span id="guide-barre"></span></div>
-            <span class="annee" id="guide-pos"></span>
+            <span class="annee" id="guide-pos" dir="ltr"></span>
             <button type="button" class="btn btn-primary" id="guide-suiv" data-i18n="suiv">Suivant →</button>
           </div>
         </div>
@@ -207,14 +220,14 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="contenu scrolly" id="scrolly" tabindex="0">
+      <div class="contenu scrolly" id="scrolly" tabindex="0" dir="auto">
         <h2 class="sr-only" id="tel-titre" data-i18n="tel_titre">2007 : le smartphone tactile</h2>
         <div class="scene" aria-hidden="true">
           <div class="telephone">
             <span class="tel-hautparleur"></span>
             <div class="tel-ecran">
               <div class="tel-ecran-contenu">
-                <p class="tel-heure">09:41</p>
+                <p class="tel-heure" dir="ltr">09:41</p>
                 <div class="tel-apps"></div>
                 <div class="tel-dock"></div>
               </div>
@@ -223,7 +236,7 @@
           </div>
         </div>
         <div class="etapes">
-          <div class="etape"><p><span class="grand">2007</span></p></div>
+          <div class="etape"><p><span class="grand" dir="ltr">2007</span></p></div>
           <div class="etape"><p data-i18n="tel_e1">Un écran. Plus de clavier.</p></div>
           <div class="etape"><p data-i18n="tel_e2">Un seul bouton. Tout se fait du bout du doigt.</p></div>
           <div class="etape"><p data-i18n="tel_e3">Internet, les cartes et le savoir du monde, dans une poche.</p></div>
@@ -242,33 +255,33 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="contenu">
+      <div class="contenu" dir="auto">
         <div>
           <h2 id="donnees-titre" data-i18n="don_titre">Données réelles, en direct</h2>
-          <p class="desc" data-i18n="don_desc">Ces informations viennent de vraies API publiques.</p>
+          <p class="desc" data-i18n="don_desc">Ces informations viennent en direct de sources publiques reconnues.</p>
         </div>
         <section class="capteur" aria-labelledby="iss-titre">
           <h3 id="iss-titre" data-i18n="don_iss">Station spatiale internationale, en direct</h3>
           <div class="iss">
             <div class="carte-monde" aria-hidden="true"><span class="iss-point" id="iss-point" hidden></span></div>
-            <dl aria-live="polite">
-              <dt data-i18n="don_lat">Latitude</dt><dd id="iss-lat">…</dd>
-              <dt data-i18n="don_lon">Longitude</dt><dd id="iss-lon">…</dd>
-              <dt data-i18n="don_alt">Altitude</dt><dd id="iss-alt">…</dd>
-              <dt data-i18n="don_vit">Vitesse</dt><dd id="iss-vit">…</dd>
+            <dl aria-live="polite" dir="auto">
+              <dt data-i18n="don_lat">Latitude</dt><dd id="iss-lat" dir="ltr">…</dd>
+              <dt data-i18n="don_lon">Longitude</dt><dd id="iss-lon" dir="ltr">…</dd>
+              <dt data-i18n="don_alt">Altitude</dt><dd id="iss-alt" dir="ltr">…</dd>
+              <dt data-i18n="don_vit">Vitesse</dt><dd id="iss-vit" dir="ltr">…</dd>
             </dl>
           </div>
-          <small class="prov" id="iss-prov" data-i18n="don_charge">Connexion au satellite…</small>
+          <small class="prov" id="iss-prov" aria-live="polite" dir="auto" data-i18n="don_charge">Connexion au satellite…</small>
         </section>
         <section class="capteur" aria-labelledby="internet-titre">
           <h3 id="internet-titre" data-i18n="don_internet">Part de l'humanité connectée à Internet</h3>
-          <ul class="internet-liste" id="internet-liste"></ul>
-          <small class="prov" id="internet-prov" data-i18n="don_charge">Connexion au satellite…</small>
+          <ul class="internet-liste" id="internet-liste" aria-live="polite" dir="auto"></ul>
+          <small class="prov" id="internet-prov" aria-live="polite" dir="auto" data-i18n="don_charge">Connexion au satellite…</small>
         </section>
         <section class="capteur" aria-labelledby="jour-titre">
-          <h3 id="jour-titre"><span data-i18n="don_jour">Ce jour-là</span> · <span id="jour-date"></span></h3>
-          <ul class="jour-liste" id="jour-liste"></ul>
-          <small class="prov" id="jour-prov" data-i18n="don_charge">Connexion au satellite…</small>
+          <h3 id="jour-titre"><span data-i18n="don_jour">Ce jour-là</span> · <span id="jour-date" dir="ltr"></span></h3>
+          <ul class="jour-liste" id="jour-liste" aria-live="polite" dir="auto"></ul>
+          <small class="prov" id="jour-prov" aria-live="polite" dir="auto" data-i18n="don_charge">Connexion au satellite…</small>
         </section>
       </div>
     </section>
@@ -281,22 +294,22 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="contenu">
+      <div class="contenu" dir="auto">
         <h2 id="pop-titre" data-i18n="pop_titre">Population mondiale, en direct</h2>
-        <div class="compteurs">
-          <div class="compteur vivants"><span data-i18n="pop_vivants">Humains vivants</span><strong id="pop-vivants">…</strong></div>
-          <div class="compteur nes"><span data-i18n="pop_nes">Naissances aujourd'hui</span><strong id="pop-nes">…</strong></div>
-          <div class="compteur morts"><span data-i18n="pop_morts">Décès aujourd'hui</span><strong id="pop-morts">…</strong></div>
-          <div class="compteur croit"><span data-i18n="pop_croissance">Croissance aujourd'hui</span><strong id="pop-croissance">…</strong></div>
+        <div class="compteurs" aria-live="polite" dir="auto">
+          <div class="compteur vivants"><span data-i18n="pop_vivants">Humains vivants</span><strong id="pop-vivants" dir="ltr">…</strong></div>
+          <div class="compteur nes"><span data-i18n="pop_nes">Naissances aujourd'hui</span><strong id="pop-nes" dir="ltr">…</strong></div>
+          <div class="compteur morts"><span data-i18n="pop_morts">Décès aujourd'hui</span><strong id="pop-morts" dir="ltr">…</strong></div>
+          <div class="compteur croit"><span data-i18n="pop_croissance">Croissance aujourd'hui</span><strong id="pop-croissance" dir="ltr">…</strong></div>
         </div>
-        <p class="pop-rythme" id="pop-rythme"></p>
+        <p class="pop-rythme" id="pop-rythme" aria-live="polite" dir="auto"></p>
         <canvas class="pop-carte" id="pop-carte" aria-hidden="true"></canvas>
         <div class="pop-bas">
           <div>
             <div class="pop-legende"><span class="n"><i></i><span data-i18n="pop_naissance">Naissance</span></span><span class="m"><i></i><span data-i18n="pop_deces">Décès</span></span></div>
-            <ul class="pop-flux" id="pop-flux" aria-live="off"></ul>
+            <ul class="pop-flux" id="pop-flux" aria-live="polite" dir="auto"></ul>
           </div>
-          <p class="pop-note" id="pop-note" data-i18n="pop_charge">Recensement en cours…</p>
+          <p class="pop-note" id="pop-note" aria-live="polite" dir="auto" data-i18n="pop_charge">Recensement en cours…</p>
         </div>
       </div>
     </section>
@@ -309,7 +322,7 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="contenu">
+      <div class="contenu" dir="auto">
         <div>
           <h2 id="ch-titre" data-i18n="ch_titre">Le fil du monde, 2006 → 2026</h2>
           <p class="desc" data-i18n="ch_desc">Les grands tournants de l'époque. Ils défilent aussi dans le bandeau d'actualités en bas de l'écran.</p>
@@ -321,7 +334,7 @@
         <div class="ch-controles">
           <button type="button" class="btn" id="ch-bandeau" aria-pressed="true"></button>
         </div>
-        <ol class="ch-fil" id="ch-fil"></ol>
+        <ol class="ch-fil" id="ch-fil" aria-live="polite" dir="auto"></ol>
       </div>
     </section>
 
@@ -333,11 +346,11 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="contenu">
+      <div class="contenu" dir="auto">
         <h2 class="sr-only" id="po-titre" data-i18n="po_titre">Portail temporel 2006 → 2046</h2>
         <div class="po-scene">
-          <div class="po-tete"><span id="po-annee">2006</span><span id="po-ere"></span><span id="po-statut"></span></div>
-          <p class="po-banniere" id="po-banniere" role="status"></p>
+          <div class="po-tete"><span id="po-annee" dir="ltr">2006</span><span id="po-ere" dir="auto"></span><span id="po-statut" aria-live="polite" dir="auto"></span></div>
+          <p class="po-banniere" id="po-banniere" role="status" aria-live="polite" dir="auto"></p>
           <div id="po-globe"><p class="po-info" data-i18n="po_chargement">Chargement du globe…</p></div>
           <div id="po-carte2d" hidden></div>
         </div>
@@ -355,20 +368,20 @@
               <label><input type="checkbox" value="demo"> <span data-i18n="po_demo">Démographie</span></label>
             </fieldset>
           </div>
-          <div id="po-fiche" aria-live="polite"></div>
+          <div id="po-fiche" aria-live="polite" dir="auto"></div>
         </aside>
         <div class="po-frise">
           <div class="po-ligne">
             <button type="button" class="btn" id="po-lecture">▶ Lecture</button>
             <input type="range" id="po-curseur" min="2006" max="2046" step="1" value="2006" aria-labelledby="po-titre">
           </div>
-          <div class="po-graduations" aria-hidden="true"><span>2006</span><b>2026 · <span data-i18n="po_archives">Archives & réel</span> | <span data-i18n="po_prospective">Prospective</span></b><span>2046</span></div>
+          <div class="po-graduations" aria-hidden="true" dir="ltr"><span>2006</span><b>2026 · <span data-i18n="po_archives" dir="auto">Archives & réel</span> | <span data-i18n="po_prospective" dir="auto">Prospective</span></b><span>2046</span></div>
           <div class="po-sauts" id="po-sauts"></div>
         </div>
       </div>
     </section>
 
-    <section class="fenetre casino" id="fen-casino" data-app="casino" data-titre="Casino_temporel.exe" data-i18n-titre="f_casino" role="dialog" aria-labelledby="ca-titre" hidden style="--x:250px;--y:30px;--w:640px">
+    <section class="fenetre casino" id="fen-casino" data-app="casino" data-titre="Casino_temporel.exe" data-i18n-titre="f_casino" role="dialog" aria-labelledby="ca-titre" hidden style="--x:250px;--y:30px;--w:760px">
       <header class="barre-titre">
         <span class="titre" data-i18n="f_casino">Casino_temporel.exe</span>
         <span class="commandes">
@@ -376,34 +389,42 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="contenu">
+      <div class="contenu" dir="auto">
         <div>
-          <h2 id="ca-titre" data-i18n="ca_titre">Archives 2006–2026 ou chroniques de 2046 ?</h2>
-          <p class="desc" data-i18n="ca_regle">Misez vos jetons : archives 2006–2026 ou chroniques rapportées de 2046 ? Le croupier IA donne son avis… et bluffe 1 fois sur 5.</p>
+          <h2 id="ca-titre" data-i18n="ca_titre">Blackjack du temps</h2>
+          <p class="desc" data-i18n="ca_regle">Battez le croupier sans dépasser 21. Blackjack payé 3 pour 2. Le croupier tire jusqu'à 16 et reste à 17.</p>
         </div>
-        <div class="ca-modes" role="group" aria-label="Modes de jeu">
-          <button type="button" class="filtre ca-mode" data-mode="table" aria-pressed="true">Table Chrono</button>
-          <button type="button" class="filtre ca-mode" data-mode="roue" aria-pressed="false">Roue temporelle</button>
-          <button type="button" class="filtre ca-mode" data-mode="annees" aria-pressed="false">Plus récent / Plus ancien</button>
+        <div id="ca-zone" dir="auto"></div>
+      </div>
+    </section>
+
+    <section class="fenetre avion" id="fen-avion" data-app="avion" data-titre="Vol_temporel.exe" data-i18n-titre="f_avion" role="dialog" aria-labelledby="av-titre" hidden style="--x:130px;--y:20px;--w:900px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_avion">Vol_temporel.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu" dir="auto">
+        <div class="av-entete">
+          <h2 id="av-titre" data-i18n="av_titre">Vol temporel : une escale par année</h2>
+          <p class="desc" data-i18n="av_desc">L'avion relie un aéroport du monde à chaque année, de 2006 à 2046. À l'escale, les archives de l'année apparaissent.</p>
         </div>
-        <div class="ca-barre">
-          <span class="ca-compteur"><span data-i18n="ca_jetons">Jetons</span> <strong id="ca-jetons">20</strong></span>
-          <span class="ca-compteur"><span data-i18n="ca_serie">Série</span> <strong id="ca-serie">0</strong></span>
-          <div class="ca-mises" id="ca-mises" role="group" data-i18n-aria="ca_mise" aria-label="Mise">
-            <span data-i18n="ca_mise">Mise</span>
-            <button type="button" class="jeton" data-mise="1" style="--c:#2f6b3d" aria-pressed="true">1</button>
-            <button type="button" class="jeton" data-mise="5" style="--c:#b0244f">5</button>
-            <button type="button" class="jeton" data-mise="10" style="--c:#1d4d6b">10</button>
-            <button type="button" class="jeton" data-mise="all" style="--c:#8a5a14" data-i18n="ca_allin">Tout miser</button>
+        <div>
+          <div class="av-scene">
+            <canvas id="av-canvas" width="640" height="420" aria-hidden="true"></canvas>
+            <div class="av-hud"><span id="av-annee" dir="ltr">2006</span><span id="av-statut" aria-live="polite" dir="auto"></span></div>
+          </div>
+          <div class="av-controles">
+            <button type="button" class="btn" id="av-prec" data-i18n="av_prec">← Année précédente</button>
+            <button type="button" class="btn btn-primary" id="av-lecture" aria-label="Lecture / Pause">▶ Lecture</button>
+            <button type="button" class="btn" id="av-suiv" data-i18n="av_suiv">Année suivante →</button>
+            <input type="range" id="av-curseur" min="2006" max="2046" step="1" value="2006" data-i18n-aria="av_curseur" aria-label="Année du vol">
+            <div class="av-graduations" aria-hidden="true" dir="ltr"><span>2006</span><span>2026</span><span>2046</span></div>
           </div>
         </div>
-        <div class="ca-outils">
-          <button type="button" class="btn" id="ca-hasard" data-i18n="ca_hasard">🎰 Machine temporelle</button>
-          <span class="ca-roue" id="ca-roue" aria-live="polite">----</span>
-          <button type="button" class="btn" id="ca-son" aria-pressed="true">🔊 Son</button>
-        </div>
-        <p class="ca-chances" id="ca-chances"></p>
-        <div id="ca-zone" aria-live="polite"></div>
+        <aside class="av-cote" id="av-fiche" aria-live="polite" dir="auto"></aside>
       </div>
     </section>
 
@@ -415,7 +436,7 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="contenu">
+      <div class="contenu" dir="auto">
         <div>
           <h2 id="da-titre" data-i18n="da_titre">Assistant documentaire</h2>
           <p class="desc" data-i18n="da_desc">Cinq agents analysent, corrigent, vérifient, structurent et résument un texte.</p>
@@ -435,7 +456,7 @@
               </select></label>
             <span id="da-moteur-etat" class="da-moteur-etat" aria-live="polite"></span>
           </div>
-          <textarea id="da-texte" spellcheck="false" aria-labelledby="da-titre"></textarea>
+          <textarea id="da-texte" spellcheck="false" aria-labelledby="da-titre" dir="auto"></textarea>
           <div class="da-diff" id="da-diff" hidden>
             <div class="da-ligne"><b data-i18n="da_diff_titre">Modifications proposées</b> <small id="da-diff-stats"></small></div>
             <div class="da-diff-vue" id="da-diff-vue"></div>
@@ -466,8 +487,8 @@
             <button type="submit" class="btn" data-i18n="da_envoyer">Envoyer</button>
           </form>
         </div>
-        <ol class="da-journal" id="da-journal" aria-live="polite"></ol>
-        <div class="da-resultats" id="da-resultats"></div>
+        <ol class="da-journal" id="da-journal" aria-live="polite" dir="auto"></ol>
+        <div class="da-resultats" id="da-resultats" aria-live="polite" dir="auto"></div>
       </div>
     </section>
 
@@ -478,7 +499,7 @@
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
         </span>
       </header>
-      <div class="contenu"><p data-i18n="corbeille_vide">La corbeille est vide.</p></div>
+      <div class="contenu" dir="auto"><p data-i18n="corbeille_vide">La corbeille est vide.</p></div>
     </section>
   </main>
 
@@ -488,10 +509,10 @@
       <header class="barre-titre"><span class="titre" data-i18n="err_titre">Erreur système</span>
         <span class="commandes"><button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button></span>
       </header>
-      <div class="contenu">
+      <div class="contenu" dir="auto">
         <div class="erreur-corps">
           <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#b3312c" stroke="#5c1412"/><rect x="5" y="7" width="6" height="2" fill="#fff" transform="rotate(45 8 8)"/><rect x="5" y="7" width="6" height="2" fill="#fff" transform="rotate(-45 8 8)"/></svg>
-          <p class="erreur-message"></p>
+          <p class="erreur-message" aria-live="polite" dir="auto"></p>
         </div>
         <div class="actions droite">
           <button type="button" class="btn" data-reessayer data-i18n="err_reessayer">Réessayer</button>
@@ -506,20 +527,21 @@
     <button type="button" class="demarrer" id="demarrer" aria-expanded="false" aria-controls="menu-demarrer">
       <span class="orbe" aria-hidden="true"></span><span data-i18n="os_demarrer">Démarrer</span>
     </button>
-    <div class="taches" id="taches" role="toolbar" aria-label="Fenêtres ouvertes" data-i18n-aria="aria_taches"></div>
+    <div class="taches" id="taches" role="toolbar" aria-label="Fenêtres ouvertes" data-i18n-aria="aria_taches" dir="auto"></div>
     <div class="zone-notif">
       <label class="langue">
         <span class="sr-only" data-i18n="langue">Langue</span>
         <select id="langue"></select>
       </label>
-      <span class="horloge" id="horloge" aria-live="off"></span>
+      <span class="horloge" id="horloge" aria-live="off" dir="ltr"></span>
     </div>
   </footer>
 
   <!-- Menu Démarrer -->
-  <div class="menu-demarrer" id="menu-demarrer" hidden>
+  <div class="menu-demarrer" id="menu-demarrer" hidden dir="auto">
     <p class="menu-utilisateur" data-i18n="utilisateur">SURVIVANT_01</p>
     <ul>
+      <li><button type="button" data-ville3d data-i18n="f_ville">Ville_3D.exe</button></li>
       <li><button type="button" data-ouvrir="journal" data-i18n="os_journal">Journal de bord</button></li>
       <li><button type="button" data-ouvrir="frise" data-i18n="nav_frise">La frise</button></li>
       <li><button type="button" data-ouvrir="passe" data-i18n="nav_passe">Salle du passé</button></li>
@@ -531,6 +553,7 @@
       <li><button type="button" data-ouvrir="alertes" data-i18n="f_alertes">Fil_du_monde.exe</button></li>
       <li><button type="button" data-ouvrir="portail" data-i18n="f_portail">Portail_temporel.exe</button></li>
       <li><button type="button" data-ouvrir="casino" data-i18n="f_casino">Casino_temporel.exe</button></li>
+      <li><button type="button" data-ouvrir="avion" data-i18n="f_avion">Vol_temporel.exe</button></li>
       <li><button type="button" data-ouvrir="docagent" data-i18n="f_docagent">DocAgent.exe</button></li>
       <li><button type="button" data-ouvrir="corbeille" data-i18n="os_corbeille">Corbeille</button></li>
     </ul>
@@ -546,15 +569,23 @@
   <script src="js/donnees.js" defer></script>
   <script src="js/population.js" defer></script>
   <script src="js/images.js" defer></script>
+  <script src="js/evenements.js" defer></script>
   <script src="js/chronologie.js" defer></script>
   <script src="js/bandeau.js" defer></script>
   <script src="js/verification.js" defer></script>
   <script src="js/casino.js" defer></script>
+  <script src="js/dossiers.js" defer></script>
+  <script src="js/casino-jeux.js" defer></script>
+  <script src="js/musee-plus.js" defer></script>
+  <script src="js/flashcards.js" defer></script>
+  <script src="js/avion.js" defer></script>
   <script src="js/docagent.js" defer></script>
   <script src="js/portail.js" defer></script>
   <script src="js/smartphone.js" defer></script>
   <script src="js/os.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/fond3d.js" defer></script>
+  <script src="js/ville3d.js" defer></script>
   <script src="js/glitch.js" defer></script>
   <script src="js/onboarding.js" defer></script>
 </body>

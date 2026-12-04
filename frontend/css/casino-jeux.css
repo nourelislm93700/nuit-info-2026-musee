@@ -1,0 +1,67 @@
+/* Onglets du casino, roulette, machine à sous, dés et archives secrètes (js/casino-jeux.js). À charger après css/casino.css */
+.casino .cj-intro { margin: 0 0 8px; color: #cfe6d8; }
+.cj-onglets { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; border-bottom: 2px solid var(--or); padding-bottom: 6px; }
+.cj-onglet { padding: 8px 12px; border: 1px solid rgba(230, 184, 92, .6); border-radius: 8px 8px 0 0; background: rgba(0, 0, 0, .3); color: var(--ivoire); font-weight: 700; cursor: pointer; }
+.cj-onglet.actif { background: var(--or); color: #2b1a00; }
+.cj-onglet:hover:not(.actif) { background: rgba(230, 184, 92, .2); }
+.cj-panneau { display: grid; gap: 10px; }
+.cj-panneau[hidden] { display: none; }
+.cj-barre { background: rgba(0, 0, 0, .35); border: 1px solid #2c6b4c; border-radius: 8px; padding: 8px 12px; }
+.cj-jetons { font-size: 1.5em; color: var(--or); font-variant-numeric: tabular-nums; }
+.cj-regle { margin: 0; color: #cfe6d8; font-size: .9rem; }
+.cj-mises { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cj-mises .jeton.choisi { outline: 3px solid #fff; transform: translateY(-3px); }
+.cj-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cj-message { margin: 0; min-height: 1.6em; padding: 6px 10px; border-radius: 8px; background: rgba(0, 0, 0, .35); }
+.cj-message:empty { display: none; }
+.cj-message.ok { color: var(--ok); border-inline-start: 5px solid var(--ok); font-weight: 700; }
+.cj-message.ko { color: var(--ko); border-inline-start: 5px solid var(--ko); font-weight: 700; }
+.cj-historique { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: .85rem; color: #cfe6d8; }
+.cj-pastille { min-width: 26px; text-align: center; padding: 2px 6px; border-radius: 999px; background: rgba(0, 0, 0, .45); color: #fff; font-weight: 700; border: 1px solid rgba(255, 255, 255, .3); }
+
+/* Roulette */
+.cj-roulette { display: grid; grid-template-columns: 240px 1fr; gap: 14px; align-items: start; }
+.cj-roue { width: 240px; height: 240px; border-radius: 50%; box-shadow: 0 0 0 4px var(--or), 0 10px 24px rgba(0, 0, 0, .55); background: #0b3d28; }
+.cj-paris { display: grid; gap: 8px; }
+.cj-grille-paris { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cj-pari { padding: 8px 6px; font-weight: 700; border: 2px solid var(--or); border-radius: 8px; background: #155a3a; color: #fff; cursor: pointer; }
+.cj-pari:hover { filter: brightness(1.15); }
+.cj-pari.pari-rouge { background: #9c1028; } .cj-pari.pari-noir { background: #161616; }
+.cj-numero { display: flex; gap: 6px; }
+.cj-numero input { width: 70px; padding: 6px; border-radius: 6px; border: 2px solid var(--or); background: #0b2a1d; color: #fff; font-weight: 700; }
+.cj-liste-paris { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.cj-liste-paris li { padding: 2px 8px; border-radius: 999px; background: rgba(230, 184, 92, .2); border: 1px solid var(--or); font-size: .8rem; }
+
+/* Machine à sous */
+.cj-machine { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.cj-rouleaux { display: flex; gap: 8px; padding: 14px; border-radius: 16px; background: linear-gradient(#3a2a10, #1a1206); border: 4px solid var(--or); box-shadow: inset 0 0 20px rgba(0, 0, 0, .8); }
+.cj-rouleau { display: grid; place-items: center; width: 84px; height: 100px; border-radius: 10px; background: linear-gradient(#fff, #e7e0cc 50%, #fff); font-size: 52px; box-shadow: inset 0 6px 10px rgba(0, 0, 0, .35), inset 0 -6px 10px rgba(0, 0, 0, .35); }
+.cj-rouleau.tourne { filter: blur(1.5px); }
+.cj-rouleau.jackpot { animation: cj-jackpot .4s ease-in-out 6 alternate; }
+@keyframes cj-jackpot { to { background: #ffe066; transform: scale(1.06); } }
+.cj-gains { border-collapse: collapse; font-size: .85rem; }
+.cj-gains caption { color: var(--or); font-weight: 700; text-align: start; }
+.cj-gains td { padding: 1px 10px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.cj-levier { font-size: 1.05rem; padding: 10px 18px; }
+
+/* Dés */
+.cj-des { display: flex; gap: 14px; justify-content: center; padding: 10px; }
+.cj-de { font-size: 72px; line-height: 1; color: #fffdf6; text-shadow: 0 4px 8px rgba(0, 0, 0, .6); transition: transform .08s; }
+
+/* Archives secrètes */
+.cj-compte { margin: 0; color: var(--or); font-weight: 700; }
+.cj-dossiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; align-items: start; max-height: 460px; overflow: auto; padding-inline-end: 4px; }
+.cj-dossier { background: linear-gradient(160deg, #f6ecd2, #e2cf9e); color: #2b1a00; border-radius: 8px; padding: 10px; border-inline-start: 6px solid #6ee6a8; box-shadow: 0 4px 10px rgba(0, 0, 0, .35); }
+.cj-dossier.critique { border-color: #c1123f; } .cj-dossier.majeure { border-color: #d08a1a; } .cj-dossier.projection { border-color: #3a8fd0; border-inline-start-style: dashed; }
+.cj-dossier header { display: flex; gap: 8px; align-items: baseline; }
+.cj-annee { font: 26px/1 "VT323", monospace; color: #7a1530; }
+.cj-cadenas { margin: 6px 0; letter-spacing: 1px; color: #6b5a3a; }
+.cj-ouvrir, .cj-voir { margin-top: 6px; }
+.cj-fiche { margin: 8px 0 0; display: grid; gap: 2px; font-size: .85rem; }
+.cj-fiche dt { font-weight: 700; color: #7a1530; margin-top: 4px; }
+.cj-fiche dd { margin: 0; }
+.cj-dossier.ouvert { animation: cj-ouvre .5s ease-out; }
+@keyframes cj-ouvre { from { transform: rotateX(70deg); opacity: .3; } }
+
+@media (max-width: 640px) { .cj-roulette { grid-template-columns: 1fr; } .cj-roue { margin: auto; } .cj-rouleau { width: 64px; height: 80px; font-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { .cj-rouleau.jackpot, .cj-dossier.ouvert { animation: none; } }

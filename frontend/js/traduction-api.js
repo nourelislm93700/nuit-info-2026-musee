@@ -7,13 +7,13 @@
 // Mode réglable dans le menu Démarrer : « API en direct » (par défaut) ou « Dictionnaire ».
 
 const TRADUCTIONS_API = {
-  fr: { trad_mode: "Traduction", trad_api: "API en direct", trad_dico: "Dictionnaire", trad_badge: "Traduit par API · MyMemory", trad_secours: "Traduction vérifiée (API indisponible)" },
-  en: { trad_mode: "Translation", trad_api: "Live API", trad_dico: "Dictionary", trad_badge: "Translated by API · MyMemory", trad_secours: "Verified translation (API unavailable)" },
-  ar: { trad_mode: "الترجمة", trad_api: "واجهة برمجة مباشرة", trad_dico: "القاموس", trad_badge: "ترجمة عبر واجهة برمجة · MyMemory", trad_secours: "ترجمة موثقة (الواجهة غير متاحة)" },
-  zh: { trad_mode: "翻译", trad_api: "实时 API", trad_dico: "词典", trad_badge: "由 API 翻译 · MyMemory", trad_secours: "已校对译文（API 不可用）" },
-  es: { trad_mode: "Traducción", trad_api: "API en directo", trad_dico: "Diccionario", trad_badge: "Traducido por API · MyMemory", trad_secours: "Traducción verificada (API no disponible)" },
-  it: { trad_mode: "Traduzione", trad_api: "API in diretta", trad_dico: "Dizionario", trad_badge: "Tradotto via API · MyMemory", trad_secours: "Traduzione verificata (API non disponibile)" },
-  pt: { trad_mode: "Tradução", trad_api: "API ao vivo", trad_dico: "Dicionário", trad_badge: "Traduzido por API · MyMemory", trad_secours: "Tradução verificada (API indisponível)" },
+  fr: { trad_mode: "Traduction", trad_api: "Automatique", trad_dico: "Relue par l'équipe", trad_badge: "Traduction automatique", trad_secours: "Traduction relue par l'équipe" },
+  en: { trad_mode: "Translation", trad_api: "Automatic", trad_dico: "Reviewed by the team", trad_badge: "Automatic translation", trad_secours: "Translation reviewed by the team" },
+  ar: { trad_mode: "الترجمة", trad_api: "آلية", trad_dico: "راجعها الفريق", trad_badge: "ترجمة آلية", trad_secours: "ترجمة راجعها الفريق" },
+  zh: { trad_mode: "翻译", trad_api: "自动", trad_dico: "团队校对", trad_badge: "自动翻译", trad_secours: "团队校对的译文" },
+  es: { trad_mode: "Traducción", trad_api: "Automática", trad_dico: "Revisada por el equipo", trad_badge: "Traducción automática", trad_secours: "Traducción revisada por el equipo" },
+  it: { trad_mode: "Traduzione", trad_api: "Automatica", trad_dico: "Rivista dal team", trad_badge: "Traduzione automatica", trad_secours: "Traduzione rivista dal team" },
+  pt: { trad_mode: "Tradução", trad_api: "Automática", trad_dico: "Revisada pela equipe", trad_badge: "Tradução automática", trad_secours: "Tradução revisada pela equipe" },
 };
 for (const [langue, textes] of Object.entries(TRADUCTIONS_API)) {
   if (window.I18N?.[langue]) Object.assign(window.I18N[langue], textes);

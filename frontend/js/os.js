@@ -184,6 +184,10 @@ Object.entries({
   document.addEventListener("DOMContentLoaded", () => {
     $$(".fenetre[data-app]").forEach(rendreDeplacable);
     $$(".fenetre[data-app]").forEach(ajouterAgrandir);
+    // Les fenêtres s'ouvrent à droite des icônes : on mesure la largeur réelle de la zone d'icônes
+    const zoneIcones = () => { const n = $(".icones"); if (n) document.documentElement.style.setProperty("--zone-icones", Math.round(n.getBoundingClientRect().right + 12) + "px"); };
+    zoneIcones();
+    addEventListener("resize", zoneIcones);
     document.addEventListener("langue", () => $$(".fenetre[data-app]").forEach(libellesCommandes));
 
     document.addEventListener("click", (e) => {
