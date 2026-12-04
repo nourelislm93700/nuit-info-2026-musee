@@ -106,7 +106,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_CASINO)) {
   etat.vues ??= [];
   etat.historique = (etat.historique || []).filter((h) => h && h.issue);
   etat.son ??= true;
-  const sauver = () => ecrire("casino-etat", etat);
+  const sauver = () => { ecrire("casino-etat", etat); document.dispatchEvent(new CustomEvent("jetons", { detail: etat.jetons })); };
 
   // ---------- Cartes & règles ----------
   const RANGS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
@@ -499,4 +499,16 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_CASINO)) {
     document.addEventListener("langue", () => rendre());
     rendre();
   });
+
+  // Jetons partagés avec les autres jeux et la boutique d'archives (js/casino-jeux.js)
+  window.casinoJetons = {
+    valeur: () => etat.jetons,
+    changer(n) {
+      etat.jetons = Math.max(0, etat.jetons + n);
+      sauver();
+      if (phase !== "joueur" && phase !== "croupier") rendre(); else { const j = $("#ca-jetons"); if (j) j.textContent = String(etat.jetons); }
+      return etat.jetons;
+    },
+    credit,
+  };
 })();
