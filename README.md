@@ -29,6 +29,7 @@ backend/               API Java Spring Boot (Maven)
     repository/        Accès aux données (OeuvreRepository)
     model/             Objets métier (Oeuvre)
     config/            Configuration (CORS…)
+    docagent/          Défi DocAgent : agents IA, bascule Mistral → Ollama, API /api/docagent
   src/main/resources/
     application.properties
     data/oeuvres.json  Les œuvres du musée
@@ -49,6 +50,20 @@ mvn spring-boot:run
 Puis ouvrir http://localhost:8080 (Spring Boot sert aussi le dossier `frontend/`).
 
 API : `GET /api/oeuvres`, `GET /api/oeuvres?epoque=passe|futur`, `GET /api/oeuvres/{id}`.
+
+### IA de DocAgent (facultatif)
+
+DocAgent utilise Mistral, avec bascule automatique sur Ollama en local, puis sur des agents dans le navigateur si aucune IA ne répond.
+
+```bash
+cd backend
+cp docagent.properties.exemple docagent.properties   # puis coller la clé MISTRAL_API_KEY (console.mistral.ai)
+# Secours local (facultatif) : installer https://ollama.com puis
+ollama pull qwen2.5:7b
+mvn spring-boot:run
+```
+
+`docagent.properties` n'est pas versionné. On peut aussi définir `MISTRAL_API_KEY` en variable d'environnement (par exemple dans la configuration de lancement d'IntelliJ). Détails : `docs/defis.md`.
 
 Avec IntelliJ : ouvrir le dossier `backend/` (il détecte `pom.xml`), puis lancer `MuseeApplication`. Dans ce cas, régler le dossier de travail sur `backend/` pour que le site soit servi.
 
