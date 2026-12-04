@@ -73,7 +73,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     const regles = [
       { re: / {2,}/g, msg: "da_r_espaces", rep: () => " " },
       { re: /\b(\p{L}+) \1\b/giu, msg: "da_r_repete", rep: (m, a) => a },
-      ...(langue === "fr" ? [{ re: /(\S)([;:!?])(?=\s|$)/g, msg: "da_r_insecable", rep: (m, a, b) => `${a} ${b}` }] : []),
+      ...(langue === "fr" ? [{ re: /(\S)([;:!?])(?=\s|$)/g, msg: "da_r_insecable", rep: (m, a, b) => `${a} ${b}` }] : []),
       { re: /(^|[.!?]\s+)(\p{Ll})/gu, msg: "da_r_majuscule", rep: (m, a, b) => a + b.toUpperCase() },
     ];
     for (const r of regles) {
