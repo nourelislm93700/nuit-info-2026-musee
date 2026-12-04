@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/donnees.css">
   <link rel="stylesheet" href="css/population.css">
   <link rel="stylesheet" href="css/chronologie.css">
+  <link rel="stylesheet" href="css/bandeau.css">
   <link rel="stylesheet" href="css/verification.css">
   <link rel="stylesheet" href="css/casino.css">
   <link rel="stylesheet" href="css/docagent.css">
@@ -25,9 +26,6 @@
 
   <!-- Effets d'écran cathodique (décoratifs) -->
   <div class="crt" aria-hidden="true">
-    <span class="pixel-mort" style="top:18%;left:63%"></span>
-    <span class="pixel-mort" style="top:71%;left:22%"></span>
-    <span class="pixel-mort vert" style="top:41%;left:88%"></span>
   </div>
 
   <main class="bureau" id="bureau">
@@ -67,7 +65,7 @@
       </button>
       <button class="icone" data-ouvrir="alertes" type="button">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L15 14 H1 Z" fill="#e0a040"/><path d="M8 1 L15 14 H1 Z" fill="none" stroke="#2b2d2e"/><rect x="7" y="5" width="2" height="5" fill="#111"/><rect x="7" y="11" width="2" height="2" fill="#111"/></svg>
-        <span data-i18n="f_alertes">Alertes_mondiales.exe</span>
+        <span data-i18n="f_alertes">Fil_du_monde.exe</span>
       </button>
       <button class="icone" data-ouvrir="portail" type="button">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="#1d4d6b"/><path d="M4 5h3v2H5v2H3V6zM9 4h3v3h-2v2H8V6h1zM6 10h3v2H7v1H5v-2h1z" fill="#8fd694"/><circle cx="8" cy="8" r="7" fill="none" stroke="#e0a040" stroke-dasharray="2 1.5"/></svg>
@@ -303,9 +301,9 @@
       </div>
     </section>
 
-    <section class="fenetre alertes" id="fen-alertes" data-app="alertes" data-titre="Alertes_mondiales.exe" data-i18n-titre="f_alertes" role="dialog" aria-labelledby="ch-titre" hidden style="--x:200px;--y:36px;--w:760px">
+    <section class="fenetre alertes" id="fen-alertes" data-app="alertes" data-titre="Fil_du_monde.exe" data-i18n-titre="f_alertes" role="dialog" aria-labelledby="ch-titre" hidden style="--x:200px;--y:36px;--w:760px">
       <header class="barre-titre">
-        <span class="titre" data-i18n="f_alertes">Alertes_mondiales.exe</span>
+        <span class="titre" data-i18n="f_alertes">Fil_du_monde.exe</span>
         <span class="commandes">
           <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
           <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
@@ -314,16 +312,14 @@
       <div class="contenu">
         <div>
           <h2 id="ch-titre" data-i18n="ch_titre">Le fil du monde, 2006 → 2026</h2>
-          <p class="desc" data-i18n="ch_desc">Les grands tournants de l'époque.</p>
+          <p class="desc" data-i18n="ch_desc">Les grands tournants de l'époque. Ils défilent aussi dans le bandeau d'actualités en bas de l'écran.</p>
         </div>
         <div class="ch-controles">
           <label><span data-i18n="ch_annee">Année</span> <select id="ch-annee"></select></label>
           <div class="ch-cats" id="ch-cats" role="group" data-i18n-aria="aria_filtres" aria-label="Filtrer"></div>
         </div>
         <div class="ch-controles">
-          <button type="button" class="btn" id="ch-toggle"></button>
-          <button type="button" class="btn" id="ch-lecture"></button>
-          <button type="button" class="btn btn-primary" id="ch-rejouer" data-i18n="ch_rejouer">↻ Rejouer les alertes</button>
+          <button type="button" class="btn" id="ch-bandeau" aria-pressed="true"></button>
         </div>
         <ol class="ch-fil" id="ch-fil"></ol>
       </div>
@@ -442,26 +438,6 @@
     </section>
   </main>
 
-  <!-- Modèle d'alerte plein écran (js/chronologie.js) -->
-  <template id="alerte-modele">
-    <div class="alerte-ecran" role="alertdialog" aria-modal="true" aria-labelledby="al-titre">
-      <div class="al-boite">
-        <div class="al-barre"><span class="al-etiquette"></span><button type="button" class="cmd fermer al-croix">×</button></div>
-        <div class="al-grille">
-          <div>
-            <span class="al-badge"></span>
-            <p class="al-annee"></p>
-            <h2 class="al-titre" id="al-titre"></h2>
-            <p class="al-texte"></p>
-            <ul class="al-chiffres"></ul>
-            <div class="al-actions"><button type="button" class="btn btn-primary al-details"></button><button type="button" class="btn al-fermer"></button></div>
-          </div>
-          <div class="al-image"></div>
-        </div>
-      </div>
-    </div>
-  </template>
-
   <!-- Modèle de pop-up d'erreur -->
   <template id="modele-erreur">
     <section class="fenetre erreur" role="alertdialog" aria-modal="false">
@@ -508,7 +484,7 @@
       <li><button type="button" data-ouvrir="smartphone" data-i18n="os_smartphone">Smartphone_2007</button></li>
       <li><button type="button" data-ouvrir="donnees" data-i18n="os_donnees">Capteurs_reels.exe</button></li>
       <li><button type="button" data-ouvrir="population" data-i18n="f_population">Population_mondiale.exe</button></li>
-      <li><button type="button" data-ouvrir="alertes" data-i18n="f_alertes">Alertes_mondiales.exe</button></li>
+      <li><button type="button" data-ouvrir="alertes" data-i18n="f_alertes">Fil_du_monde.exe</button></li>
       <li><button type="button" data-ouvrir="portail" data-i18n="f_portail">Portail_temporel.exe</button></li>
       <li><button type="button" data-ouvrir="casino" data-i18n="f_casino">Casino_temporel.exe</button></li>
       <li><button type="button" data-ouvrir="docagent" data-i18n="f_docagent">DocAgent.exe</button></li>
@@ -526,6 +502,7 @@
   <script src="js/population.js"></script>
   <script src="js/images.js"></script>
   <script src="js/chronologie.js"></script>
+  <script src="js/bandeau.js"></script>
   <script src="js/verification.js"></script>
   <script src="js/casino.js"></script>
   <script src="js/docagent.js"></script>
