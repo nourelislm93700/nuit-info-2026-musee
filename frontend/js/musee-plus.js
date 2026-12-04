@@ -290,3 +290,19 @@ window.Voix = (function () {
     document.addEventListener("click", (e) => { if (e.target.closest("#fen-visite [data-fermer]")) arreterAuto(); });
   });
 })();
+
+// Menu Démarrer : une petite icône devant chaque ligne (copie de l'icône du bureau correspondante).
+// Le texte passe dans un <span data-i18n> pour que le changement de langue ne supprime pas l'icône.
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("#menu-demarrer li button").forEach((b) => {
+    if (b.querySelector("svg")) return;
+    const source = document.querySelector(b.dataset.ouvrir ? `.icone[data-ouvrir="${b.dataset.ouvrir}"] svg` : b.hasAttribute("data-ville3d") ? ".icone[data-ville3d] svg" : null);
+    const texte = document.createElement("span");
+    texte.textContent = b.textContent;
+    if (b.dataset.i18n) { texte.dataset.i18n = b.dataset.i18n; b.removeAttribute("data-i18n"); }
+    b.replaceChildren();
+    if (source) { const ic = source.cloneNode(true); ic.setAttribute("aria-hidden", "true"); ic.classList.add("md-icone"); b.append(ic); }
+    else b.append(Object.assign(document.createElement("span"), { className: "md-icone md-vide" }));
+    b.append(texte);
+  });
+});
