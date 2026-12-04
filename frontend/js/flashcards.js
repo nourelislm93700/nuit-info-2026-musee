@@ -12,6 +12,9 @@
     { img: "08.jpg", nom: "iPhone (appareil photo)", fr: "La photo est devenue l'usage numéro un du téléphone : une caméra unique très soignée.", en: "Photography became the phone's number one use: a single, carefully designed camera." },
     { img: "09.jpg", nom: "Liquid Glass", fr: "Le nouveau style d'interface en « verre liquide » : écran verrouillé et écran d'accueil translucides.", en: "The new “liquid glass” interface style: translucent lock screen and home screen." },
     { img: "10.jpg", nom: "iPhone Pro", fr: "Le haut de gamme, ici en finition bordeaux.", en: "The top-end model, here in a burgundy finish." },
+    { img: "11.jpg", nom: "iPhone · la gamme en couleurs", fr: "Le modèle principal décliné en cinq couleurs, avec deux caméras placées l'une au-dessus de l'autre.", en: "The main model in five colours, with two cameras stacked one above the other." },
+    { img: "12.jpg", nom: "iPhone · nouvelles couleurs", fr: "Une autre palette de couleurs, plus douces : noir, blanc, vert, bleu et mauve.", en: "Another, softer colour palette: black, white, green, blue and lilac." },
+    { img: "13.jpg", nom: "iPhone vert", fr: "Vu de dos et de profil : la double caméra verticale et la tranche fine.", en: "Seen from the back and the side: the vertical dual camera and the thin edge." },
   ];
   const TXT = {
     fr: { titre: "Cartes : les appareils d'aujourd'hui", aide: "Clique sur la carte pour la retourner · ← → pour changer", credit: "Visuels © Apple" },
