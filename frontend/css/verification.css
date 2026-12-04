@@ -1,0 +1,35 @@
+/* Défi Data Detective : panneau « Vérifier ce chiffre » dans Population_mondiale.exe */
+.verif-bouton { justify-self: start; }
+.verif { border: 1px dashed var(--ambre); padding: 12px 14px; display: grid; gap: 12px; background: #0b120d; }
+.verif[hidden] { display: none; }
+.verif h3 { font: 26px/1.1 var(--font-pixel); color: var(--ambre); margin: 0; }
+.verif h4 { font: 20px/1.1 var(--font-pixel); color: var(--vert); margin: 0 0 6px; font-weight: normal; }
+.verif-bloc { display: grid; gap: 8px; }
+.verif-formule { font: 14px var(--font-mono); color: #f1efe6; background: #142019; padding: 6px 8px; border-inline-start: 3px solid var(--vert); }
+.verif-chiffres { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; margin: 0; font: 13px/1.4 var(--font-mono); }
+.verif-chiffres dt { color: #a7b8a8; }
+.verif-chiffres dd { margin: 0; color: #f1efe6; text-align: end; font-variant-numeric: tabular-nums; }
+.verif-table { width: 100%; border-collapse: collapse; font: 12px/1.35 var(--font-mono); }
+.verif-table caption { text-align: start; color: #7f9482; padding-bottom: 4px; }
+.verif-table th, .verif-table td { padding: 2px 6px; border-bottom: 1px solid #1f2d23; text-align: end; }
+.verif-table th:first-child, .verif-table td:first-child { text-align: start; }
+.verif-table th { color: var(--ambre); font-weight: normal; }
+.verif a { color: var(--vert); font: 12px var(--font-mono); }
+.verif-choix { display: flex; flex-wrap: wrap; gap: 4px; }
+.verif-desc, .verif-effet, .verif-controle { margin: 0; font: 13px/1.45 var(--font-mono); color: #cfdccf; }
+.verif-effet { color: #ef7aa0; }
+.verif-controle { color: var(--vert); }
+.verif-comparaison { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.verif-case { border: 1px solid #2c3d31; padding: 6px 8px; }
+.verif-case span { display: block; font: 12px var(--font-mono); color: #7f9482; }
+.verif-case strong { font: 22px/1.1 var(--font-pixel); font-weight: normal; }
+.verif-case.ok strong { color: var(--vert); }
+.verif-case.ko { border-color: #6b2440; } .verif-case.ko strong { color: #ef7aa0; }
+.verif-case.estime strong { color: var(--ambre); }
+.verif-decision { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; }
+.verif-decision label { flex: 1 1 100%; display: grid; gap: 4px; font: 12px var(--font-mono); color: #a7b8a8; }
+.verif-decision textarea { font: 13px var(--font-mono); background: #142019; color: #f1efe6; border: 1px solid #3a4a3e; padding: 6px; resize: vertical; }
+.verif-journal { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font: 12px/1.4 var(--font-mono); max-height: 140px; overflow: auto; }
+.verif-journal .acc { color: var(--vert); } .verif-journal .lais { color: var(--ambre); }
+@media (max-width: 760px) { .verif-comparaison { grid-template-columns: 1fr; } }
+.verif .filtre:not([aria-pressed="true"]) { color: #111; }

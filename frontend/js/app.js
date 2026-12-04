@@ -72,10 +72,10 @@ function afficherFrise(oeuvres, allerA) {
 /* ---------- Filtres de la frise (liés une seule fois) ---------- */
 function lierFiltres() {
   const liste = $("#frise-liste");
-  document.querySelectorAll(".filtre").forEach((btn) => {
+  document.querySelectorAll("#fen-frise .filtre").forEach((btn) => {
     btn.addEventListener("click", () => {
       const filtre = btn.dataset.filtre;
-      document.querySelectorAll(".filtre").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      document.querySelectorAll("#fen-frise .filtre").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       let visibles = 0;
       liste.querySelectorAll("li").forEach((li) => {
         const ep = li.dataset.epoque;
@@ -119,9 +119,11 @@ function afficherSalle(conteneur, oeuvres, tous, allerA) {
       creer("div", { class: "cartel-corps" }, [
         o.epoque === "futur" ? creer("span", { class: "etiquette", text: t("imaginee") }) : null,
         creer("h3", { text: tTitre(o) }),
-        creer("p", { text: o.texte }),
+        (() => { const p = creer("p", { text: tTexte(o) }); window.traduireOeuvre?.(p, o); return p; })(),
         boutonVote(o),
         voir,
+        o.id === "smartphone" ? creer("button", { type: "button", class: "btn anim", "data-ouvrir": "smartphone", text: t("tel_voir") }) : null,
+        window.ARTICLES_REELS?.[o.id] ? creer("button", { type: "button", class: "btn source", "data-source": o.id, "aria-expanded": "false", text: t("src_btn") }) : null,
       ]),
     ]));
   }
@@ -142,14 +144,15 @@ function creerVisite(oeuvres) {
     $("#guide-arche-annee").textContent = o.annee;
     $("#guide-annee").textContent = `${t("oeuvre")} ${position + 1} · ${o.annee}`;
     $("#guide-titre").textContent = tTitre(o);
-    $("#guide-texte").textContent = o.texte;
+    $("#guide-texte").textContent = tTexte(o);
+    window.traduireOeuvre?.($("#guide-texte"), o);
     $("#guide-epoque").textContent = libelleEpoque(o.epoque);
     $("#guide-pos").textContent = `${position + 1} / ${oeuvres.length}`;
     $("#guide-barre").style.width = `${((position + 1) / oeuvres.length) * 100}%`;
     prec.disabled = position === 0;
     suiv.disabled = position === oeuvres.length - 1;
     if (focus) {
-      document.getElementById("visite").scrollIntoView({ behavior: "smooth" });
+      window.ouvrirFenetre?.("visite");
       guide.focus({ preventScroll: true });
     }
   }
@@ -173,12 +176,15 @@ Promise.all([chargerOeuvres(), chargerVotes()]).then(([oeuvres, votes]) => {
   if (!oeuvres.length) return;
   const visite = creerVisite(oeuvres);
   const allerA = visite.afficher;
+  // Ouvre la visite sur une œuvre précise (utilisé par le casino et le portail temporel)
+  window.allerOeuvre = (id) => { const i = oeuvres.findIndex((o) => o.id === id); if (i >= 0) allerA(i, true); };
+  document.addEventListener("click", (e) => { if (e.target.closest("#guide-suiv, #guide-prec, .cartel .voir")) setTimeout(() => document.dispatchEvent(new CustomEvent("oeuvre-vue", { detail: $("#guide-titre").textContent })), 0); });
   lierFiltres();
   const rendre = () => {
     afficherFrise(oeuvres, allerA);
     afficherSalle($("#cartels-passe"), oeuvres.filter((o) => o.epoque === "passe"), oeuvres, allerA);
     afficherSalle($("#cartels-futur"), oeuvres.filter((o) => o.epoque === "futur"), oeuvres, allerA);
-    document.querySelectorAll(".filtre").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtre === "tout")));
+    document.querySelectorAll("#fen-frise .filtre").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtre === "tout")));
     visite.rafraichir();
   };
   rendre();

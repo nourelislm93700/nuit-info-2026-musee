@@ -45,6 +45,7 @@ class Ecrans {
         Ecran e = new Ecran();
         banniere(e);
         e.vide()
+                .centre(DOUX, "M U S É E   2 0 4 6")
                 .centre(GRAS, "Les réussites de l'Humanité, de 2006 à 2046")
                 .vide()
                 .ligne("  De retour de 2046, nous avons vu une humanité qui a appris à mieux vivre.")
@@ -55,8 +56,8 @@ class Ecrans {
                 .ligne(GLITCH + GRAS, "  COMMANDES")
                 .ligne(DOUX, "  " + "─".repeat(LARGEUR - 4))
                 .commande("/frise", "La frise du temps, de 2006 à 2046")
-                .commande("/salle/passe", "Salle 1 : le passé réel (2006-2026)")
-                .commande("/salle/futur", "Salle 2 : le futur vu (2026-2046)")
+                .commande("/passe", "Salle 1 : le passé réel (2006-2026)")
+                .commande("/futur", "Salle 2 : le futur vu (2026-2046)")
                 .commande("/oeuvre/{id}", "Le cartel d'une œuvre (ex. /oeuvre/fusee)")
                 .commande("/visite/1", "La visite guidée, œuvre par œuvre")
                 .commande("/top", "Le classement des œuvres préférées")
@@ -145,7 +146,7 @@ class Ecrans {
             e.ligne(DOUX, "    → /oeuvre/" + o.id());
             e.vide();
         }
-        e.ligne(DOUX, "  Autre salle : /salle/" + (passe ? "futur" : "passe") + "   ·   Accueil : /aide").vide();
+        e.ligne(DOUX, "  Autre salle : /" + (passe ? "futur" : "passe") + "   ·   Accueil : /aide").vide();
         return Optional.of(e.toString());
     }
 
@@ -163,7 +164,7 @@ class Ecrans {
                     .ligne("  " + GLITCH + "♥ " + n + " vote" + (n > 1 ? "s" : "") + RESET)
                     .vide()
                     .commande("-d \"id=" + o.id() + "\" /vote", "Voter pour cette œuvre")
-                    .commande("/salle/" + o.epoque(), "Retour à la salle")
+                    .commande("/" + o.epoque(), "Retour à la salle")
                     .commande("/visite/" + (index(o) + 1), "La retrouver dans la visite guidée")
                     .vide()
                     .toString();
@@ -261,7 +262,7 @@ class Ecrans {
     String voyageFin() {
         return "\n\n" + new Ecran()
                 .centre(FUTUR + GRAS, "Bienvenue en 2046.")
-                .centre(DOUX, "Voici ce que nous avons vu : /salle/futur")
+                .centre(DOUX, "Voici ce que nous avons vu : /futur")
                 .vide();
     }
 

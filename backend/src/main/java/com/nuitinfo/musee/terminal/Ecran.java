@@ -2,11 +2,14 @@ package com.nuitinfo.musee.terminal;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /** Petit moteur de mise en page terminal : 80 colonnes, couleurs ANSI reprises de la palette du site. */
 final class Ecran {
 
     static final int LARGEUR = 80;
+    /** GreenSkill JA04 : regex compilée une seule fois. */
+    private static final Pattern ESPACES = Pattern.compile("\\s+");
 
     static final String RESET = "\u001B[0m";
     static final String GRAS = "\u001B[1m";
@@ -80,7 +83,7 @@ final class Ecran {
     static List<String> couper(String texte, int largeur) {
         List<String> lignes = new ArrayList<>();
         StringBuilder ligne = new StringBuilder();
-        for (String mot : texte.split("\\s+")) {
+        for (String mot : ESPACES.split(texte.trim())) {
             mot = tronquer(mot, largeur);
             if (ligne.length() > 0 && ligne.length() + 1 + mot.length() > largeur) {
                 lignes.add(ligne.toString());

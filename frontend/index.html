@@ -4,125 +4,513 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Musée 2046 — Les réussites de l'Humanité</title>
-  <meta name="description" content="Un musée en ligne des réussites de l'Humanité, de 2006 à 2046. Nuit de l'Info 2026.">
+  <meta name="description" content="Un musée des réussites de l'Humanité, de 2006 à 2046, retrouvé sur un vieil ordinateur après la fin du monde. Nuit de l'Info 2026.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/smartphone.css">
+  <link rel="stylesheet" href="css/donnees.css">
+  <link rel="stylesheet" href="css/population.css">
+  <link rel="stylesheet" href="css/chronologie.css">
+  <link rel="stylesheet" href="css/bandeau.css">
+  <link rel="stylesheet" href="css/verification.css">
+  <link rel="stylesheet" href="css/casino.css">
+  <link rel="stylesheet" href="css/docagent.css">
+  <link rel="stylesheet" href="css/portail.css">
+  <link rel="stylesheet" href="css/onboarding.css">
+  <link rel="stylesheet" href="css/glitch.css">
 </head>
 <body>
-  <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+  <a class="skip" href="#fen-journal" data-i18n="skip">Aller au contenu</a>
 
-  <header class="site-header">
-    <a class="logo" href="#accueil" aria-label="Musée 2046, accueil">
-      <svg class="logo-arche" viewBox="0 0 24 32" aria-hidden="true"><path d="M0 32V12A12 12 0 0 1 24 12V32Z"/></svg>
-      <span>Musée 2046</span>
-    </a>
-    <nav aria-label="Navigation principale">
-      <ul>
-        <li><a href="#frise" data-i18n="nav_frise">La frise</a></li>
-        <li><a href="#salle-passe" data-i18n="nav_passe">Salle du passé</a></li>
-        <li><a href="#salle-futur" data-i18n="nav_futur">Salle du futur</a></li>
-        <li><a href="#visite" data-i18n="nav_visite">Visite guidée</a></li>
-      </ul>
+  <!-- Effets d'écran cathodique (décoratifs) -->
+  <div class="crt" aria-hidden="true">
+  </div>
+
+  <main class="bureau" id="bureau">
+    <!-- Icônes du bureau -->
+    <nav class="icones" aria-label="Bureau" data-i18n-aria="aria_bureau">
+      <button class="icone" data-ouvrir="journal" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1" width="10" height="14" fill="#e8e4d8"/><rect x="3" y="1" width="10" height="14" fill="none" stroke="#2b2d2e"/><rect x="5" y="4" width="6" height="1" fill="#4a4d4e"/><rect x="5" y="6" width="6" height="1" fill="#4a4d4e"/><rect x="5" y="8" width="4" height="1" fill="#4a4d4e"/><rect x="5" y="11" width="5" height="1" fill="#d6336c"/></svg>
+        <span data-i18n="os_journal">Journal de bord</span>
+      </button>
+      <button class="icone" data-ouvrir="frise" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="7" width="14" height="2" fill="#4a4d4e"/><rect x="2" y="5" width="3" height="6" fill="#e0a040"/><rect x="7" y="5" width="2" height="6" fill="#d6336c"/><rect x="11" y="5" width="3" height="6" fill="#8fd694"/></svg>
+        <span data-i18n="nav_frise">La frise</span>
+      </button>
+      <button class="icone" data-ouvrir="passe" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="6" height="2" fill="#b8782a"/><rect x="1" y="4" width="14" height="10" fill="#e0a040"/><rect x="1" y="4" width="14" height="10" fill="none" stroke="#5a3a10"/><rect x="2" y="6" width="12" height="1" fill="#f3c77a"/></svg>
+        <span data-i18n="nav_passe">Salle du passé</span>
+      </button>
+      <button class="icone" data-ouvrir="futur" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="6" height="2" fill="#3f8f5a"/><rect x="1" y="4" width="14" height="10" fill="#8fd694"/><rect x="1" y="4" width="14" height="10" fill="none" stroke="#1f4a2c"/><rect x="2" y="6" width="12" height="1" fill="#c8f0c8"/></svg>
+        <span data-i18n="nav_futur">Salle du futur</span>
+      </button>
+      <button class="icone" data-ouvrir="visite" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="9" fill="#1e2a22"/><rect x="2" y="2" width="12" height="9" fill="none" stroke="#9aa"/><rect x="4" y="4" width="2" height="5" fill="#8fd694"/><rect x="6" y="5" width="2" height="3" fill="#8fd694"/><rect x="8" y="6" width="1" height="1" fill="#8fd694"/><rect x="5" y="12" width="6" height="2" fill="#808080"/></svg>
+        <span data-i18n="nav_visite">Visite guidée</span>
+      </button>
+      <button class="icone" data-ouvrir="smartphone" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1" width="8" height="14" fill="#1d2022"/><rect x="4" y="1" width="8" height="14" fill="none" stroke="#9aa"/><rect x="5" y="3" width="6" height="9" fill="#5fb3e8"/><rect x="6" y="4" width="1" height="1" fill="#8fd694"/><rect x="8" y="4" width="1" height="1" fill="#e0a040"/><rect x="6" y="6" width="1" height="1" fill="#d6336c"/><rect x="8" y="6" width="1" height="1" fill="#fff"/><rect x="7" y="13" width="2" height="1" fill="#777"/></svg>
+        <span data-i18n="os_smartphone">Smartphone_2007</span>
+      </button>
+      <button class="icone" data-ouvrir="donnees" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="7" y="7" width="2" height="8" fill="#808080"/><rect x="5" y="14" width="6" height="1" fill="#4a4d4e"/><rect x="6" y="5" width="4" height="3" fill="#cfcbc0"/><rect x="6" y="5" width="4" height="3" fill="none" stroke="#2b2d2e" stroke-width=".5"/><rect x="3" y="2" width="1" height="1" fill="#8fd694"/><rect x="2" y="3" width="1" height="3" fill="#8fd694"/><rect x="3" y="6" width="1" height="1" fill="#8fd694"/><rect x="12" y="2" width="1" height="1" fill="#8fd694"/><rect x="13" y="3" width="1" height="3" fill="#8fd694"/><rect x="12" y="6" width="1" height="1" fill="#8fd694"/><rect x="7" y="2" width="2" height="2" fill="#e0a040"/></svg>
+        <span data-i18n="os_donnees">Capteurs_reels.exe</span>
+      </button>
+      <button class="icone" data-ouvrir="population" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#0d140f"/><rect x="2" y="2" width="12" height="12" fill="none" stroke="#8fd694"/><rect x="4" y="5" width="2" height="2" fill="#8fd694"/><rect x="7" y="4" width="3" height="2" fill="#8fd694"/><rect x="5" y="9" width="2" height="3" fill="#8fd694"/><rect x="10" y="8" width="2" height="2" fill="#8fd694"/><rect x="8" y="7" width="1" height="1" fill="#d6336c"/><rect x="11" y="11" width="1" height="1" fill="#e0a040"/></svg>
+        <span data-i18n="f_population">Population_mondiale.exe</span>
+      </button>
+      <button class="icone" data-ouvrir="alertes" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L15 14 H1 Z" fill="#e0a040"/><path d="M8 1 L15 14 H1 Z" fill="none" stroke="#2b2d2e"/><rect x="7" y="5" width="2" height="5" fill="#111"/><rect x="7" y="11" width="2" height="2" fill="#111"/></svg>
+        <span data-i18n="f_alertes">Fil_du_monde.exe</span>
+      </button>
+      <button class="icone" data-ouvrir="portail" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="#1d4d6b"/><path d="M4 5h3v2H5v2H3V6zM9 4h3v3h-2v2H8V6h1zM6 10h3v2H7v1H5v-2h1z" fill="#8fd694"/><circle cx="8" cy="8" r="7" fill="none" stroke="#e0a040" stroke-dasharray="2 1.5"/></svg>
+        <span data-i18n="f_portail">Portail_temporel.exe</span>
+      </button>
+      <button class="icone" data-ouvrir="casino" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="8" height="11" rx="1" fill="#f6f1e4" stroke="#b0244f"/><rect x="6" y="2" width="8" height="11" rx="1" fill="#f6f1e4" stroke="#2b2d2e"/><path d="M10 5l1.5 2L10 9 8.5 7z" fill="#b0244f"/><circle cx="4" cy="13" r="2.5" fill="#e0a040" stroke="#fff" stroke-dasharray="1 1"/></svg>
+        <span data-i18n="f_casino">Casino_temporel.exe</span>
+      </button>
+      <button class="icone" data-ouvrir="docagent" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1" width="9" height="13" fill="#e8e4d8" stroke="#2b2d2e"/><rect x="5" y="4" width="5" height="1" fill="#4a4d4e"/><rect x="5" y="6" width="5" height="1" fill="#4a4d4e"/><rect x="5" y="8" width="3" height="1" fill="#4a4d4e"/><circle cx="12" cy="12" r="3" fill="#2f6b3d"/><rect x="11" y="11" width="2" height="2" fill="#8fd694"/></svg>
+        <span data-i18n="f_docagent">DocAgent.exe</span>
+      </button>
+      <button class="icone" data-ouvrir="corbeille" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="4" width="10" height="11" fill="#a9b0b2"/><rect x="3" y="4" width="10" height="11" fill="none" stroke="#2b2d2e"/><rect x="2" y="2" width="12" height="2" fill="#808080"/><rect x="6" y="6" width="1" height="7" fill="#4a4d4e"/><rect x="9" y="6" width="1" height="7" fill="#4a4d4e"/></svg>
+        <span data-i18n="os_corbeille">Corbeille</span>
+      </button>
     </nav>
-    <label class="langue">
-      <span class="sr-only" data-i18n="langue">Langue</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
-      <select id="langue"></select>
-    </label>
-  </header>
 
-  <main id="contenu">
-    <!-- ACCUEIL -->
-    <section id="accueil" class="hero">
-      <div class="hero-text">
+    <!-- Fenêtre : Journal de bord (accueil) -->
+    <section class="fenetre" id="fen-journal" data-app="journal" data-titre="Journal_2046.txt" data-i18n-titre="f_journal" role="dialog" aria-labelledby="titre-journal" style="--x:150px;--y:28px;--w:620px">
+      <header class="barre-titre">
+        <span class="titre" id="titre-journal" data-i18n="f_journal_long">Journal_2046.txt — Bloc-notes</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu hero">
         <p class="annee" data-i18n="hero_kicker">Journal de bord · retour de 2046</p>
         <h1><span data-i18n="hero_titre">Les réussites de l'Humanité, de 2006 à</span> <span class="glitch-text" data-text="2046">2046</span></h1>
         <p class="lead" data-i18n="hero_lead">Hé, il y a quelque chose que tu dois savoir…</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#visite" data-i18n="btn_visite">Commencer la visite</a>
-          <a class="btn btn-ghost" href="#frise" data-i18n="btn_frise">Voir la frise</a>
+        <div class="image-corrompue" aria-hidden="true">
+          <span class="band band-passe"></span><span class="band band-glitch"></span><span class="band band-futur"></span><span class="band band-encre"></span>
+          <span class="arche a1"></span><span class="arche a2"></span><span class="arche a3"></span><span class="arche a4"></span><span class="arche a5"></span>
+          <span class="legende" data-i18n="img_legende">IMG_2046.JPG — 37 % récupéré</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-ouvrir="visite" data-i18n="btn_visite">Commencer la visite</button>
+          <button type="button" class="btn" data-ouvrir="frise" data-i18n="btn_frise">Voir la frise</button>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="band band-passe"></span>
-        <span class="band band-glitch"></span>
-        <span class="band band-futur"></span>
-        <span class="band band-encre"></span>
-        <span class="arche a1"></span><span class="arche a2"></span>
-        <span class="arche a3"></span><span class="arche a4"></span><span class="arche a5"></span>
-        <span class="legende l-passe">2006 → 2026</span>
-        <span class="legende l-futur">2026 → 2046</span>
-      </div>
     </section>
 
-    <!-- FRISE -->
-    <section id="frise" class="section" aria-labelledby="frise-titre">
-      <div class="section-head">
+    <!-- Fenêtre : Frise -->
+    <section class="fenetre" id="fen-frise" data-app="frise" data-titre="Frise.exe" data-i18n-titre="f_frise" role="dialog" aria-labelledby="frise-titre" hidden style="--x:210px;--y:90px;--w:760px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_frise">Frise.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
         <h2 id="frise-titre" data-i18n="frise_titre">La frise du temps</h2>
-        <p data-i18n="frise_desc">Quarante ans de réussites. À gauche de 2026, ce qui a vraiment eu lieu ; à droite, ce que nous avons vu en 2046.</p>
+        <p class="desc" data-i18n="frise_desc">Quarante ans de réussites.</p>
+        <div class="filtres" role="group" aria-label="Filtrer la frise" data-i18n-aria="aria_filtres">
+          <button type="button" class="filtre" data-filtre="tout" aria-pressed="true" data-i18n="filtre_tout">Tout</button>
+          <button type="button" class="filtre" data-filtre="passe" aria-pressed="false" data-i18n="filtre_passe">Passé réel (2006–2026)</button>
+          <button type="button" class="filtre" data-filtre="futur" aria-pressed="false" data-i18n="filtre_futur">Futur vu (2026–2046)</button>
+        </div>
+        <ol class="frise" id="frise-liste"></ol>
+        <p class="sr-only" aria-live="polite" id="frise-statut"></p>
       </div>
-      <div class="filtres" role="group" aria-label="Filtrer la frise">
-        <button type="button" class="filtre" data-filtre="tout" aria-pressed="true" data-i18n="filtre_tout">Tout</button>
-        <button type="button" class="filtre" data-filtre="passe" aria-pressed="false" data-i18n="filtre_passe">Passé réel (2006–2026)</button>
-        <button type="button" class="filtre" data-filtre="futur" aria-pressed="false" data-i18n="filtre_futur">Futur vu (2026–2046)</button>
-      </div>
-      <ol class="frise" id="frise-liste"></ol>
-      <p class="sr-only" aria-live="polite" id="frise-statut"></p>
     </section>
 
-    <!-- SALLE DU PASSÉ -->
-    <section id="salle-passe" class="section salle salle-passe" aria-labelledby="passe-titre">
-      <div class="section-head">
+    <!-- Fenêtre : Salle du passé -->
+    <section class="fenetre explorateur" id="fen-passe" data-app="passe" data-titre="C:\Salle_passe" data-i18n-titre="f_passe" role="dialog" aria-labelledby="passe-titre" hidden style="--x:120px;--y:60px;--w:780px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_passe_long">C:\Musee\Salle_passe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="adresse" aria-hidden="true"><span data-i18n="f_passe_long">C:\Musee\Salle_passe</span>\ <span class="clignote">_</span></div>
+      <div class="contenu">
         <p class="annee" data-i18n="passe_kicker">Salle 1 · 2006 → 2026</p>
         <h2 id="passe-titre" data-i18n="passe_titre">Salle du passé réel</h2>
-        <p data-i18n="passe_desc">Des découvertes et des inventions qui ont vraiment eu lieu, et qui ont rendu le futur possible.</p>
+        <p class="desc" data-i18n="passe_desc">Des découvertes et des inventions qui ont vraiment eu lieu.</p>
+        <div class="cartels" id="cartels-passe"></div>
       </div>
-      <div class="cartels" id="cartels-passe"></div>
     </section>
 
-    <!-- SALLE DU FUTUR -->
-    <section id="salle-futur" class="section salle salle-futur" aria-labelledby="futur-titre">
-      <div class="section-head">
+    <!-- Fenêtre : Salle du futur -->
+    <section class="fenetre explorateur futur" id="fen-futur" data-app="futur" data-titre="C:\Salle_futur" data-i18n-titre="f_futur" role="dialog" aria-labelledby="futur-titre" hidden style="--x:170px;--y:80px;--w:780px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_futur_long">C:\Musee\Salle_futur</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="adresse" aria-hidden="true"><span data-i18n="f_futur_long">C:\Musee\Salle_futur</span>\ <span class="clignote">_</span></div>
+      <div class="contenu">
         <p class="annee" data-i18n="futur_kicker">Salle 2 · 2026 → 2046</p>
         <h2 id="futur-titre" data-i18n="futur_titre">Salle du futur vu</h2>
-        <p data-i18n="futur_desc">Ce que nous avons vu en 2046. Ces œuvres sont imaginées : à vous de les rendre réelles.</p>
+        <p class="desc" data-i18n="futur_desc">Ce que nous avons vu en 2046.</p>
+        <div class="cartels" id="cartels-futur"></div>
       </div>
-      <div class="cartels" id="cartels-futur"></div>
     </section>
 
-    <!-- VISITE GUIDÉE -->
-    <section id="visite" class="section visite" aria-labelledby="visite-titre">
-      <div class="section-head">
+    <!-- Fenêtre : Visite guidée (terminal) -->
+    <section class="fenetre terminal" id="fen-visite" data-app="visite" data-titre="Visite_guidee.exe" data-i18n-titre="f_visite" role="dialog" aria-labelledby="visite-titre" hidden style="--x:240px;--y:110px;--w:680px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_visite">Visite_guidee.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
         <h2 id="visite-titre" data-i18n="visite_titre">Visite guidée</h2>
-        <p data-i18n="visite_desc">Suivez le guide, œuvre par œuvre. Flèches gauche et droite du clavier pour avancer.</p>
-      </div>
-      <div class="guide" id="guide" tabindex="0" aria-roledescription="visite guidée">
-        <div class="guide-arche" aria-hidden="true"><span id="guide-arche-annee"></span></div>
-        <div class="guide-corps" aria-live="polite">
-          <p class="annee" id="guide-annee"></p>
-          <h3 id="guide-titre"></h3>
-          <p id="guide-texte"></p>
-          <p class="guide-epoque" id="guide-epoque"></p>
+        <p class="desc" data-i18n="visite_desc">Suivez le guide, œuvre par œuvre.</p>
+        <div class="guide" id="guide" tabindex="0" aria-roledescription="visite guidée">
+          <div class="guide-arche" aria-hidden="true"><span id="guide-arche-annee"></span></div>
+          <div class="guide-corps" aria-live="polite">
+            <p class="annee" id="guide-annee"></p>
+            <h3 id="guide-titre"></h3>
+            <p id="guide-texte"></p>
+            <p class="guide-epoque" id="guide-epoque"></p>
+          </div>
+          <div class="guide-nav">
+            <button type="button" class="btn" id="guide-prec" data-i18n="prec">← Précédent</button>
+            <div class="progression" aria-hidden="true"><span id="guide-barre"></span></div>
+            <span class="annee" id="guide-pos"></span>
+            <button type="button" class="btn btn-primary" id="guide-suiv" data-i18n="suiv">Suivant →</button>
+          </div>
         </div>
-        <div class="guide-nav">
-          <button type="button" class="btn btn-ghost" id="guide-prec" data-i18n="prec">← Précédent</button>
-          <div class="progression" aria-hidden="true"><span id="guide-barre"></span></div>
-          <span class="annee" id="guide-pos"></span>
-          <button type="button" class="btn btn-primary" id="guide-suiv" data-i18n="suiv">Suivant →</button>
+      </div>
+    </section>
+
+    <!-- Fenêtre : présentation 2007 (animation au défilement) -->
+    <section class="fenetre" id="fen-smartphone" data-app="smartphone" data-titre="Smartphone_2007.exe" data-i18n-titre="f_smartphone" role="dialog" aria-labelledby="tel-titre" hidden style="--x:330px;--y:30px;--w:560px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_smartphone">Smartphone_2007.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu scrolly" id="scrolly" tabindex="0">
+        <h2 class="sr-only" id="tel-titre" data-i18n="tel_titre">2007 : le smartphone tactile</h2>
+        <div class="scene" aria-hidden="true">
+          <div class="telephone">
+            <span class="tel-hautparleur"></span>
+            <div class="tel-ecran">
+              <div class="tel-ecran-contenu">
+                <p class="tel-heure">09:41</p>
+                <div class="tel-apps"></div>
+                <div class="tel-dock"></div>
+              </div>
+            </div>
+            <span class="tel-bouton"></span>
+          </div>
+        </div>
+        <div class="etapes">
+          <div class="etape"><p><span class="grand">2007</span></p></div>
+          <div class="etape"><p data-i18n="tel_e1">Un écran. Plus de clavier.</p></div>
+          <div class="etape"><p data-i18n="tel_e2">Un seul bouton. Tout se fait du bout du doigt.</p></div>
+          <div class="etape"><p data-i18n="tel_e3">Internet, les cartes et le savoir du monde, dans une poche.</p></div>
+          <div class="etape fin"><p data-i18n="tel_e4">Dix-neuf ans plus tard, des milliards de personnes en ont un.</p></div>
+        </div>
+        <p class="indice-defiler" aria-hidden="true" data-i18n="tel_defiler">▼ faire défiler ▼</p>
+      </div>
+    </section>
+
+    <!-- Fenêtre : Corbeille -->
+    <section class="fenetre donnees" id="fen-donnees" data-app="donnees" data-titre="Capteurs_reels.exe" data-i18n-titre="os_donnees" role="dialog" aria-labelledby="donnees-titre" hidden style="--x:260px;--y:40px;--w:720px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="os_donnees">Capteurs_reels.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
+        <div>
+          <h2 id="donnees-titre" data-i18n="don_titre">Données réelles, en direct</h2>
+          <p class="desc" data-i18n="don_desc">Ces informations viennent de vraies API publiques.</p>
+        </div>
+        <section class="capteur" aria-labelledby="iss-titre">
+          <h3 id="iss-titre" data-i18n="don_iss">Station spatiale internationale, en direct</h3>
+          <div class="iss">
+            <div class="carte-monde" aria-hidden="true"><span class="iss-point" id="iss-point" hidden></span></div>
+            <dl aria-live="polite">
+              <dt data-i18n="don_lat">Latitude</dt><dd id="iss-lat">…</dd>
+              <dt data-i18n="don_lon">Longitude</dt><dd id="iss-lon">…</dd>
+              <dt data-i18n="don_alt">Altitude</dt><dd id="iss-alt">…</dd>
+              <dt data-i18n="don_vit">Vitesse</dt><dd id="iss-vit">…</dd>
+            </dl>
+          </div>
+          <small class="prov" id="iss-prov" data-i18n="don_charge">Connexion au satellite…</small>
+        </section>
+        <section class="capteur" aria-labelledby="internet-titre">
+          <h3 id="internet-titre" data-i18n="don_internet">Part de l'humanité connectée à Internet</h3>
+          <ul class="internet-liste" id="internet-liste"></ul>
+          <small class="prov" id="internet-prov" data-i18n="don_charge">Connexion au satellite…</small>
+        </section>
+        <section class="capteur" aria-labelledby="jour-titre">
+          <h3 id="jour-titre"><span data-i18n="don_jour">Ce jour-là</span> · <span id="jour-date"></span></h3>
+          <ul class="jour-liste" id="jour-liste"></ul>
+          <small class="prov" id="jour-prov" data-i18n="don_charge">Connexion au satellite…</small>
+        </section>
+      </div>
+    </section>
+
+    <section class="fenetre population" id="fen-population" data-app="population" data-titre="Population_mondiale.exe" data-i18n-titre="f_population" role="dialog" aria-labelledby="pop-titre" hidden style="--x:300px;--y:24px;--w:700px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_population">Population_mondiale.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
+        <h2 id="pop-titre" data-i18n="pop_titre">Population mondiale, en direct</h2>
+        <div class="compteurs">
+          <div class="compteur vivants"><span data-i18n="pop_vivants">Humains vivants</span><strong id="pop-vivants">…</strong></div>
+          <div class="compteur nes"><span data-i18n="pop_nes">Naissances aujourd'hui</span><strong id="pop-nes">…</strong></div>
+          <div class="compteur morts"><span data-i18n="pop_morts">Décès aujourd'hui</span><strong id="pop-morts">…</strong></div>
+          <div class="compteur croit"><span data-i18n="pop_croissance">Croissance aujourd'hui</span><strong id="pop-croissance">…</strong></div>
+        </div>
+        <p class="pop-rythme" id="pop-rythme"></p>
+        <canvas class="pop-carte" id="pop-carte" aria-hidden="true"></canvas>
+        <div class="pop-bas">
+          <div>
+            <div class="pop-legende"><span class="n"><i></i><span data-i18n="pop_naissance">Naissance</span></span><span class="m"><i></i><span data-i18n="pop_deces">Décès</span></span></div>
+            <ul class="pop-flux" id="pop-flux" aria-live="off"></ul>
+          </div>
+          <p class="pop-note" id="pop-note" data-i18n="pop_charge">Recensement en cours…</p>
         </div>
       </div>
+    </section>
+
+    <section class="fenetre alertes" id="fen-alertes" data-app="alertes" data-titre="Fil_du_monde.exe" data-i18n-titre="f_alertes" role="dialog" aria-labelledby="ch-titre" hidden style="--x:200px;--y:36px;--w:760px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_alertes">Fil_du_monde.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
+        <div>
+          <h2 id="ch-titre" data-i18n="ch_titre">Le fil du monde, 2006 → 2026</h2>
+          <p class="desc" data-i18n="ch_desc">Les grands tournants de l'époque. Ils défilent aussi dans le bandeau d'actualités en bas de l'écran.</p>
+        </div>
+        <div class="ch-controles">
+          <label><span data-i18n="ch_annee">Année</span> <select id="ch-annee"></select></label>
+          <div class="ch-cats" id="ch-cats" role="group" data-i18n-aria="aria_filtres" aria-label="Filtrer"></div>
+        </div>
+        <div class="ch-controles">
+          <button type="button" class="btn" id="ch-bandeau" aria-pressed="true"></button>
+        </div>
+        <ol class="ch-fil" id="ch-fil"></ol>
+      </div>
+    </section>
+
+    <section class="fenetre portail" id="fen-portail" data-app="portail" data-titre="Portail_temporel.exe" data-i18n-titre="f_portail" role="dialog" aria-labelledby="po-titre" hidden style="--x:130px;--y:16px;--w:980px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_portail">Portail_temporel.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
+        <h2 class="sr-only" id="po-titre" data-i18n="po_titre">Portail temporel 2006 → 2046</h2>
+        <div class="po-scene">
+          <div class="po-tete"><span id="po-annee">2006</span><span id="po-ere"></span><span id="po-statut"></span></div>
+          <p class="po-banniere" id="po-banniere" role="status"></p>
+          <div id="po-globe"><p class="po-info" data-i18n="po_chargement">Chargement du globe…</p></div>
+          <div id="po-carte2d" hidden></div>
+        </div>
+        <aside class="po-cote">
+          <div class="po-outils">
+            <div class="po-vues">
+              <button type="button" class="filtre po-vue" data-vue="3d" aria-pressed="true" data-i18n="po_vue3d">Globe 3D</button>
+              <button type="button" class="filtre po-vue" data-vue="2d" aria-pressed="false" data-i18n="po_vue2d">Carte 2D</button>
+            </div>
+            <fieldset id="po-calques">
+              <legend data-i18n="po_calques">Calques</legend>
+              <label><input type="checkbox" value="evenements" checked> <span data-i18n="po_evenements">Événements</span></label>
+              <label><input type="checkbox" value="seismes" checked> <span data-i18n="po_seismes">Séismes (temps réel)</span></label>
+              <label><input type="checkbox" value="iss" checked> <span data-i18n="po_iss">ISS (temps réel)</span></label>
+              <label><input type="checkbox" value="demo"> <span data-i18n="po_demo">Démographie</span></label>
+            </fieldset>
+          </div>
+          <div id="po-fiche" aria-live="polite"></div>
+        </aside>
+        <div class="po-frise">
+          <div class="po-ligne">
+            <button type="button" class="btn" id="po-lecture">▶ Lecture</button>
+            <input type="range" id="po-curseur" min="2006" max="2046" step="1" value="2006" aria-labelledby="po-titre">
+          </div>
+          <div class="po-graduations" aria-hidden="true"><span>2006</span><b>2026 · <span data-i18n="po_archives">Archives & réel</span> | <span data-i18n="po_prospective">Prospective</span></b><span>2046</span></div>
+          <div class="po-sauts" id="po-sauts"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fenetre casino" id="fen-casino" data-app="casino" data-titre="Casino_temporel.exe" data-i18n-titre="f_casino" role="dialog" aria-labelledby="ca-titre" hidden style="--x:250px;--y:30px;--w:640px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_casino">Casino_temporel.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
+        <div>
+          <h2 id="ca-titre" data-i18n="ca_titre">Passé réel ou futur imaginé ?</h2>
+          <p class="desc" data-i18n="ca_regle">Misez vos jetons.</p>
+        </div>
+        <div class="ca-barre">
+          <span class="ca-compteur"><span data-i18n="ca_jetons">Jetons</span> <strong id="ca-jetons">20</strong></span>
+          <span class="ca-compteur"><span data-i18n="ca_serie">Série</span> <strong id="ca-serie">0</strong></span>
+          <div class="ca-mises" id="ca-mises" role="group" data-i18n-aria="ca_mise" aria-label="Mise">
+            <span data-i18n="ca_mise">Mise</span>
+            <button type="button" class="jeton" data-mise="1" style="--c:#2f6b3d" aria-pressed="true">1</button>
+            <button type="button" class="jeton" data-mise="5" style="--c:#b0244f">5</button>
+            <button type="button" class="jeton" data-mise="10" style="--c:#1d4d6b">10</button>
+          </div>
+        </div>
+        <div class="ca-outils">
+          <button type="button" class="btn" id="ca-hasard" data-i18n="ca_hasard">🎲 Œuvre au hasard</button>
+          <span class="ca-roue" id="ca-roue" aria-live="polite">----</span>
+          <button type="button" class="btn" id="ca-son" aria-pressed="true">🔊 Son</button>
+        </div>
+        <p class="ca-chances" id="ca-chances"></p>
+        <div id="ca-zone" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="fenetre docagent" id="fen-docagent" data-app="docagent" data-titre="DocAgent.exe" data-i18n-titre="f_docagent" role="dialog" aria-labelledby="da-titre" hidden style="--x:200px;--y:40px;--w:720px">
+      <header class="barre-titre">
+        <span class="titre" data-i18n="f_docagent">DocAgent.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu">
+        <div>
+          <h2 id="da-titre" data-i18n="da_titre">Assistant documentaire</h2>
+          <p class="desc" data-i18n="da_desc">Cinq agents analysent, corrigent, vérifient, structurent et résument un texte.</p>
+        </div>
+        <div class="da-entree">
+          <div class="da-ligne">
+            <label><span data-i18n="da_charger">Charger une fiche</span> <select id="da-fiche"></select></label>
+            <label class="da-confid"><input type="checkbox" id="da-confidentiel"> <span data-i18n="da_confidentiel">Mode confidentiel</span></label>
+          </div>
+          <textarea id="da-texte" spellcheck="false" aria-labelledby="da-titre"></textarea>
+          <div class="da-ligne"><button type="button" class="btn btn-primary" id="da-lancer" data-i18n="da_lancer">▶ Lancer les agents</button></div>
+        </div>
+        <ol class="da-journal" id="da-journal" aria-live="polite"></ol>
+        <div class="da-resultats" id="da-resultats"></div>
+      </div>
+    </section>
+
+    <section class="fenetre petite" id="fen-corbeille" data-app="corbeille" data-titre="Corbeille" data-i18n-titre="f_corbeille" role="dialog" aria-labelledby="titre-corbeille" hidden style="--x:300px;--y:160px;--w:380px">
+      <header class="barre-titre">
+        <span class="titre" id="titre-corbeille" data-i18n="os_corbeille">Corbeille</span>
+        <span class="commandes">
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu"><p data-i18n="corbeille_vide">La corbeille est vide.</p></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p data-i18n="footer1">Musée 2046 · Nuit de l'Info 2026, sujet 1 : le Musée des réussites de l'Humanité.</p>
-    <p class="small" data-i18n="footer2">Salle du passé : faits réels. Salle du futur : œuvres imaginées par l'équipe.</p>
+  <!-- Modèle de pop-up d'erreur -->
+  <template id="modele-erreur">
+    <section class="fenetre erreur" role="alertdialog" aria-modal="false">
+      <header class="barre-titre"><span class="titre" data-i18n="err_titre">Erreur système</span>
+        <span class="commandes"><button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button></span>
+      </header>
+      <div class="contenu">
+        <div class="erreur-corps">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#b3312c" stroke="#5c1412"/><rect x="5" y="7" width="6" height="2" fill="#fff" transform="rotate(45 8 8)"/><rect x="5" y="7" width="6" height="2" fill="#fff" transform="rotate(-45 8 8)"/></svg>
+          <p class="erreur-message"></p>
+        </div>
+        <div class="actions droite">
+          <button type="button" class="btn" data-reessayer data-i18n="err_reessayer">Réessayer</button>
+          <button type="button" class="btn btn-primary" data-fermer data-i18n="err_ok">OK</button>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- Barre des tâches -->
+  <footer class="barre-taches">
+    <button type="button" class="demarrer" id="demarrer" aria-expanded="false" aria-controls="menu-demarrer">
+      <span class="orbe" aria-hidden="true"></span><span data-i18n="os_demarrer">Démarrer</span>
+    </button>
+    <div class="taches" id="taches" role="toolbar" aria-label="Fenêtres ouvertes" data-i18n-aria="aria_taches"></div>
+    <div class="zone-notif">
+      <label class="langue">
+        <span class="sr-only" data-i18n="langue">Langue</span>
+        <select id="langue"></select>
+      </label>
+      <span class="horloge" id="horloge" aria-live="off"></span>
+    </div>
   </footer>
 
+  <!-- Menu Démarrer -->
+  <div class="menu-demarrer" id="menu-demarrer" hidden>
+    <p class="menu-utilisateur" data-i18n="utilisateur">SURVIVANT_01</p>
+    <ul>
+      <li><button type="button" data-ouvrir="journal" data-i18n="os_journal">Journal de bord</button></li>
+      <li><button type="button" data-ouvrir="frise" data-i18n="nav_frise">La frise</button></li>
+      <li><button type="button" data-ouvrir="passe" data-i18n="nav_passe">Salle du passé</button></li>
+      <li><button type="button" data-ouvrir="futur" data-i18n="nav_futur">Salle du futur</button></li>
+      <li><button type="button" data-ouvrir="visite" data-i18n="nav_visite">Visite guidée</button></li>
+      <li><button type="button" data-ouvrir="smartphone" data-i18n="os_smartphone">Smartphone_2007</button></li>
+      <li><button type="button" data-ouvrir="donnees" data-i18n="os_donnees">Capteurs_reels.exe</button></li>
+      <li><button type="button" data-ouvrir="population" data-i18n="f_population">Population_mondiale.exe</button></li>
+      <li><button type="button" data-ouvrir="alertes" data-i18n="f_alertes">Fil_du_monde.exe</button></li>
+      <li><button type="button" data-ouvrir="portail" data-i18n="f_portail">Portail_temporel.exe</button></li>
+      <li><button type="button" data-ouvrir="casino" data-i18n="f_casino">Casino_temporel.exe</button></li>
+      <li><button type="button" data-ouvrir="docagent" data-i18n="f_docagent">DocAgent.exe</button></li>
+    </ul>
+    <button type="button" class="eteindre" id="eteindre" data-i18n="os_eteindre">Éteindre</button>
+  </div>
+
+  <p class="pied sr-only" data-i18n="footer2">Salle du passé : faits réels. Salle du futur : œuvres imaginées par l'équipe.</p>
+
   <script src="js/i18n.js"></script>
+  <script src="js/i18n-extra.js"></script>
+  <script src="js/traduction-api.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/donnees.js"></script>
+  <script src="js/population.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/chronologie.js"></script>
+  <script src="js/bandeau.js"></script>
+  <script src="js/verification.js"></script>
+  <script src="js/casino.js"></script>
+  <script src="js/docagent.js"></script>
+  <script src="js/portail.js"></script>
+  <script src="js/smartphone.js"></script>
+  <script src="js/os.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/glitch.js"></script>
+  <script src="js/onboarding.js"></script>
 </body>
 </html>

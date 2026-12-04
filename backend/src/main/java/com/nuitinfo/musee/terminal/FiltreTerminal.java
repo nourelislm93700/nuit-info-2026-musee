@@ -11,40 +11,40 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 /**
- * Défi « curl-moi ça » : un client terminal (curl, wget, HTTPie, ou Accept: text/plain sans text/html)
- * reçoit le musée en texte sur 80 colonnes. Le navigateur, lui, garde le site HTML.
+ * Sert la version terminal aux clients en ligne de commande, sur les mêmes adresses que le site.
+ * Un client est « terminal » si son User-Agent est un outil en ligne de commande, ou s'il
+ * n'annonce pas text/html dans Accept (curl envoie « Accept: *&#47;* »). Les navigateurs, qui
+ * annoncent toujours text/html, reçoivent le site normal. ?format=text ou ?format=html force la vue.
  */
 @Component
-public class TerminalFilter extends OncePerRequestFilter {
+public class FiltreTerminal extends OncePerRequestFilter {
+
+    private static final Pattern CLIENTS_TERMINAL =
+            Pattern.compile("(?i)\\b(curl|wget|httpie|libwww|lwp|powershell|python-requests|go-http-client|aria2)\\b");
+    private static final Pattern BARRES_FINALES = Pattern.compile("/+$");
 
     private final Ecrans ecrans;
 
-    public TerminalFilter(Ecrans ecrans) {
+    public FiltreTerminal(Ecrans ecrans) {
         this.ecrans = ecrans;
-    }
-
-    static boolean estTerminal(HttpServletRequest req) {
-        String ua = String.valueOf(req.getHeader("User-Agent")).toLowerCase();
-        String accept = String.valueOf(req.getHeader("Accept")).toLowerCase();
-        boolean outil = ua.startsWith("curl/") || ua.startsWith("wget/") || ua.startsWith("httpie/");
-        boolean veutTexte = accept.contains("text/plain") && !accept.contains("text/html");
-        return outil || veutTexte;
     }
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest req) {
-        String uri = req.getRequestURI();
+        String chemin = req.getRequestURI();
         // L'API et les fichiers du site restent servis normalement, même à curl.
-        return !estTerminal(req) || uri.startsWith("/api/") || uri.startsWith("/css/") || uri.startsWith("/js/")
-                || uri.startsWith("/assets/") || uri.startsWith("/pages/") || uri.equals("/favicon.ico");
+        return chemin.startsWith("/api/") || chemin.startsWith("/css/") || chemin.startsWith("/js/")
+                || chemin.startsWith("/assets/") || chemin.startsWith("/pages/") || chemin.startsWith("/error")
+                || chemin.equals("/favicon.ico") || !estTerminal(req);
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chaine)
             throws ServletException, IOException {
-        String chemin = req.getRequestURI().replaceAll("/+$", "");
+        String chemin = BARRES_FINALES.matcher(req.getRequestURI()).replaceAll("");
         if (chemin.isEmpty()) chemin = "/";
 
         res.setContentType("text/plain; charset=utf-8");
@@ -60,7 +60,9 @@ public class TerminalFilter extends OncePerRequestFilter {
             res.setStatus(HttpServletResponse.SC_NOT_FOUND);
             corps = Optional.of(ecrans.introuvable(chemin));
         }
-        res.getOutputStream().write(corps.get().getBytes(StandardCharsets.UTF_8));
+        byte[] octets = corps.get().getBytes(StandardCharsets.UTF_8);
+        res.setContentLength(octets.length);
+        res.getOutputStream().write(octets);
     }
 
     private Optional<String> router(String chemin, HttpServletRequest req, HttpServletResponse res) {
@@ -69,6 +71,8 @@ public class TerminalFilter extends OncePerRequestFilter {
                 return Optional.of(ecrans.accueil(base(req)));
             case "/frise":
                 return Optional.of(ecrans.frise());
+            case "/passe", "/futur":
+                return ecrans.salle(chemin.substring(1));
             case "/top":
                 return Optional.of(ecrans.top());
             case "/visite":
@@ -93,8 +97,9 @@ public class TerminalFilter extends OncePerRequestFilter {
 
     /** POST /vote (id=...) ajoute un vote ; GET /vote explique comment voter. */
     private Optional<String> vote(String id, HttpServletRequest req, HttpServletResponse res) {
-        if (!"POST".equalsIgnoreCase(req.getMethod()) || id == null || id.isBlank()) {
-            if ("POST".equalsIgnoreCase(req.getMethod())) res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+        boolean post = "POST".equalsIgnoreCase(req.getMethod());
+        if (!post || id == null || id.isBlank()) {
+            if (post) res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             return Optional.of(ecrans.voteMode());
         }
         return ecrans.voter(id.trim());
@@ -116,7 +121,18 @@ public class TerminalFilter extends OncePerRequestFilter {
         out.write(ecrans.voyageFin().getBytes(StandardCharsets.UTF_8));
     }
 
-    /** Adresse publique du site, pour afficher des exemples de commandes copiables. */
+    static boolean estTerminal(String userAgent, String accept, String format) {
+        if ("text".equalsIgnoreCase(format)) return true;
+        if ("html".equalsIgnoreCase(format)) return false;
+        if (userAgent != null && CLIENTS_TERMINAL.matcher(userAgent).find()) return true;
+        return accept == null || !accept.contains("text/html");
+    }
+
+    private static boolean estTerminal(HttpServletRequest req) {
+        return estTerminal(req.getHeader("User-Agent"), req.getHeader("Accept"), req.getParameter("format"));
+    }
+
+    /** Adresse publique du site (derrière un proxy HTTPS aussi), pour des exemples de commandes copiables. */
     private static String base(HttpServletRequest req) {
         String proto = Optional.ofNullable(req.getHeader("X-Forwarded-Proto")).orElse(req.getScheme());
         String hote = Optional.ofNullable(req.getHeader("Host")).orElse(req.getServerName() + ":" + req.getServerPort());

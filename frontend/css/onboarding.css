@@ -1,0 +1,51 @@
+/* Guide de démarrage (js/onboarding.js) */
+.guide-ecran { position: fixed; inset: 0; z-index: 4900; display: grid; place-items: center; padding: 16px; background: rgba(4, 7, 5, .78); animation: guide-in .3s ease-out; }
+.guide-ecran[hidden] { display: none; }
+.guide-ecran.sort { animation: guide-out .25s ease-in forwards; }
+@keyframes guide-in { from { opacity: 0; } }
+@keyframes guide-out { to { opacity: 0; transform: scale(.98); } }
+
+.guide-boite { width: min(560px, 100%); background: var(--ecran); color: #d9e6d9; border: 1px solid #000; box-shadow: 0 0 0 4px var(--cadre), 0 0 0 5px #000, 0 20px 60px rgba(0, 0, 0, .7), 0 0 50px rgba(143, 214, 148, .2); padding: 14px 18px 16px; display: grid; gap: 12px; }
+.guide-haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.guide-passer { min-height: 28px; padding: 2px 12px; }
+.guide-langues { display: flex; flex-wrap: wrap; gap: 3px; }
+.guide-langue { min-width: 34px; height: 26px; padding: 0 6px; border: 1px solid #3a4a3e; background: #142019; color: #a7b8a8; font: 15px/1 var(--font-pixel); cursor: pointer; }
+.guide-langue:hover { color: #fff; border-color: var(--vert); }
+.guide-langue[aria-pressed="true"] { background: var(--vert); color: #0d140f; border-color: var(--vert); }
+
+.guide-progression { height: 10px; border: 1px solid #3a4a3e; padding: 2px; }
+.guide-progression span { display: block; height: 100%; min-width: 4px; background: repeating-linear-gradient(90deg, var(--vert) 0 8px, transparent 8px 10px); transition: width .4s ease; }
+
+.guide-scene { text-align: center; padding: 6px 4px; min-height: 260px; display: grid; align-content: start; justify-items: center; gap: 6px; }
+.guide-scene.entre { animation: scene-entre .4s ease-out; }
+@keyframes scene-entre { from { opacity: 0; transform: translateX(14px); } }
+[dir="rtl"] .guide-scene.entre { animation-name: scene-entre-rtl; }
+@keyframes scene-entre-rtl { from { opacity: 0; transform: translateX(-14px); } }
+.guide-icone { width: 72px; height: 72px; shape-rendering: crispEdges; filter: drop-shadow(0 0 10px rgba(143, 214, 148, .35)); animation: flotte 4s ease-in-out infinite; }
+.guide-compteur { margin: 0; font: 16px/1 var(--font-pixel); color: #7f9482; letter-spacing: 1px; }
+.guide-scene h2 { font: 38px/1 var(--font-pixel); color: var(--vert); text-shadow: 0 0 8px rgba(143, 214, 148, .45); margin: 0; }
+.guide-texte { font-size: 15px; line-height: 1.55; color: #d9e6d9; max-width: 44ch; margin: 0; }
+.guide-astuce { margin-top: 6px; max-width: 46ch; padding: 8px 12px; border: 1px dashed var(--ambre); color: #f0d9ad; font: 13px/1.45 var(--font-mono); text-align: start; }
+.guide-astuce strong { color: var(--ambre); font-weight: normal; }
+
+.guide-points { display: flex; justify-content: center; gap: 8px; }
+.guide-points button { width: 10px; height: 10px; padding: 0; border: 1px solid var(--vert); background: transparent; cursor: pointer; }
+.guide-points button.actif { background: var(--vert); box-shadow: 0 0 6px var(--vert); }
+
+.guide-bas { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.guide-case { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a7b8a8; cursor: pointer; }
+.guide-case input { accent-color: var(--vert); width: 16px; height: 16px; }
+.guide-nav { display: flex; gap: 6px; margin-inline-start: auto; }
+
+.toast { position: fixed; bottom: calc(var(--barre) + 14px); inset-inline-end: 14px; z-index: 4950; max-width: 340px; padding: 10px 14px; background: #1d201f; color: var(--vert); border: 1px solid #5e8c66; font: 13px/1.4 var(--font-mono); box-shadow: 0 8px 24px rgba(0, 0, 0, .5); animation: toast-in .3s ease-out; }
+.toast.part { opacity: 0; transition: opacity .5s; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) { .guide-icone, .guide-ecran, .guide-scene.entre, .toast { animation: none; } }
+@media (max-width: 760px) {
+  .guide-ecran { position: fixed; align-items: end; padding: 8px 8px calc(var(--barre) + 8px); }
+  .guide-scene { min-height: 0; }
+  .guide-scene h2 { font-size: 30px; }
+  .guide-bas { flex-direction: column; align-items: stretch; }
+  .guide-nav { margin: 0; } .guide-nav .btn { flex: 1; }
+}
