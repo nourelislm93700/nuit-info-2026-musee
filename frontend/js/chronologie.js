@@ -1,7 +1,7 @@
-// « Alertes_mondiales.exe » : le fil du monde de 2006 à 2026, avec de grandes notifications.
+// « Fil_du_monde.exe » : le fil du monde de 2006 à 2026 ; les nouvelles défilent aussi dans le bandeau du bas (js/bandeau.js).
 // Ajouter un événement : copier un objet de EVENEMENTS ci-dessous.
-//   gravite : "critique" (alerte plein écran rouge) | "majeure" (alerte plein écran ambre) | "info" (encart simple)
-//   categorie : une clé de CATEGORIES ; ambiance : "covid" | "ia" | "climat" | absent (change l'ambiance du bureau pendant l'alerte)
+//   gravite : "critique" (rouge, ▼ dans le bandeau) | "majeure" (ambre, ◆) | "info" (vert, ▲)
+//   categorie : une clé de CATEGORIES 
 //   image : { commons: "File:…" (fichier précis sur Wikimedia Commons), requete: "mots clés" (secours : recherche Commons puis Openverse) }
 //   fr / en : textes vérifiés ; les 5 autres langues sont traduites en direct par l'API (js/traduction-api.js), repli sur l'anglais.
 
@@ -30,7 +30,7 @@ const EVENEMENTS = [
     image: { commons: "File:Black hole - Messier 87.jpg", requete: "M87 black hole" },
     fr: { titre: "Première image d'un trou noir", texte: "Un réseau mondial de radiotélescopes photographie l'ombre du trou noir de la galaxie M87.", chiffres: ["10 avril 2019 : publication de l'image", "Environ 6,5 milliards de fois la masse du Soleil"] },
     en: { titre: "First image of a black hole", texte: "A worldwide network of radio telescopes captures the shadow of the black hole in galaxy M87.", chiffres: ["10 April 2019: the image is published", "About 6.5 billion times the mass of the Sun"] } },
-  { id: "covid-2020", annee: 2020, categorie: "sante", gravite: "critique", ambiance: "covid",
+  { id: "covid-2020", annee: 2020, categorie: "sante", gravite: "critique",
     image: { commons: "File:Novel Coronavirus SARS-CoV-2 (50098378372).jpg", requete: "SARS-CoV-2" },
     fr: { titre: "Crise mondiale : pandémie de Covid-19", texte: "Un nouveau coronavirus se répand sur toute la planète. Écoles, frontières et commerces ferment ; le quotidien bascule dans le télétravail et les visioconférences.", chiffres: ["11 mars 2020 : l'OMS qualifie la Covid-19 de pandémie", "Avril 2020 : plus de la moitié de l'humanité vit sous une forme de confinement", "Plus de 7 millions de décès signalés à l'OMS"] },
     en: { titre: "Global crisis: the Covid-19 pandemic", texte: "A new coronavirus spreads across the planet. Schools, borders and shops close; daily life switches to remote work and video calls.", chiffres: ["11 March 2020: the WHO declares Covid-19 a pandemic", "April 2020: more than half of humanity lives under some form of lockdown", "Over 7 million deaths reported to the WHO"] } },
@@ -42,11 +42,11 @@ const EVENEMENTS = [
     image: { commons: "File:James Webb Primary Mirror.jpg", requete: "James Webb Space Telescope" },
     fr: { titre: "Le télescope James Webb décolle", texte: "Le plus grand télescope spatial jamais lancé observe l'Univers dans l'infrarouge.", chiffres: ["25 décembre 2021 : lancement", "Miroir principal de 6,5 m de diamètre"] },
     en: { titre: "The James Webb telescope lifts off", texte: "The largest space telescope ever launched observes the Universe in infrared.", chiffres: ["25 December 2021: launch", "Primary mirror 6.5 m across"] } },
-  { id: "ia-2022", annee: 2022, categorie: "tech", gravite: "majeure", ambiance: "ia",
+  { id: "ia-2022", annee: 2022, categorie: "tech", gravite: "majeure",
     image: { commons: "File:Artificial Neural Network with Chip.jpg", requete: "artificial intelligence" },
     fr: { titre: "Révolution de l'IA générative", texte: "Des IA capables d'écrire, de coder et de créer des images deviennent accessibles à tous. Un nouveau cycle technologique commence, avec ses promesses et ses débats.", chiffres: ["2022 : les générateurs d'images (DALL·E 2, Midjourney, Stable Diffusion) se diffusent", "30 novembre 2022 : lancement public de ChatGPT", "Environ 100 millions d'utilisateurs en deux mois (estimation UBS, 2023)"] },
     en: { titre: "The generative AI revolution", texte: "AIs that can write, code and create images become available to everyone. A new technology cycle begins, with its promises and debates.", chiffres: ["2022: image generators (DALL·E 2, Midjourney, Stable Diffusion) spread", "30 November 2022: ChatGPT is released to the public", "About 100 million users in two months (UBS estimate, 2023)"] } },
-  { id: "climat-2024", annee: 2024, categorie: "climat", gravite: "critique", ambiance: "climat",
+  { id: "climat-2024", annee: 2024, categorie: "climat", gravite: "critique",
     image: { commons: "File:Global Temperature Anomalies from 1880 to 2024 (SVS5450 - 2024GISTEMPMap).png", requete: "global temperature anomaly" },
     fr: { titre: "Le seuil de +1,5 °C franchi sur une année", texte: "Pour la première fois, une année civile entière dépasse +1,5 °C par rapport à l'ère préindustrielle.", chiffres: ["2024 : année la plus chaude jamais mesurée", "Environ +1,6 °C au-dessus de 1850-1900 (Copernicus)"] },
     en: { titre: "The +1.5 °C threshold crossed for a year", texte: "For the first time, a full calendar year exceeds +1.5 °C above pre-industrial levels.", chiffres: ["2024: the hottest year ever recorded", "About +1.6 °C above 1850–1900 (Copernicus)"] } },
@@ -69,17 +69,24 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_CHRONO)) {
   if (window.I18N?.[langue]) Object.assign(window.I18N[langue], textes);
 }
 
+// Textes ajoutés : le fil n'ouvre plus d'alertes plein écran, les nouvelles défilent dans le bandeau du bas (js/bandeau.js)
+Object.entries({
+  fr: { f_alertes: "Fil_du_monde.exe", ch_desc: "Les grands tournants de l'époque. Ils défilent aussi en direct dans le bandeau d'actualités en bas de l'écran.", ch_bandeau_on: "📰 Bandeau d'actus : affiché", ch_bandeau_off: "📰 Bandeau d'actus : masqué", ch_masquer: "Masquer les détails", ch_photos: "📷 Photos" },
+  en: { f_alertes: "World_feed.exe", ch_desc: "The great turning points of the era. They also scroll live in the news ticker at the bottom of the screen.", ch_bandeau_on: "📰 News ticker: shown", ch_bandeau_off: "📰 News ticker: hidden", ch_masquer: "Hide details", ch_photos: "📷 Photos" },
+  ar: { f_alertes: "خيط_العالم.exe", ch_desc: "المنعطفات الكبرى في هذه الحقبة. تمرّ أيضًا مباشرة في شريط الأخبار أسفل الشاشة.", ch_bandeau_on: "📰 شريط الأخبار: ظاهر", ch_bandeau_off: "📰 شريط الأخبار: مخفي", ch_masquer: "إخفاء التفاصيل", ch_photos: "📷 صور" },
+  zh: { f_alertes: "世界动态.exe", ch_desc: "这个时代的重大转折。它们也会在屏幕底部的新闻滚动条中实时滚动。", ch_bandeau_on: "📰 新闻滚动条：显示", ch_bandeau_off: "📰 新闻滚动条：隐藏", ch_masquer: "隐藏详情", ch_photos: "📷 图片" },
+  es: { f_alertes: "Hilo_del_mundo.exe", ch_desc: "Los grandes giros de la época. También pasan en directo por la cinta de noticias de la parte inferior.", ch_bandeau_on: "📰 Cinta de noticias: visible", ch_bandeau_off: "📰 Cinta de noticias: oculta", ch_masquer: "Ocultar detalles", ch_photos: "📷 Fotos" },
+  it: { f_alertes: "Filo_del_mondo.exe", ch_desc: "Le grandi svolte dell'epoca. Scorrono anche in diretta nella barra delle notizie in basso.", ch_bandeau_on: "📰 Barra notizie: visibile", ch_bandeau_off: "📰 Barra notizie: nascosta", ch_masquer: "Nascondi dettagli", ch_photos: "📷 Foto" },
+  pt: { f_alertes: "Fio_do_mundo.exe", ch_desc: "As grandes viradas da época. Elas também passam ao vivo na faixa de notícias na parte de baixo da tela.", ch_bandeau_on: "📰 Faixa de notícias: visível", ch_bandeau_off: "📰 Faixa de notícias: oculta", ch_masquer: "Ocultar detalhes", ch_photos: "📷 Fotos" },
+}).forEach(([l, t]) => { if (window.I18N?.[l]) Object.assign(window.I18N[l], t); });
+
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const CATEGORIES = ["tous", "sante", "tech", "climat", "science", "economie"];
   const langue = () => window.langueCourante?.() || "fr";
-  const lire = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
-  const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch { /* indisponible */ } };
 
   let filtreAnnee = "toutes", filtreCat = "tous";
-  let alertesActives = lire("alertes-actives", "1") === "1";
-  const dejaVues = new Set();
-  let lecture = null;
+  const ouverts = new Set(); // événements dont les détails sont dépliés
 
   // Texte d'un événement dans la langue courante : fr/en vérifiés, sinon API (repli anglais)
   function textes(ev) { return langue() === "fr" ? ev.fr : ev.en; }
@@ -101,21 +108,20 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_CHRONO)) {
     const annees = [...new Set(EVENEMENTS.map((e) => e.annee))].sort();
     sel.replaceChildren(new Option(window.t("ch_toutes"), "toutes"), ...annees.map((a) => new Option(a, a)));
     sel.value = filtreAnnee;
-    const cats = $("#ch-cats");
-    cats.replaceChildren(...CATEGORIES.map((c) => {
+    $("#ch-cats").replaceChildren(...CATEGORIES.map((c) => {
       const b = elt("button", "filtre", window.t("c_" + c));
       b.type = "button";
       b.setAttribute("aria-pressed", String(c === filtreCat));
       b.addEventListener("click", () => { filtreCat = c; construireFiltres(); afficherFil(); });
       return b;
     }));
-    $("#ch-toggle").textContent = window.t(alertesActives ? "ch_alertes_on" : "ch_alertes_off");
-    $("#ch-toggle").setAttribute("aria-pressed", String(alertesActives));
-    $("#ch-lecture").textContent = window.t(lecture ? "ch_pause" : "ch_lecture");
+    const actif = window.bandeauActif?.() ?? true;
+    $("#ch-bandeau").textContent = window.t(actif ? "ch_bandeau_on" : "ch_bandeau_off");
+    $("#ch-bandeau").setAttribute("aria-pressed", String(actif));
   }
   const visibles = () => EVENEMENTS.filter((e) => (filtreAnnee === "toutes" || e.annee == filtreAnnee) && (filtreCat === "tous" || e.categorie === filtreCat));
 
-  // ---------- Fil d'événements ----------
+  // ---------- Fil d'événements (détails dépliés sur place, plus de plein écran) ----------
   let observateur;
   function afficherFil() {
     const fil = $("#ch-fil");
@@ -130,104 +136,68 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_CHRONO)) {
       tete.append(elt("span", "ev-annee", ev.annee), badge(ev.gravite), elt("span", "ev-cat", window.t("c_" + ev.categorie)));
       const corps = elt("div", "ev-corps");
       const h3 = elt("h3", null, tx.titre), p = elt("p", null, tx.texte);
-      const det = elt("button", "btn", window.t("ch_details"));
+      const ul = elt("ul", "ev-chiffres");
+      ul.id = "ev-" + ev.id;
+      ul.replaceChildren(...tx.chiffres.map((c) => elt("li", null, c)));
+      ul.hidden = !ouverts.has(ev.id);
+      const actions = elt("div", "ev-actions");
+      const det = elt("button", "btn", window.t(ouverts.has(ev.id) ? "ch_masquer" : "ch_details"));
       det.type = "button";
-      det.addEventListener("click", () => ouvrirAlerte(ev, true));
-      corps.append(h3, p, det);
+      det.setAttribute("aria-expanded", String(ouverts.has(ev.id)));
+      det.setAttribute("aria-controls", ul.id);
+      det.addEventListener("click", () => {
+        ul.hidden = !ul.hidden;
+        if (ul.hidden) ouverts.delete(ev.id); else ouverts.add(ev.id);
+        det.textContent = window.t(ul.hidden ? "ch_details" : "ch_masquer");
+        det.setAttribute("aria-expanded", String(!ul.hidden));
+      });
+      const ph = elt("button", "btn", window.t("ch_photos"));
+      ph.type = "button";
+      ph.addEventListener("click", () => window.ouvrirPhototheque?.(ev.image.requete, tx.titre));
+      actions.append(det, ph);
+      corps.append(h3, p, ul, actions);
       const vignette = elt("div", "ev-image");
       vignette.dataset.charge = "0";
       li.append(tete, vignette, corps);
       // Traduction API des 5 autres langues
-      textesTraduits(ev).then((t) => { if (li.isConnected) { h3.textContent = t.titre; p.textContent = t.texte; if (t.api) p.append(elt("small", "badge-trad", " " + window.t("ch_traduit"))); } });
+      textesTraduits(ev).then((t) => {
+        if (!li.isConnected) return;
+        h3.textContent = t.titre; p.textContent = t.texte;
+        ul.replaceChildren(...t.chiffres.map((c) => elt("li", null, c)));
+        if (t.api) p.append(elt("small", "badge-trad", " " + window.t("ch_traduit")));
+      });
       return li;
     }));
-    // Lazy-loading des images + alertes déclenchées au défilement
+    // Images chargées seulement quand l'événement apparaît (lazy-loading)
     observateur = new IntersectionObserver((entrees) => {
       for (const e of entrees) {
         if (!e.isIntersecting) continue;
         const ev = EVENEMENTS.find((x) => x.id === e.target.dataset.id);
         const v = $(".ev-image", e.target);
         if (v.dataset.charge === "0") { v.dataset.charge = "1"; Images.afficher(v, ev.image, textes(ev).titre); }
-        if (ev.gravite !== "info" && alertesActives && !dejaVues.has(ev.id) && e.intersectionRatio > 0.6) ouvrirAlerte(ev);
+        observateur.unobserve(e.target);
       }
-    }, { root: fil, threshold: [0, 0.6] });
+    }, { root: fil, rootMargin: "120px" });
     fil.querySelectorAll(".evenement").forEach((li) => observateur.observe(li));
-    Images.precharger(liste.filter((e) => e.gravite !== "info").map((e) => e.image));
   }
 
-  // ---------- Alerte plein écran ----------
-  let ouverte = null, focusAvant = null;
-  async function ouvrirAlerte(ev, forcer = false) {
-    if (!forcer && (!alertesActives || ouverte)) return;
-    if (ev.gravite === "info" && !forcer) return;
-    dejaVues.add(ev.id);
-    fermerAlerte(false);
-    focusAvant = document.activeElement;
-    const tx = textes(ev);
-    const a = $("#alerte-modele").content.firstElementChild.cloneNode(true);
-    a.classList.add(ev.gravite);
-    $(".al-etiquette", a).textContent = `⚠ ${window.t("ch_alerte")} · ${window.t("c_" + ev.categorie)}`;
-    $(".al-badge", a).replaceWith(badge(ev.gravite));
-    $(".al-annee", a).textContent = ev.annee;
-    $(".al-titre", a).textContent = tx.titre;
-    $(".al-texte", a).textContent = tx.texte;
-    const ul = $(".al-chiffres", a);
-    ul.replaceChildren(...tx.chiffres.map((c) => elt("li", null, c)));
-    $(".al-details", a).textContent = window.t("ch_details");
-    $(".al-fermer", a).textContent = window.t("ch_fermer");
-    $(".al-fermer", a).addEventListener("click", () => fermerAlerte());
-    $(".al-croix", a).addEventListener("click", () => fermerAlerte());
-    $(".al-croix", a).setAttribute("aria-label", window.t("ch_fermer"));
-    $(".al-details", a).addEventListener("click", () => {
-      fermerAlerte();
-      window.ouvrirFenetre?.("alertes");
-      const li = $(`#ch-fil [data-id="${ev.id}"]`);
-      li?.scrollIntoView({ block: "center", behavior: "smooth" });
-      li?.classList.add("surligne");
-      setTimeout(() => li?.classList.remove("surligne"), 2000);
-    });
-    a.addEventListener("click", (e) => { if (e.target === a) fermerAlerte(); });
-    document.body.append(a);
-    ouverte = a;
-    if (ev.ambiance) document.body.dataset.ambiance = ev.ambiance;
-    window.glitchEcran?.("neige"); setTimeout(() => window.glitchEcran?.("rvb"), 150);
-    Images.afficher($(".al-image", a), ev.image, tx.titre);
-    $(".al-fermer", a).focus();
-    // Traduction API pendant que l'alerte s'affiche
-    textesTraduits(ev).then((t) => {
-      if (ouverte !== a) return;
-      $(".al-titre", a).textContent = t.titre; $(".al-texte", a).textContent = t.texte;
-      ul.replaceChildren(...t.chiffres.map((c) => elt("li", null, c)));
-    });
-  }
-  function fermerAlerte(rendreFocus = true) {
-    if (!ouverte) return;
-    ouverte.remove(); ouverte = null;
-    delete document.body.dataset.ambiance;
-    if (rendreFocus) focusAvant?.focus?.();
+  // Ouvre le fil sur un événement, détails dépliés et surlignés (bandeau, portail temporel)
+  function montrer(id) {
+    const ev = EVENEMENTS.find((e) => e.id === id);
+    if (!ev) return;
+    window.ouvrirFenetre?.("alertes");
+    if (!visibles().includes(ev)) { filtreAnnee = "toutes"; filtreCat = "tous"; construireFiltres(); }
+    ouverts.add(id);
+    afficherFil();
+    const li = $(`#ch-fil [data-id="${id}"]`);
+    li?.scrollIntoView({ block: "center", behavior: "smooth" });
+    li?.classList.add("surligne");
+    setTimeout(() => li?.classList.remove("surligne"), 2200);
   }
 
-  // ---------- Lecture automatique ----------
-  function basculerLecture() {
-    if (lecture) { clearInterval(lecture); lecture = null; construireFiltres(); return; }
-    const liste = visibles();
-    let i = 0;
-    const etape = () => {
-      if (ouverte || document.hidden) return; // on attend que l'alerte soit fermée (et que l'onglet soit visible)
-      if (i >= liste.length) { clearInterval(lecture); lecture = null; construireFiltres(); return; }
-      const ev = liste[i++];
-      const li = $(`#ch-fil [data-id="${ev.id}"]`);
-      li?.scrollIntoView({ block: "center", behavior: "smooth" });
-      if (ev.gravite !== "info" && alertesActives) setTimeout(() => ouvrirAlerte(ev, true), 500);
-    };
-    lecture = setInterval(etape, 2600);
-    etape();
-    construireFiltres();
-  }
-
-  // Utilisé par le portail temporel (globe) pour déclencher une alerte en traversant une année charnière
   window.EVENEMENTS_CHRONO = EVENEMENTS;
-  window.ouvrirAlerteChrono = (id, forcer = false) => { const ev = EVENEMENTS.find((e) => e.id === id); if (ev) ouvrirAlerte(ev, forcer); };
+  window.montrerEvenement = montrer;
+  window.ouvrirAlerteChrono = montrer; // compatibilité : plus d'alerte plein écran
   window.textesEvenement = textesTraduits;
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -235,15 +205,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_CHRONO)) {
     construireFiltres();
     afficherFil();
     $("#ch-annee").addEventListener("change", (e) => { filtreAnnee = e.target.value; afficherFil(); });
-    $("#ch-toggle").addEventListener("click", () => { alertesActives = !alertesActives; ecrire("alertes-actives", alertesActives ? "1" : "0"); construireFiltres(); });
-    $("#ch-rejouer").addEventListener("click", () => {
-      dejaVues.clear();
-      alertesActives = true; ecrire("alertes-actives", "1");
-      if (lecture) basculerLecture();
-      basculerLecture();
-    });
-    $("#ch-lecture").addEventListener("click", basculerLecture);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && ouverte) { e.stopPropagation(); fermerAlerte(); } }, true);
+    $("#ch-bandeau").addEventListener("click", () => { window.basculerBandeau?.(); construireFiltres(); });
     document.addEventListener("langue", () => { construireFiltres(); afficherFil(); });
   });
 })();
