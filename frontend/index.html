@@ -64,6 +64,10 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1" width="8" height="14" fill="#1d2022"/><rect x="4" y="1" width="8" height="14" fill="none" stroke="#9aa"/><rect x="5" y="3" width="6" height="9" fill="#5fb3e8"/><rect x="6" y="4" width="1" height="1" fill="#8fd694"/><rect x="8" y="4" width="1" height="1" fill="#e0a040"/><rect x="6" y="6" width="1" height="1" fill="#d6336c"/><rect x="8" y="6" width="1" height="1" fill="#fff"/><rect x="7" y="13" width="2" height="1" fill="#777"/></svg>
         <span data-i18n="os_smartphone">Smartphone_2007</span>
       </button>
+      <button class="icone" data-ouvrir="jeux" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="5" width="14" height="7" rx="3" fill="#3a3f8f"/><rect x="3" y="8" width="3" height="1" fill="#fff"/><rect x="4" y="7" width="1" height="3" fill="#fff"/><circle cx="11" cy="7.5" r=".9" fill="#ff5c85"/><circle cx="12.5" cy="9" r=".9" fill="#ffd166"/></svg>
+        <span>Jeux_video.exe</span>
+      </button>
       <button class="icone" data-ouvrir="donnees" type="button">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="7" y="7" width="2" height="8" fill="#808080"/><rect x="5" y="14" width="6" height="1" fill="#4a4d4e"/><rect x="6" y="5" width="4" height="3" fill="#cfcbc0"/><rect x="6" y="5" width="4" height="3" fill="none" stroke="#2b2d2e" stroke-width=".5"/><rect x="3" y="2" width="1" height="1" fill="#8fd694"/><rect x="2" y="3" width="1" height="3" fill="#8fd694"/><rect x="3" y="6" width="1" height="1" fill="#8fd694"/><rect x="12" y="2" width="1" height="1" fill="#8fd694"/><rect x="13" y="3" width="1" height="3" fill="#8fd694"/><rect x="12" y="6" width="1" height="1" fill="#8fd694"/><rect x="7" y="2" width="2" height="2" fill="#e0a040"/></svg>
         <span data-i18n="os_donnees">Capteurs_reels.exe</span>
@@ -212,6 +216,18 @@
     </section>
 
     <!-- Fenêtre : présentation 2007 (animation au défilement) -->
+    <!-- Fenêtre : Jeux vidéo (js/jeux.js) -->
+    <section class="fenetre jeux" id="fen-jeux" data-app="jeux" data-titre="Jeux_video.exe" role="dialog" aria-label="Jeux_video.exe" hidden style="--x:300px;--y:40px;--w:620px">
+      <header class="barre-titre">
+        <span class="titre">Jeux_video.exe</span>
+        <span class="commandes">
+          <button type="button" class="cmd reduire" data-reduire data-i18n-aria="os_reduire" aria-label="Réduire">_</button>
+          <button type="button" class="cmd fermer" data-fermer data-i18n-aria="os_fermer" aria-label="Fermer">×</button>
+        </span>
+      </header>
+      <div class="contenu" id="jeux-zone" dir="auto"></div>
+    </section>
+
     <section class="fenetre" id="fen-smartphone" data-app="smartphone" data-titre="Smartphone_2007.exe" data-i18n-titre="f_smartphone" role="dialog" aria-labelledby="tel-titre" hidden style="--x:330px;--y:30px;--w:560px">
       <header class="barre-titre">
         <span class="titre" data-i18n="f_smartphone">Smartphone_2007.exe</span>
@@ -548,6 +564,7 @@
       <li><button type="button" data-ouvrir="futur" data-i18n="nav_futur">Salle du futur</button></li>
       <li><button type="button" data-ouvrir="visite" data-i18n="nav_visite">Visite guidée</button></li>
       <li><button type="button" data-ouvrir="smartphone" data-i18n="os_smartphone">Smartphone_2007</button></li>
+      <li><button type="button" data-ouvrir="jeux">Jeux_video.exe</button></li>
       <li><button type="button" data-ouvrir="donnees" data-i18n="os_donnees">Capteurs_reels.exe</button></li>
       <li><button type="button" data-ouvrir="population" data-i18n="f_population">Population_mondiale.exe</button></li>
       <li><button type="button" data-ouvrir="alertes" data-i18n="f_alertes">Fil_du_monde.exe</button></li>
@@ -578,6 +595,7 @@
   <script src="js/casino-jeux.js" defer></script>
   <script src="js/musee-plus.js" defer></script>
   <script src="js/flashcards.js" defer></script>
+  <script src="js/jeux.js" defer></script>
   <script src="js/avion.js" defer></script>
   <script src="js/docagent.js" defer></script>
   <script src="js/portail.js" defer></script>
