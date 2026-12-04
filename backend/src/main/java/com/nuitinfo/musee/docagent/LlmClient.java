@@ -71,6 +71,7 @@ public class LlmClient {
     private final Fournisseur principal;
     private final Fournisseur secours;
     private final long cooldownMs;
+    private final int maxTokensLocal;
 
     private volatile Mode mode;
     private volatile long principalEnPanneJusqua = 0;
@@ -115,9 +116,10 @@ public class LlmClient {
                 !"false".equals(r.apply(new String[]{"FALLBACK_JSON_MODE", "true"})),
                 Duration.ofMillis(Long.parseLong(r.apply(new String[]{"FALLBACK_TIMEOUT_MS", "300000"}))),
                 Integer.parseInt(r.apply(new String[]{"FALLBACK_RETRIES", "1"})),
-                Integer.parseInt(r.apply(new String[]{"FALLBACK_NUM_CTX", "16384"})),
+                Integer.parseInt(r.apply(new String[]{"FALLBACK_NUM_CTX", "8192"})),
                 new Semaphore(Integer.parseInt(r.apply(new String[]{"FALLBACK_CONCURRENCY", "1"}))));
         this.cooldownMs = Long.parseLong(r.apply(new String[]{"PRIMARY_COOLDOWN_MS", "60000"}));
+        this.maxTokensLocal = Integer.parseInt(r.apply(new String[]{"FALLBACK_MAX_TOKENS", "2500"}));
         this.mode = parseMode(r.apply(new String[]{"LLM_MODE", "auto"}));
 
         LOG.info(String.format("DocAgent IA — principal : %s %s @ %s%s | secours : %s", principal.label(), principal.modele(),
@@ -157,6 +159,12 @@ public class LlmClient {
 
     /** Un modèle local (Ollama) est-il configuré ? Requis pour le mode confidentiel. */
     public boolean aUnModeleLocal() { return secours != null && secours.ollama(); }
+
+    /** Le prochain appel sera-t-il traité par le modèle local (plus lent) ? */
+    public boolean surModeleLocal(boolean confidentiel) {
+        if (confidentiel) return aUnModeleLocal();
+        return "secours".equals(actif()) && aUnModeleLocal();
+    }
 
     public Map<String, Object> etat() {
         Map<String, Object> p = new LinkedHashMap<>();
@@ -305,7 +313,10 @@ public class LlmClient {
             int essais = Math.max(1, f.essais());
             for (int i = 0; i < essais; i++) {
                 try {
-                    return appelUnique(f, messages, json, temperature, maxTokens);
+                    long debut = System.currentTimeMillis();
+                    String rep = appelUnique(f, messages, json, temperature, maxTokens);
+                    if (f.ollama()) LOG.info(String.format("DocAgent IA — %s : réponse en %.1f s", f.modele(), (System.currentTimeMillis() - debut) / 1000.0));
+                    return rep;
                 } catch (LlmException e) {
                     derniere = e;
                     if (!e.reessayable || i == essais - 1) break;
@@ -332,7 +343,11 @@ public class LlmClient {
             url = f.base() + "/api/chat";
             corps.put("stream", false);
             corps.put("keep_alive", "30m");
-            corps.putObject("options").put("temperature", temperature).put("num_ctx", f.numCtx()).put("num_predict", maxTokens);
+            int caracteres = messages.stream().mapToInt(m -> m.get("content").length()).sum();
+            int sortie = Math.min(maxTokens, maxTokensLocal);
+            // Contexte juste nécessaire (≈ 3 caractères par token) : beaucoup plus rapide et économe en RAM qu'un contexte fixe
+            int ctx = Math.min(f.numCtx(), Math.max(2048, ((caracteres / 3 + sortie + 512) / 1024 + 1) * 1024));
+            corps.putObject("options").put("temperature", temperature).put("num_ctx", ctx).put("num_predict", sortie);
             if (json && f.json()) corps.put("format", "json");
         } else {
             if (f.cle().isEmpty()) throw new LlmException(f.label() + " : aucune clé API configurée", 0, false, true);

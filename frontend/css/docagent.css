@@ -54,3 +54,4 @@
 .da-alertes .grav-faible { color: var(--encre-douce); }
 .da-alertes small { color: var(--encre-douce); }
 .da-alertes .cliquable { cursor: pointer; text-decoration: underline dotted; }
+.da-journal .da-attente { color: #e8c35a; }

@@ -2,8 +2,8 @@ package com.nuitinfo.musee.docagent;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,13 +11,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 /**
  * API du défi DocAgent.
@@ -65,33 +65,50 @@ public class DocAgentController {
         }
     }
 
+    /**
+     * Analyse complète. La réponse est un flux NDJSON (un événement JSON par ligne) écrit directement
+     * dans la réponse HTTP, dans le thread de la requête : pas de traitement asynchrone, donc pas de délai
+     * d'expiration à régler et aucune conversion par Spring (cause de l'ancienne erreur 500).
+     */
     @PostMapping("/analyser")
-    public ResponseEntity<?> analyser(@RequestBody JsonNode corps) {
+    public void analyser(@RequestBody JsonNode corps, HttpServletResponse reponse) throws IOException {
         String texte = corps.path("texte").asText("");
         ResponseEntity<Object> invalide = verifierTexte(texte);
-        if (invalide != null) return invalide;
+        if (invalide != null) {
+            reponse.setStatus(invalide.getStatusCode().value());
+            reponse.setContentType("application/json;charset=UTF-8");
+            reponse.getOutputStream().write(mapper.writeValueAsBytes(invalide.getBody()));
+            return;
+        }
         String langue = corps.path("langue").asText("fr");
         boolean confidentiel = corps.path("confidentiel").asBoolean(false);
 
-        StreamingResponseBody flux = (OutputStream out) -> {
-            Object verrou = new Object();
-            java.util.function.Consumer<Map<String, Object>> emettre = ev -> {
-                synchronized (verrou) { // les agents tournent en parallèle
-                    try {
-                        out.write((mapper.writeValueAsString(ev) + "\n").getBytes(StandardCharsets.UTF_8));
-                        out.flush();
-                    } catch (IOException ignore) { /* client parti */ }
-                }
-            };
-            try {
-                Map<String, Object> res = service.analyser(texte, langue, confidentiel, emettre);
-                emettre.accept(Map.of("type", "fini", "resultat", res));
-            } catch (RuntimeException ex) {
-                emettre.accept(Map.of("type", "erreur", "erreur", String.valueOf(ex.getMessage())));
+        reponse.setStatus(200);
+        reponse.setContentType("application/x-ndjson;charset=UTF-8");
+        reponse.setHeader("Cache-Control", "no-cache");
+        reponse.setHeader("X-Accel-Buffering", "no");
+        OutputStream out = reponse.getOutputStream();
+        Object verrou = new Object();
+        Consumer<Map<String, Object>> emettre = ev -> {
+            synchronized (verrou) { // les agents tournent en parallèle
+                try {
+                    out.write((mapper.writeValueAsString(ev) + "\n").getBytes(StandardCharsets.UTF_8));
+                    out.flush();
+                } catch (IOException ignore) { /* client parti */ }
             }
         };
-        return ResponseEntity.ok().contentType(MediaType.parseMediaType("application/x-ndjson;charset=UTF-8"))
-                .header("Cache-Control", "no-cache").header("X-Accel-Buffering", "no").body(flux);
+        try {
+            Map<String, Object> res = service.analyser(texte, langue, confidentiel, emettre);
+            Map<String, Object> fin = new LinkedHashMap<>();
+            fin.put("type", "fini");
+            fin.put("resultat", res);
+            emettre.accept(fin);
+        } catch (RuntimeException ex) {
+            Map<String, Object> err = new LinkedHashMap<>();
+            err.put("type", "erreur");
+            err.put("erreur", String.valueOf(ex.getMessage()));
+            emettre.accept(err);
+        }
     }
 
     @PostMapping("/discuter")

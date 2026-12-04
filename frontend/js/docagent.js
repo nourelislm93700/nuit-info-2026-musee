@@ -12,7 +12,7 @@
 // un agent Structurant qui produit une fiche d'œuvre au format du musée, et un assistant en langage naturel.
 // Repli en trois niveaux : Mistral → Ollama → agents du navigateur ci-dessous (agent par agent).
 // Toute modification proposée par l'IA passe par un aperçu des différences avant validation.
- 
+
 const TRADUCTIONS_DOC = {
   fr: { f_docagent: "DocAgent.exe", da_titre: "Assistant documentaire", da_desc: "Cinq agents analysent, corrigent, vérifient, structurent et résument un texte.", da_charger: "Charger une fiche", da_tout: "Tout le catalogue", da_placeholder: "Collez un texte ici, ou chargez une fiche du musée…", da_confidentiel: "Mode confidentiel : 100 % sur l'appareil", da_lancer: "▶ Lancer les agents", da_orch: "ORCHESTRATEUR", da_a1: "ANALYSTE", da_a2: "CORRECTEUR", da_a3: "COHÉRENCE", da_a4: "STRUCTURANT", da_a5: "SYNTHÈSE", da_phrases: "phrases", da_mots: "mots", da_lisibilite: "lisibilité", da_facile: "facile", da_moyen: "moyen", da_difficile: "difficile", da_entites: "entités", da_aucune_faute: "aucune faute détectée", da_appliquer: "Appliquer", da_tout_appliquer: "Tout appliquer", da_contradiction: "Contradiction avec la base du musée : {t} date de {a}, pas de {b}.", da_hors_epoque: "L'année {a} sort de la période du musée (2006–2046).", da_chiffres: "Deux valeurs différentes pour « {u} » : {v}. À vérifier.", da_manque_annee: "Information manquante : aucune année n'est indiquée.", da_manque_source: "Information manquante : aucune source n'est citée.", da_rien: "aucune incohérence détectée", da_ia_locale: "IA intégrée au navigateur (sur l'appareil)", da_extractif: "résumé extractif (sans IA générative)", da_export_md: "Exporter (Markdown)", da_export_json: "Exporter (JSON)", da_copier: "Copier le texte corrigé", da_vide: "Le texte est vide.", da_lt_off: "LanguageTool désactivé (mode confidentiel) : règles locales seulement", da_fini: "terminé en {s} s", da_resultats: "Résultats", da_fiche: "Fiche structurée", da_resume: "Synthèse" },
   en: { f_docagent: "DocAgent.exe", da_titre: "Document assistant", da_desc: "Five agents analyse, correct, check, structure and summarise a text.", da_charger: "Load a record", da_tout: "Whole catalogue", da_placeholder: "Paste a text here, or load a museum record…", da_confidentiel: "Confidential mode: 100% on device", da_lancer: "▶ Run the agents", da_orch: "ORCHESTRATOR", da_a1: "ANALYST", da_a2: "PROOFREADER", da_a3: "CONSISTENCY", da_a4: "STRUCTURER", da_a5: "SUMMARY", da_phrases: "sentences", da_mots: "words", da_lisibilite: "readability", da_facile: "easy", da_moyen: "medium", da_difficile: "hard", da_entites: "entities", da_aucune_faute: "no error found", da_appliquer: "Apply", da_tout_appliquer: "Apply all", da_contradiction: "Contradiction with the museum database: {t} dates from {a}, not {b}.", da_hors_epoque: "The year {a} is outside the museum period (2006–2046).", da_chiffres: "Two different values for “{u}”: {v}. To check.", da_manque_annee: "Missing information: no year is given.", da_manque_source: "Missing information: no source is cited.", da_rien: "no inconsistency found", da_ia_locale: "browser built-in AI (on device)", da_extractif: "extractive summary (no generative AI)", da_export_md: "Export (Markdown)", da_export_json: "Export (JSON)", da_copier: "Copy the corrected text", da_vide: "The text is empty.", da_lt_off: "LanguageTool off (confidential mode): local rules only", da_fini: "done in {s} s", da_resultats: "Results", da_fiche: "Structured record", da_resume: "Summary" },
@@ -33,20 +33,20 @@ Object.entries({
   pt: ["Espaços múltiplos", "Palavra repetida", "Espaço inseparável esperado antes da pontuação dupla (francês)", "Maiúscula esperada no início da frase"],
 }).forEach(([l, [a, b, c, d]]) => Object.assign(TRADUCTIONS_DOC[l], { da_r_espaces: a, da_r_repete: b, da_r_insecable: c, da_r_majuscule: d }));
 const TRADUCTIONS_DOC_IA = {
-  fr: { da_confidentiel: "Mode confidentiel : aucune API externe", da_a6: "RELECTEUR", da_moteur: "Moteur", da_m_auto: "Auto : Mistral → Ollama → navigateur", da_m_principal: "IA Mistral", da_m_secours: "IA locale (Ollama)", da_m_navigateur: "Agents du navigateur (sans IA générative)", da_m_court: "agents du navigateur", da_importer: "📄 Importer", da_annuler: "↶ Annuler", da_ia_off: "IA indisponible : les agents du navigateur prennent le relais.", da_repli: "échec de l'IA, agent du navigateur utilisé", da_trop_long: "Texte trop long pour l'IA ({n} caractères, maximum {max}).", da_chat_titre: "💬 Demander à DocAgent", da_chat_ph: "Ex. : simplifie ce cartel pour un enfant de 10 ans", da_envoyer: "Envoyer", da_chat_off: "L'assistant conversationnel a besoin de l'IA (Mistral ou Ollama), indisponible pour le moment.", da_chat_sel: "✂ Modification limitée à la sélection : « {s} »", da_reflechit: "DocAgent réfléchit…", da_voir_modifs: "Voir les modifications", da_diff_titre: "Modifications proposées", da_valider: "✓ Valider", da_refuser: "✕ Refuser", da_diff_stats: "+{a} mot(s) · −{d} mot(s)", da_applique: "Modifications appliquées.", da_identique: "Aucune différence avec le texte actuel.", da_fiche_oeuvre: "Fiche d'œuvre proposée (format du musée)", da_copier_fiche: "Copier pour oeuvres.json", da_utiliser_cartel: "Remplacer le texte par ce cartel", da_doublon: "Cette œuvre existe déjà dans le musée : « {id} ».", da_a_completer: "À compléter", da_type: "Type", da_public: "Public", da_ton: "Ton", da_points: "Points clés", da_rejetees: "{n} correction(s) écartée(s) par le relecteur", da_score: "score {n}/100", da_chip1: "Simplifie pour un enfant de 10 ans", da_chip2: "Écris-le en FALC (facile à lire et à comprendre)", da_chip3: "Quelles informations manquent ?", da_chip4: "Rédige un cartel de 3 phrases", da_copie: "Copié !" },
-  en: { da_confidentiel: "Confidential mode: no external API", da_a6: "REVIEWER", da_moteur: "Engine", da_m_auto: "Auto: Mistral → Ollama → browser", da_m_principal: "Mistral AI", da_m_secours: "Local AI (Ollama)", da_m_navigateur: "Browser agents (no generative AI)", da_m_court: "browser agents", da_importer: "📄 Import", da_annuler: "↶ Undo", da_ia_off: "AI unavailable: the browser agents take over.", da_repli: "AI failed, browser agent used", da_trop_long: "Text too long for the AI ({n} characters, maximum {max}).", da_chat_titre: "💬 Ask DocAgent", da_chat_ph: "E.g. simplify this label for a 10-year-old", da_envoyer: "Send", da_chat_off: "The conversational assistant needs the AI (Mistral or Ollama), unavailable right now.", da_chat_sel: "✂ Change limited to the selection: “{s}”", da_reflechit: "DocAgent is thinking…", da_voir_modifs: "See the changes", da_diff_titre: "Proposed changes", da_valider: "✓ Accept", da_refuser: "✕ Reject", da_diff_stats: "+{a} word(s) · −{d} word(s)", da_applique: "Changes applied.", da_identique: "No difference with the current text.", da_fiche_oeuvre: "Proposed museum record (museum format)", da_copier_fiche: "Copy for oeuvres.json", da_utiliser_cartel: "Replace the text with this label", da_doublon: "This work is already in the museum: “{id}”.", da_a_completer: "To complete", da_type: "Type", da_public: "Audience", da_ton: "Tone", da_points: "Key points", da_rejetees: "{n} correction(s) rejected by the reviewer", da_score: "score {n}/100", da_chip1: "Simplify for a 10-year-old", da_chip2: "Rewrite it in Easy Read", da_chip3: "What information is missing?", da_chip4: "Write a 3-sentence label", da_copie: "Copied!" },
+  fr: { da_confidentiel: "Mode confidentiel : aucune API externe", da_a6: "RELECTEUR", da_moteur: "Moteur", da_m_auto: "Auto : Mistral → Ollama → navigateur", da_m_principal: "IA Mistral", da_m_secours: "IA locale (Ollama)", da_m_navigateur: "Agents du navigateur (sans IA générative)", da_m_court: "agents du navigateur", da_importer: "📄 Importer", da_annuler: "↶ Annuler", da_ia_off: "IA indisponible : les agents du navigateur prennent le relais.", da_repli: "échec de l'IA, agent du navigateur utilisé", da_trop_long: "Texte trop long pour l'IA ({n} caractères, maximum {max}).", da_chat_titre: "💬 Demander à DocAgent", da_chat_ph: "Ex. : simplifie ce cartel pour un enfant de 10 ans", da_envoyer: "Envoyer", da_chat_off: "L'assistant conversationnel a besoin de l'IA (Mistral ou Ollama), indisponible pour le moment.", da_chat_sel: "✂ Modification limitée à la sélection : « {s} »", da_reflechit: "DocAgent réfléchit…", da_voir_modifs: "Voir les modifications", da_diff_titre: "Modifications proposées", da_valider: "✓ Valider", da_refuser: "✕ Refuser", da_diff_stats: "+{a} mot(s) · −{d} mot(s)", da_applique: "Modifications appliquées.", da_identique: "Aucune différence avec le texte actuel.", da_fiche_oeuvre: "Fiche d'œuvre proposée (format du musée)", da_copier_fiche: "Copier pour oeuvres.json", da_utiliser_cartel: "Remplacer le texte par ce cartel", da_doublon: "Cette œuvre existe déjà dans le musée : « {id} ».", da_a_completer: "À compléter", da_type: "Type", da_public: "Public", da_ton: "Ton", da_points: "Points clés", da_rejetees: "{n} correction(s) écartée(s) par le relecteur", da_score: "score {n}/100", da_chip1: "Simplifie pour un enfant de 10 ans", da_chip2: "Écris-le en FALC (facile à lire et à comprendre)", da_chip3: "Quelles informations manquent ?", da_chip4: "Rédige un cartel de 3 phrases", da_copie: "Copié !", da_lent: "modèle local : comptez 1 à 3 min" },
+  en: { da_confidentiel: "Confidential mode: no external API", da_a6: "REVIEWER", da_moteur: "Engine", da_m_auto: "Auto: Mistral → Ollama → browser", da_m_principal: "Mistral AI", da_m_secours: "Local AI (Ollama)", da_m_navigateur: "Browser agents (no generative AI)", da_m_court: "browser agents", da_importer: "📄 Import", da_annuler: "↶ Undo", da_ia_off: "AI unavailable: the browser agents take over.", da_repli: "AI failed, browser agent used", da_trop_long: "Text too long for the AI ({n} characters, maximum {max}).", da_chat_titre: "💬 Ask DocAgent", da_chat_ph: "E.g. simplify this label for a 10-year-old", da_envoyer: "Send", da_chat_off: "The conversational assistant needs the AI (Mistral or Ollama), unavailable right now.", da_chat_sel: "✂ Change limited to the selection: “{s}”", da_reflechit: "DocAgent is thinking…", da_voir_modifs: "See the changes", da_diff_titre: "Proposed changes", da_valider: "✓ Accept", da_refuser: "✕ Reject", da_diff_stats: "+{a} word(s) · −{d} word(s)", da_applique: "Changes applied.", da_identique: "No difference with the current text.", da_fiche_oeuvre: "Proposed museum record (museum format)", da_copier_fiche: "Copy for oeuvres.json", da_utiliser_cartel: "Replace the text with this label", da_doublon: "This work is already in the museum: “{id}”.", da_a_completer: "To complete", da_type: "Type", da_public: "Audience", da_ton: "Tone", da_points: "Key points", da_rejetees: "{n} correction(s) rejected by the reviewer", da_score: "score {n}/100", da_chip1: "Simplify for a 10-year-old", da_chip2: "Rewrite it in Easy Read", da_chip3: "What information is missing?", da_chip4: "Write a 3-sentence label", da_copie: "Copied!", da_lent: "local model: allow 1 to 3 min" },
 };
 for (const [l, textes] of Object.entries(TRADUCTIONS_DOC_IA)) Object.assign(TRADUCTIONS_DOC[l], textes);
 for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
   if (window.I18N?.[langue]) Object.assign(window.I18N[langue], textes);
 }
- 
+
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const tr = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), window.t(k));
   const elt = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
- 
+
   // ---------- Outils de texte ----------
   const phrasesDe = (t) => t.replace(/\s+/g, " ").match(/[^.!?…。！？]+[.!?…。！？]*/g)?.map((s) => s.trim()).filter(Boolean) || [];
   const motsDe = (t) => t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || [];
@@ -62,7 +62,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     if (/[一-鿿]/.test(t)) return "zh";
     return Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
   }
- 
+
   // ---------- Agents ----------
   function agentAnalyste(texte) {
     const phrases = phrasesDe(texte), mots = motsDe(texte);
@@ -77,7 +77,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     const propres = [...new Set(phrases.flatMap((p) => (p.split(/\s+/).slice(1).join(" ").match(/\b\p{Lu}[\p{L}’'-]{2,}\b/gu) || [])))].slice(0, 12);
     return { phrases, mots: mots.length, langue, mpp, score: Math.round(score), niveau, annees, nombres, propres, paragraphes: texte.split(/\n\s*\n/).filter((x) => x.trim()).length };
   }
- 
+
   async function agentCorrecteur(texte, langue, confidentiel) {
     const fautes = [];
     // Règles locales (typographie)
@@ -109,7 +109,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     fautes.sort((a, b) => a.offset - b.offset);
     return fautes.filter((f, i, l) => i === 0 || f.offset >= l[i - 1].offset + l[i - 1].longueur);
   }
- 
+
   function agentCoherence(texte, analyse) {
     const alertes = [];
     const oeuvres = window.OEUVRES || [];
@@ -138,12 +138,12 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     if (!/(source|selon|d'après|according|según|secondo|segundo|https?:\/\/)/i.test(texte)) alertes.push(window.t("da_manque_source"));
     return alertes;
   }
- 
+
   function agentStructurant(texte, analyse) {
     const titre = texte.split("\n").map((l) => l.trim()).find((l) => l && l.length < 80 && !/[.!?]$/.test(l)) || analyse.phrases[0]?.slice(0, 80) || "";
     return { titre, langue: analyse.langue, mots: analyse.mots, phrases: analyse.phrases.length, lisibilite: analyse.score, annees: analyse.annees.map(Number), nombres: analyse.nombres, entites: analyse.propres, phrases_cles: [] };
   }
- 
+
   async function agentSynthese(texte, analyse) {
     // IA intégrée au navigateur (Chrome : Summarizer, modèle sur l'appareil)
     try {
@@ -159,10 +159,10 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     const garde = notes.sort((a, b) => b.n - a.n).slice(0, Math.min(3, Math.max(1, Math.ceil(notes.length / 3)))).sort((a, b) => a.i - b.i);
     return { texte: garde.map((g) => "• " + g.p).join("\n"), moteur: "da_extractif", cles: garde.map((g) => g.p) };
   }
- 
+
   // ---------- Orchestrateur ----------
   let dernier = null;
- 
+
   async function lancerLocal(note) {
     const zone = $("#da-texte"), journal = $("#da-journal"), res = $("#da-resultats");
     const texte = zone.value.trim();
@@ -174,51 +174,51 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     const confidentiel = $("#da-confidentiel").checked;
     const debut = performance.now();
     $("#da-lancer").disabled = true;
- 
+
     log("da_orch", "1/5 → " + window.t("da_a1"));
     const analyse = agentAnalyste(texte);
     await pause(250);
     log("da_a1", `${analyse.phrases.length} ${window.t("da_phrases")}, ${analyse.mots} ${window.t("da_mots")}, ${window.t("da_lisibilite")} ${analyse.score} (${window.t(analyse.niveau)}), ${analyse.langue.toUpperCase()}, ${window.t("da_entites")} : ${[...analyse.annees, ...analyse.propres].slice(0, 8).join(", ") || "—"}`);
- 
+
     log("da_orch", "2/5 → " + window.t("da_a2"));
     if (confidentiel) log("da_a2", window.t("da_lt_off"));
     const fautes = await agentCorrecteur(texte, analyse.langue, confidentiel);
     log("da_a2", fautes.length ? `${fautes.length} ↯` : window.t("da_aucune_faute"));
- 
+
     log("da_orch", "3/5 → " + window.t("da_a3"));
     const alertes = agentCoherence(texte, analyse);
     await pause(200);
     log("da_a3", alertes.length ? `${alertes.length} ⚠` : window.t("da_rien"));
- 
+
     log("da_orch", "4/5 → " + window.t("da_a4"));
     const fiche = agentStructurant(texte, analyse);
     await pause(150);
     log("da_a4", "JSON ✓");
- 
+
     log("da_orch", "5/5 → " + window.t("da_a5"));
     const synthese = await agentSynthese(texte, analyse);
     fiche.phrases_cles = synthese.cles || synthese.texte.split("\n").map((l) => l.replace(/^[•*-]\s*/, "")).filter(Boolean);
     log("da_a5", window.t(synthese.moteur));
     log("da_orch", tr("da_fini", { s: ((performance.now() - debut) / 1000).toFixed(1) }));
     $("#da-lancer").disabled = false;
- 
+
     dernier = { texte, analyse, fautes, alertes, fiche, synthese, date: new Date().toISOString(), confidentiel, moteur: "navigateur" };
     afficherResultats();
   }
- 
+
   function appliquer(texte, fautes) {
     let sortie = texte;
     [...fautes].sort((a, b) => b.offset - a.offset).forEach((f) => { sortie = sortie.slice(0, f.offset) + f.remplacement + sortie.slice(f.offset + f.longueur); });
     return sortie;
   }
- 
+
   function afficherResultats() {
     const res = $("#da-resultats");
     res.replaceChildren();
     if (!dernier) return;
     const { texte, fautes, alertes, fiche, synthese } = dernier;
     res.append(elt("h3", null, window.t("da_resultats")));
- 
+
     // Analyse par l'IA (type, public, ton, points clés)
     const ia = dernier.analyse?.ia;
     if (ia) {
@@ -231,7 +231,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
       if (ia.points_cles?.length) { const ul = elt("ul", "da-alertes da-neutre"); ia.points_cles.forEach((p) => ul.append(elt("li", null, p))); blocA.append(elt("p", null, window.t("da_points")), ul); }
       res.append(blocA);
     }
- 
+
     // Corrections
     const blocF = elt("div", "da-bloc");
     blocF.append(elt("h4", null, window.t("da_a2")));
@@ -254,7 +254,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
       if (dernier.rejetees) blocF.append(elt("p", "da-note", "🛡 " + tr("da_rejetees", { n: dernier.rejetees })));
     }
     res.append(blocF);
- 
+
     // Cohérence
     const blocC = elt("div", "da-bloc");
     blocC.append(elt("h4", null, window.t("da_a3") + (dernier.score != null ? ` · ${tr("da_score", { n: dernier.score })}` : "")));
@@ -272,7 +272,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
       blocC.append(ul);
     }
     res.append(blocC);
- 
+
     // Fiche d'œuvre proposée par l'agent Structurant (format de oeuvres.json)
     const fo = dernier.ficheOeuvre;
     if (fo) {
@@ -294,17 +294,17 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
       blocO.append(act);
       res.append(blocO);
     }
- 
+
     // Synthèse
     const blocS = elt("div", "da-bloc");
     blocS.append(elt("h4", null, `${window.t("da_resume")} · ${window.t(synthese.moteur)}`), elt("pre", "da-synthese", synthese.texte));
     res.append(blocS);
- 
+
     // Fiche structurée
     const blocJ = elt("div", "da-bloc");
     blocJ.append(elt("h4", null, window.t("da_fiche")), elt("pre", "da-json", JSON.stringify(fiche, null, 2)));
     res.append(blocJ);
- 
+
     // Exports
     const actions = elt("div", "actions");
     const bMd = elt("button", "btn", window.t("da_export_md"));
@@ -317,14 +317,14 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     actions.append(bMd, bJs, bCp);
     res.append(actions);
   }
- 
+
   // Après une correction appliquée, les positions des fautes suivantes se décalent
   function decaler(f) {
     const delta = f.remplacement.length - f.longueur;
     dernier.fautes.forEach((x) => { if (x.offset > f.offset) x.offset += delta; });
     dernier.texte = $("#da-texte").value;
   }
- 
+
   function rapportMarkdown() {
     const d = dernier;
     return [`# DocAgent — ${d.fiche.titre}`, "", `_${new Date(d.date).toLocaleString()} · ${d.moteurLibelle || (d.confidentiel ? "mode confidentiel" : "LanguageTool + règles locales")}_`, "",
@@ -341,7 +341,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
- 
+
   // ---------- Moteur IA côté serveur (Mistral → Ollama) ----------
   const API = "/api/docagent";
   let etatIA = null;          // réponse de GET /api/docagent/etat
@@ -351,10 +351,10 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
   const dialogue = [];        // historique de l'assistant
   let selection = null;       // passage sélectionné pour une modification ciblée
   let enAttente = null;       // modification en attente de validation
- 
+
   const langueUI = () => (window.langueCourante ? window.langueCourante() : "fr");
   const texteAlerte = (a) => (typeof a === "string" ? a : `[${a.gravite}] ${a.description}${a.suggestion ? " — " + a.suggestion : ""}`);
- 
+
   async function actualiserEtat(verifier = false) {
     if (location.protocol === "file:") { etatIA = null; afficherMoteur(); return; }
     try {
@@ -369,7 +369,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     }
     afficherMoteur();
   }
- 
+
   /** L'IA du serveur peut-elle traiter la demande ? (en mode confidentiel : uniquement un modèle local) */
   function iaUtilisable(confidentiel) {
     if (!etatIA || modeMoteur === "navigateur") return false;
@@ -379,14 +379,14 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     if (modeMoteur === "secours") return Boolean(etatIA.secours) && v.secours?.ok !== false;
     return v.principal?.ok !== false || Boolean(v.secours?.ok);
   }
- 
+
   function libelleMoteur(confidentiel) {
     if (!iaUtilisable(confidentiel)) return { cls: "local", txt: "⚪ " + window.t("da_m_court") };
     const s = etatIA.secours, p = etatIA.principal;
     if (confidentiel || etatIA.actif === "secours") return { cls: "secours", txt: `🟠 ${s.label} · ${s.modele}` };
     return { cls: "ok", txt: `🟢 ${p.label} · ${p.modele}` };
   }
- 
+
   function afficherMoteur() {
     const b = $("#da-moteur-etat");
     if (!b) return;
@@ -400,27 +400,34 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
       etatIA.principal.derniereErreur || "",
     ].filter(Boolean).join("\n") : window.t("da_ia_off");
   }
- 
+
   async function lancer() {
     const confidentiel = $("#da-confidentiel").checked;
     if (modeMoteur !== "navigateur" && Date.now() - derniereVerif > 60000) await actualiserEtat(true);
     if (iaUtilisable(confidentiel)) return lancerIA(confidentiel);
     return lancerLocal(modeMoteur === "navigateur" ? null : window.t("da_ia_off"));
   }
- 
+
   async function lancerIA(confidentiel) {
     const zone = $("#da-texte"), journal = $("#da-journal"), res = $("#da-resultats");
     const texte = zone.value.trim();
     journal.replaceChildren(); res.replaceChildren();
-    const log = (agent, msg) => { const li = elt("li"); li.append(elt("b", null, `[${window.t(agent)}] `), msg); journal.append(li); journal.scrollTop = journal.scrollHeight; };
+    let attente = null; // compteur d'attente, toujours en bas du journal
+    const log = (agent, msg) => { const li = elt("li"); li.append(elt("b", null, `[${window.t(agent)}] `), msg); journal.append(li); if (attente?.isConnected) journal.append(attente); journal.scrollTop = journal.scrollHeight; };
     if (!texte) { log("da_orch", window.t("da_vide")); return; }
     const max = etatIA.maxCaracteres || 15000;
     if (texte.length > max) return lancerLocal(tr("da_trop_long", { n: texte.length, max }));
     if (zone.value !== texte) zone.value = texte;
     const debut = performance.now();
     $("#da-lancer").disabled = true;
-    const moteur = libelleMoteur(confidentiel).txt;
+    const { txt: moteur, cls } = libelleMoteur(confidentiel);
     log("da_orch", moteur);
+    // Compteur visible pendant l'attente (un modèle local peut prendre plusieurs minutes)
+    attente = elt("li", "da-attente");
+    journal.append(attente);
+    const tic = () => { attente.textContent = `⏳ ${Math.round((performance.now() - debut) / 1000)} s${cls === "secours" ? " · " + window.t("da_lent") : ""}`; };
+    tic();
+    const minuteur = setInterval(tic, 1000);
     const NOMS = { analyste: "da_a1", correcteur: "da_a2", coherence: "da_a3", relecteur: "da_a6", structurant: "da_a4" };
     let r = null;
     try {
@@ -452,8 +459,11 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
       }
     } catch (e) {
       log("da_orch", "✗ " + e.message);
+    } finally {
+      clearInterval(minuteur);
+      attente.remove();
     }
- 
+
     // Repli agent par agent : ce que l'IA n'a pas produit est fait par les agents du navigateur
     const analyse = agentAnalyste(texte);
     analyse.ia = r?.analyse || null;
@@ -476,13 +486,13 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     }
     log("da_orch", tr("da_fini", { s: ((performance.now() - debut) / 1000).toFixed(1) }));
     $("#da-lancer").disabled = false;
- 
+
     dernier = { texte, analyse, fautes, alertes, fiche, synthese, ficheOeuvre, score: r?.coherence?.score_coherence ?? null,
       rejetees: r?.corrections?.rejetees?.length || 0, date: new Date().toISOString(), confidentiel, moteur: "ia", moteurLibelle: moteur };
     afficherResultats();
     actualiserEtat(false);
   }
- 
+
   /** Convertit les corrections de l'IA (original → suggestion) en fautes positionnées, sans chevauchement. */
   function fautesDepuisIA(texte, corr) {
     const fautes = [];
@@ -497,7 +507,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     fautes.sort((a, b) => a.offset - b.offset);
     return fautes.filter((f, i, l) => i === 0 || f.offset >= l[i - 1].offset + l[i - 1].longueur);
   }
- 
+
   function reperer(extrait) {
     const zone = $("#da-texte");
     let i = zone.value.indexOf(extrait);
@@ -506,7 +516,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     zone.focus();
     zone.setSelectionRange(i, i + extrait.length);
   }
- 
+
   // ---------- Historique et aperçu des modifications ----------
   function remplacerTexte(nouveau) {
     const zone = $("#da-texte");
@@ -517,7 +527,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     $("#da-annuler").disabled = false;
     if (dernier) dernier.texte = nouveau;
   }
- 
+
   /** Diff mot à mot (plus longue sous-séquence commune), sans bibliothèque externe. */
   function diffMots(a, b) {
     const A = a.match(/\s+|[^\s]+/g) || [], B = b.match(/\s+|[^\s]+/g) || [];
@@ -546,7 +556,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     }
     return [{ t: "eq", v: A.slice(0, p).join("") }, ...ops, { t: "eq", v: A.slice(A.length - q).join("") }].filter((o) => o.v);
   }
- 
+
   function previsualiser(nouveau, apresValidation) {
     const ancien = $("#da-texte").value;
     const zone = $("#da-diff"), vue = $("#da-diff-vue");
@@ -564,9 +574,9 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     zone.scrollIntoView({ block: "nearest" });
     $("#da-valider").focus();
   }
- 
+
   function fermerApercu() { $("#da-diff").hidden = true; enAttente = null; }
- 
+
   // ---------- Assistant en langage naturel ----------
   function bulle(qui, contenu) {
     const d = elt("div", `da-bulle ${qui}`, contenu);
@@ -574,7 +584,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     $("#da-chat-log").scrollTop = $("#da-chat-log").scrollHeight;
     return d;
   }
- 
+
   function contexteCompact() {
     if (!dernier) return null;
     return {
@@ -582,7 +592,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
       a_completer: dernier.ficheOeuvre?.a_completer || [],
     };
   }
- 
+
   function suivreSelection() {
     const z = $("#da-texte");
     const debut = z.selectionStart, fin = z.selectionEnd;
@@ -591,7 +601,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     p.hidden = !selection;
     if (selection) p.textContent = tr("da_chat_sel", { s: selection.texte.length > 60 ? selection.texte.slice(0, 60) + "…" : selection.texte });
   }
- 
+
   async function envoyer(message) {
     message = message.trim();
     if (!message) return;
@@ -605,6 +615,8 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     const sel = selection;
     bulle("moi", message);
     const attente = bulle("bot attente", window.t("da_reflechit"));
+    const t0 = performance.now();
+    const minuteur = setInterval(() => { attente.textContent = `${window.t("da_reflechit")} ${Math.round((performance.now() - t0) / 1000)} s`; }, 1000);
     try {
       const rep = await fetch(`${API}/discuter`, {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -632,19 +644,21 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     } catch (e) {
       attente.remove();
       bulle("bot", "✗ " + e.message);
+    } finally {
+      clearInterval(minuteur);
     }
     selection = null;
     $("#da-chat-sel").hidden = true;
     actualiserEtat(false);
   }
- 
+
   async function importer(fichier) {
     if (!fichier) return;
     let t = await fichier.text();
     if (/\.html?$/i.test(fichier.name)) t = new DOMParser().parseFromString(t, "text/html").body.innerText;
     remplacerTexte(t.replace(/\r\n/g, "\n").trim());
   }
- 
+
   // ---------- Fenêtre ----------
   function remplirFiches() {
     const sel = $("#da-fiche");
@@ -667,7 +681,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     document.addEventListener("langue", () => { remplirFiches(); afficherResultats(); afficherMoteur(); $("#da-texte").placeholder = window.t("da_placeholder"); $("#da-chat-entree").placeholder = window.t("da_chat_ph"); });
     $("#da-texte").placeholder = window.t("da_placeholder");
     $("#da-chat-entree").placeholder = window.t("da_chat_ph");
- 
+
     // Moteur IA, historique, aperçu, assistant, import
     $("#da-mode").addEventListener("change", async (e) => {
       modeMoteur = e.target.value;
@@ -699,4 +713,3 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DOC)) {
     actualiserEtat(true);
   });
 })();
- 

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.nuitinfo.musee.repository.OeuvreRepository;
 import com.nuitinfo.musee.service.OeuvreService;
+import org.springframework.mock.web.MockHttpServletResponse;
 
 import java.io.IOException;
 import java.util.Map;
@@ -32,7 +33,9 @@ public class DocAgentTestAcces {
 
     public int statutAnalyseTexteVide() {
         try {
-            return controleur.analyser(new ObjectMapper().readTree("{\"texte\":\"  \"}")).getStatusCode().value();
+            MockHttpServletResponse reponse = new MockHttpServletResponse();
+            controleur.analyser(new ObjectMapper().readTree("{\"texte\":\"  \"}"), reponse);
+            return reponse.getStatus();
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
