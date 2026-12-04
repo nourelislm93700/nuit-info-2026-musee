@@ -135,6 +135,24 @@ button { font: inherit; color: inherit; }
 }
 .cmd:active { box-shadow: inset 1px 1px 0 #6d7173, inset -1px -1px 0 #fff; }
 .cmd.fermer { width: 40px; background: linear-gradient(#d9786f, #9c2f27); color: #fff; text-shadow: 0 1px 0 #000; }
+.cmd.reduire { font-size: 11px; }
+.cmd.agrandir { font-size: 14px; }
+
+/* Fenêtre agrandie : tout le bureau, textes et images en grand format, détails dépliés */
+.fenetre.agrandie {
+  left: 6px !important; top: 6px !important; right: 6px; width: auto !important;
+  height: calc(100% - 12px); max-height: none; z-index: 150;
+}
+.fenetre.agrandie > .contenu { flex: 1; font-size: 15px; }
+.fenetre.agrandie .cartels { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.fenetre.agrandie .cartel-corps p { font-size: 14.5px; }
+.fenetre.agrandie .ch-fil { max-height: none; }
+.fenetre.agrandie .evenement { grid-template-columns: 320px 1fr; }
+.fenetre.agrandie .ev-chiffres[hidden] { display: block; }
+.fenetre.agrandie .img-boite img { max-height: 420px; }
+.fenetre.agrandie .frise li { flex-basis: 230px; }
+.fenetre.agrandie .guide-corps h3 { font-size: 40px; }
+.fenetre.agrandie .guide-corps p { font-size: 17px; }
 
 .contenu { overflow: auto; padding: var(--space-2) 20px 20px; background: var(--fond-fenetre); position: relative; }
 .contenu .desc { color: var(--encre-douce); max-width: 60ch; }
@@ -313,6 +331,7 @@ body.eteint .bureau, body.eteint .barre-taches { animation: extinction .6s forwa
   .icones { position: static; grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
   .icone { width: auto; }
   .fenetre { position: relative; left: auto; top: auto; width: 100%; max-height: none; }
+  .fenetre.agrandie { position: fixed; inset: 0 0 var(--barre) 0; height: auto; z-index: 3800; overflow: auto; }
   .barre-titre { cursor: default; }
   .guide { grid-template-columns: 1fr; }
   .guide-arche { width: 110px; }
