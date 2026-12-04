@@ -213,7 +213,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_CHRONO)) {
     const liste = visibles();
     let i = 0;
     const etape = () => {
-      if (ouverte) return; // on attend que l'alerte soit fermée
+      if (ouverte || document.hidden) return; // on attend que l'alerte soit fermée (et que l'onglet soit visible)
       if (i >= liste.length) { clearInterval(lecture); lecture = null; construireFiltres(); return; }
       const ev = liste[i++];
       const li = $(`#ch-fil [data-id="${ev.id}"]`);
@@ -224,6 +224,11 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_CHRONO)) {
     etape();
     construireFiltres();
   }
+
+  // Utilisé par le portail temporel (globe) pour déclencher une alerte en traversant une année charnière
+  window.EVENEMENTS_CHRONO = EVENEMENTS;
+  window.ouvrirAlerteChrono = (id, forcer = false) => { const ev = EVENEMENTS.find((e) => e.id === id); if (ev) ouvrirAlerte(ev, forcer); };
+  window.textesEvenement = textesTraduits;
 
   document.addEventListener("DOMContentLoaded", () => {
     if (!$("#fen-alertes")) return;
