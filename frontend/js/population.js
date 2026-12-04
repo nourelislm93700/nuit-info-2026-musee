@@ -64,6 +64,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
 
   // ---------- Compteurs ----------
   let D = null;
+  window.donneesPopulation = () => D; // lu par js/verification.js (défi Data Detective)
   const naissancesSec = () => (D.pop * D.natalite) / 1000 / AN;
   const decesSec = () => (D.pop * D.mortalite) / 1000 / AN;
   function compteurs() {
@@ -127,8 +128,14 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
   const fond = (c) => c.fond;
   const visible = (c) => c.canvas.offsetParent !== null && c.l > 0;
 
+  // GreenSkill JS01 : un seul objet Intl.DisplayNames par langue (au lieu d'un par nom affiché)
+  const noms = new Map();
   const nomPays = (p) => {
-    try { return new Intl.DisplayNames([langue()], { type: "region" }).of(p.iso2) || p.nom; } catch { return p.nom; }
+    const l = langue();
+    try {
+      if (!noms.has(l)) noms.set(l, new Intl.DisplayNames([l], { type: "region" }));
+      return noms.get(l).of(p.iso2) || p.nom;
+    } catch { return p.nom; }
   };
   function annoncer(type, p) {
     flux.unshift({ type, p, quand: new Date() });
@@ -230,7 +237,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
     const lancer = async () => {
       if (document.hidden) { arreter(); return; }
       if (!D) {
-        chargement ||= chargerDonnees().then((d) => { D = d; preparerTirage(); textesFixes(); compteurs(); })
+        chargement ||= chargerDonnees().then((d) => { D = d; preparerTirage(); textesFixes(); compteurs(); document.dispatchEvent(new Event("population-prete")); })
           .catch(() => {
             chargement = null;
             const b = Object.assign(document.createElement("button"), { type: "button", className: "btn", textContent: window.t("don_reessayer") });

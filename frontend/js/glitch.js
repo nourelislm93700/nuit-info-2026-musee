@@ -142,11 +142,11 @@
   function planifier() {
     setTimeout(() => {
       if (!document.hidden) {
-        const rafale = Math.random() < 0.3 ? 3 : 1;
+        const rafale = Math.random() < 0.12 ? 2 : 1;
         for (let i = 0; i < rafale; i++) setTimeout(() => glitch(), i * 140);
       }
       planifier();
-    }, 3500 + Math.random() * 7000);
+    }, 14000 + Math.random() * 16000); // un glitch toutes les 14 à 30 s
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -157,7 +157,7 @@
 
     // Le système réagit mal aux actions : petit glitch de temps en temps
     document.addEventListener("click", (e) => {
-      if (e.target.closest("[data-ouvrir], .cmd, .tache, #demarrer") && Math.random() < 0.3) glitch("tranches");
+      if (e.target.closest("[data-ouvrir], .cmd, .tache, #demarrer") && Math.random() < 0.1) glitch("tranches");
     });
     // Chaque pop-up d'erreur s'accompagne d'une coupure
     new MutationObserver((mut) => {

@@ -59,10 +59,10 @@ function afficherFrise(oeuvres, allerA) {
 /* ---------- Filtres de la frise (liés une seule fois) ---------- */
 function lierFiltres() {
   const liste = $("#frise-liste");
-  document.querySelectorAll(".filtre").forEach((btn) => {
+  document.querySelectorAll("#fen-frise .filtre").forEach((btn) => {
     btn.addEventListener("click", () => {
       const filtre = btn.dataset.filtre;
-      document.querySelectorAll(".filtre").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      document.querySelectorAll("#fen-frise .filtre").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       let visibles = 0;
       liste.querySelectorAll("li").forEach((li) => {
         const ep = li.dataset.epoque;
@@ -143,12 +143,15 @@ chargerOeuvres().then((oeuvres) => {
   if (!oeuvres.length) return;
   const visite = creerVisite(oeuvres);
   const allerA = visite.afficher;
+  // Ouvre la visite sur une œuvre précise (utilisé par le casino et le portail temporel)
+  window.allerOeuvre = (id) => { const i = oeuvres.findIndex((o) => o.id === id); if (i >= 0) allerA(i, true); };
+  document.addEventListener("click", (e) => { if (e.target.closest("#guide-suiv, #guide-prec, .cartel .voir")) setTimeout(() => document.dispatchEvent(new CustomEvent("oeuvre-vue", { detail: $("#guide-titre").textContent })), 0); });
   lierFiltres();
   const rendre = () => {
     afficherFrise(oeuvres, allerA);
     afficherSalle($("#cartels-passe"), oeuvres.filter((o) => o.epoque === "passe"), oeuvres, allerA);
     afficherSalle($("#cartels-futur"), oeuvres.filter((o) => o.epoque === "futur"), oeuvres, allerA);
-    document.querySelectorAll(".filtre").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtre === "tout")));
+    document.querySelectorAll("#fen-frise .filtre").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtre === "tout")));
     visite.rafraichir();
   };
   rendre();

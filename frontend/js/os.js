@@ -165,7 +165,7 @@
 
     ouvrir("journal");
     horloge();
-    setInterval(horloge, 30000);
+    setInterval(() => { if (!document.hidden) horloge(); }, 30000); // GreenSkill JS03 : rien à faire onglet caché
     // Un souvenir se corrompt après quelques secondes…
     setTimeout(() => erreur("err_msg", false), 12000);
   });
