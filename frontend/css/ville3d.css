@@ -15,10 +15,9 @@
 .vi-prochaine { color: #cfe0f0; }
 .vi-fleche { display: inline-block; color: #ffd166; font-size: 20px; }
 
-/* heure et argent en haut à droite */
+/* heure en haut à droite */
 .vi-coin { position: absolute; top: 56px; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-variant-numeric: tabular-nums; }
 .vi-heure { font-size: 34px; color: #f2f2f2; letter-spacing: 2px; }
-.vi-argent { font-size: 30px; color: #6fd27a; letter-spacing: 1px; }
 
 /* radar rond en bas à gauche */
 .vi-carte { position: absolute; left: 22px; bottom: 22px; width: 190px; height: 190px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), 0 6px 20px rgba(0, 0, 0, .6); }
@@ -51,7 +50,7 @@
 .vi-quitter:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
 .vi-tactile { display: none; position: absolute; right: 16px; bottom: 20px; gap: 8px; flex-wrap: wrap; width: 200px; justify-content: flex-end; }
 .vi-tactile button { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .6); background: rgba(0, 0, 0, .45); color: #fff; font-size: 20px; touch-action: none; }
-@media (pointer: coarse) { .vi-tactile { display: flex; } .vi-aide { display: none; } .vi-carte { width: 130px; height: 130px; } .vi-coin { top: 52px; } .vi-heure { font-size: 24px; } .vi-argent { font-size: 20px; } }
+@media (pointer: coarse) { .vi-tactile { display: flex; } .vi-aide { display: none; } .vi-carte { width: 130px; height: 130px; } .vi-coin { top: 52px; } .vi-heure { font-size: 24px; } }
 @media (max-width: 700px) { .vi-haut { font-size: 12px; gap: 8px; top: 56px; } }
 body.en-ville .bandeau, body.en-ville .barre-taches { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .vi-entrer { animation: none; } .vi-notif, .vi-grand { transition: none; } }
