@@ -1,0 +1,65 @@
+/* Bandeau d'actualités en continu, juste au-dessus de la barre des tâches (js/bandeau.js) */
+:root { --bandeau: 30px; }
+body.avec-bandeau .bureau { bottom: calc(var(--barre) + var(--bandeau)); }
+body.avec-bandeau .menu-demarrer { bottom: calc(var(--barre) + var(--bandeau) + 2px); }
+body.avec-bandeau .toast { bottom: calc(var(--barre) + var(--bandeau) + 14px); }
+
+.bandeau {
+  position: fixed; left: 0; right: 0; bottom: var(--barre); height: var(--bandeau); z-index: 3900;
+  display: flex; align-items: stretch;
+  background: linear-gradient(to bottom, rgba(14, 22, 18, .96), rgba(6, 10, 8, .97));
+  border-top: 1px solid rgba(143, 214, 148, .35); color: #dfe8df;
+  font: 13px/1 var(--font-mono);
+}
+.bandeau[hidden] { display: none; }
+.bd-direct {
+  flex: none; display: flex; align-items: center; padding: 0 12px; gap: 6px;
+  background: #b0244f; color: #fff; font: bold 12px/1 var(--font-os); letter-spacing: .5px;
+}
+.bd-fenetre { flex: 1; overflow: hidden; position: relative; mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.bd-piste { display: flex; width: max-content; height: 100%; animation: defile var(--duree, 120s) linear infinite; will-change: transform; }
+[dir="rtl"] .bd-piste { animation-direction: reverse; }
+.bd-moitie { display: flex; align-items: center; height: 100%; }
+@keyframes defile { to { transform: translateX(-50%); } }
+.bandeau:hover .bd-piste, .bandeau:focus-within .bd-piste, .bandeau.en-pause .bd-piste { animation-play-state: paused; }
+
+.bd-item {
+  all: unset; display: inline-flex; align-items: center; gap: 7px; height: 100%; padding: 0 18px; white-space: nowrap; cursor: default;
+  border-inline-end: 1px solid rgba(255, 255, 255, .12);
+}
+button.bd-item { cursor: pointer; }
+button.bd-item:hover .bd-titre { text-decoration: underline; }
+button.bd-item:focus-visible { outline: 2px dashed var(--ambre); outline-offset: -3px; }
+.bd-fleche { font-size: 11px; color: #8fd694; }
+.bd-item.majeure .bd-fleche { color: #e0a040; }
+.bd-item.critique .bd-fleche { color: #ff6b8e; }
+.bd-annee { font-weight: bold; color: #fff; }
+.bd-titre { color: #f1f4ef; }
+.bd-valeur { color: #8fd694; font-variant-numeric: tabular-nums; }
+.bd-detail { color: #9fb0a2; max-width: 60ch; overflow: hidden; text-overflow: ellipsis; }
+.bd-etiquette { background: #e0a040; color: #111; padding: 2px 6px; font: bold 11px/1 var(--font-os); }
+.bd-item.flash { background: rgba(224, 160, 64, .16); }
+
+.bd-pause, .bd-fermer {
+  flex: none; width: 34px; border: 0; border-inline-start: 1px solid rgba(255, 255, 255, .15); cursor: pointer;
+  background: transparent; color: #dfe8df; font: 14px/1 var(--font-os);
+}
+.bd-pause:hover, .bd-fermer:hover { background: rgba(255, 255, 255, .1); }
+.bandeau.eclair { animation: eclair 1.2s ease-out 2; }
+@keyframes eclair { 30% { box-shadow: 0 0 0 2px #e0a040, 0 -8px 24px rgba(224, 160, 64, .5); } }
+
+/* Détails des événements dépliés dans le fil (remplacent l'ancienne alerte plein écran) */
+.ev-chiffres { margin: 0 0 8px; padding: 8px 10px 8px 26px; background: var(--ecran); color: var(--vert); font: 13px/1.5 var(--font-mono); }
+.ev-chiffres[hidden] { display: none; }
+.ev-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  body.avec-bandeau .bureau { padding-bottom: calc(var(--barre) + var(--bandeau) + var(--space-2)); }
+  .bd-direct { padding: 0 8px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Pas de défilement automatique : le bandeau se fait défiler à la main */
+  .bd-fenetre { overflow-x: auto; mask-image: none; }
+  .bd-piste { animation: none !important; }
+  .bd-moitie + .bd-moitie { display: none; }
+}
