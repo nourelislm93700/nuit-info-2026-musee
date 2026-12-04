@@ -1,35 +1,6 @@
-/* Écran cassé + glitches : surcouche au-dessus du CRT, ne capte jamais la souris. */
+/* Glitches passagers : surcouche au-dessus du CRT, ne capte jamais la souris. */
 
-.ecran-casse { position: fixed; inset: 0; pointer-events: none; z-index: 5001; overflow: hidden; }
-.ecran-casse svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-/* Fissures : un trait clair (le verre) doublé d'un trait sombre (l'ombre de la cassure) */
-.fissure-ombre { stroke: rgba(0, 0, 0, .4); fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.fissure { stroke: rgba(235, 245, 240, .38); fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.eclat { fill: rgba(255, 255, 255, .06); stroke: rgba(255, 255, 255, .18); stroke-width: .6; }
-
-/* Point d'impact : la dalle LCD « saigne » autour du choc */
-.impact {
-  position: absolute; width: 230px; height: 230px; transform: translate(-50%, -50%); border-radius: 50%;
-  background:
-    radial-gradient(circle, rgba(0, 0, 0, .92) 0 9%, rgba(40, 0, 50, .7) 14%, rgba(20, 60, 40, .35) 30%, transparent 62%);
-  filter: blur(1px);
-  animation: saigne 6s ease-in-out infinite alternate;
-}
-@keyframes saigne { to { transform: translate(-50%, -50%) scale(1.06); opacity: .9; } }
-
-/* Colonnes de pixels bloquées (défaut de dalle) */
-.colonne-morte { position: absolute; top: 0; bottom: 0; width: 2px; opacity: .35; }
-.colonne-morte.magenta { background: linear-gradient(to bottom, transparent, #f0f 15%, #f0f 70%, transparent); }
-.colonne-morte.verte { width: 1px; background: linear-gradient(to bottom, #3f6 0 40%, transparent 40% 46%, #3f6 46%); opacity: .35; }
-
-/* Bande de « synchro verticale » qui descend en boucle */
-.ecran-casse::before {
-  content: ""; position: absolute; left: 0; right: 0; height: 90px; top: -90px;
-  background: linear-gradient(to bottom, transparent, rgba(200, 255, 210, .03) 45%, rgba(255, 255, 255, .05) 50%, transparent);
-  animation: synchro 14s linear infinite;
-}
-@keyframes synchro { to { transform: translateY(calc(100vh + 90px)); } }
+.calque-glitch { position: fixed; inset: 0; pointer-events: none; z-index: 5001; overflow: hidden; }
 
 /* ---------- Glitches déclenchés par js/glitch.js ---------- */
 .tranche {

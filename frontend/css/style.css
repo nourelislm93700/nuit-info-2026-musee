@@ -81,22 +81,25 @@ button { font: inherit; color: inherit; }
   41% { opacity: .82; } 42% { opacity: 1; }
   77% { opacity: .9; } 77.5% { opacity: 1; }
 }
-.pixel-mort { position: absolute; width: 3px; height: 3px; background: #000; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
-.pixel-mort.vert { background: #3f6; opacity: .7; }
 
 /* ---------- Icônes du bureau ---------- */
-.icones { position: absolute; top: var(--space-2); inset-inline-start: var(--space-2); display: grid; gap: 10px; z-index: 1; }
-.icone {
-  width: 92px; padding: 6px 4px; border: 1px solid transparent; border-radius: var(--radius-sm);
-  background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
-  color: #f2f2ee; font: 12px/1.25 var(--font-os); text-shadow: 1px 1px 0 #000, 0 0 3px #000; text-align: center;
+.icones {
+  position: absolute; top: var(--space-2); bottom: var(--space-2); inset-inline-start: var(--space-2); z-index: 1;
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 88px); grid-auto-columns: 104px; gap: 4px 6px; align-content: start;
 }
-.icone svg { width: 36px; height: 36px; image-rendering: pixelated; shape-rendering: crispEdges; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.6)); }
+.icone {
+  width: 104px; padding: 4px; border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  color: #f2f2ee; font: 13px/1.25 var(--font-os); text-shadow: 1px 1px 0 #000, 0 0 3px #000; text-align: center;
+}
+.icone svg { width: 42px; height: 42px; flex: none; image-rendering: pixelated; shape-rendering: crispEdges; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.6)); }
 .icone:hover, .icone:focus-visible { background: rgba(120, 160, 190, .22); border-color: rgba(170, 200, 220, .45); outline: none; }
 
 /* ---------- Fenêtres ---------- */
 .fenetre {
-  position: absolute; left: var(--x); top: var(--y); width: min(var(--w), calc(100vw - 24px));
+  position: absolute; top: var(--y); width: min(var(--w), calc(100vw - 24px));
+  /* Les fenêtres s'ouvrent à droite des deux colonnes d'icônes, sans dépasser de l'écran */
+  left: clamp(12px, max(var(--x), 236px), calc(100vw - min(var(--w), calc(100vw - 24px)) - 12px));
   max-height: calc(100vh - var(--barre) - 24px); display: flex; flex-direction: column;
   background: var(--fond-fenetre);
   border: 1px solid #1d1f20; border-radius: 7px 7px 3px 3px;
@@ -307,7 +310,7 @@ body.eteint .bureau, body.eteint .barre-taches { animation: extinction .6s forwa
 @media (max-width: 760px) {
   body { overflow: auto; }
   .bureau { position: static; padding: var(--space-2) var(--space-1) calc(var(--barre) + var(--space-2)); min-height: 100vh; display: flex; flex-direction: column; gap: var(--space-2); }
-  .icones { position: static; grid-template-columns: repeat(3, 1fr); }
+  .icones { position: static; grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
   .icone { width: auto; }
   .fenetre { position: relative; left: auto; top: auto; width: 100%; max-height: none; }
   .barre-titre { cursor: default; }
