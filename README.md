@@ -68,4 +68,8 @@ Polices : Fraunces (titres), Instrument Sans (texte), JetBrains Mono (années).
 
 ## Défis
 
-À choisir (5 maximum). Voir `docs/`.
+- All in sur l’expérience utilisateur
+- curl-moi ça
+- Data Detective : peut-on faire confiance à ce résultat ?
+- DocAgent: Intelligent Multi-Agent Document Editing System
+- GreenSkill

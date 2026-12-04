@@ -12,8 +12,12 @@ Jeu « Passé réel ou futur imaginé ? » sur les œuvres du musée : jetons, m
 ## curl-moi ça · `backend/.../terminal/`
 `curl -sL --max-time 10 http://localhost:8080` renvoie le musée en texte brut sur 80 colonnes (`text/plain; charset=utf-8`), à partir des **mêmes données** (`OeuvreService`) que le site. Le navigateur reçoit toujours le site normal.
 - Détection : User-Agent d'outil en ligne de commande (curl, wget, HTTPie, PowerShell…) ou en-tête `Accept` sans `text/html`. `?format=text` / `?format=html` forcent la vue.
-- Autres vues : `/passe`, `/futur`, `/oeuvre/webb` ; erreur 404 en texte pour une œuvre inconnue.
-- Tests : `TerminalTest` (aucune ligne ne dépasse 80 caractères, pas de HTML).
+- **Accueil** (`/`, `/aide`) : logo ASCII, propos en 3 lignes, liste des commandes.
+- **Parcours** : `/frise` (tableau avec la bascule 2026), `/passe`, `/futur`, `/oeuvre/webb`, `/visite/1` à `/visite/16`, `/top` ; 404 en texte pour un chemin ou une œuvre inconnus.
+- **Interaction** : `curl -d "id=fusee" …/vote` ajoute un vote, visible dans `/top`, la frise et **sur le site** (bouton ♥ des cartels, `GET/POST /api/votes`). Votes en mémoire : remis à zéro au redémarrage.
+- **Panache** : couleurs ANSI de la palette, cadres et tableaux, barres, animation `/voyage` (~2 s).
+- Code : `FiltreTerminal` (détection et routes), `Ecrans` (contenu), `Ecran` (mise en page 80 colonnes).
+- Tests : `TerminalTest` (chaque écran : 80 colonnes au plus hors codes couleur, pas de HTML ; vote visible côté API).
 - Sous Windows : `curl.exe -sL http://localhost:8080` (taper `chcp 65001` avant si les accents s'affichent mal).
 
 ## Data Detective · `Population_mondiale.exe` → « 🔎 Vérifier ce chiffre »
