@@ -216,7 +216,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_PORTAIL)) {
     // Population du pays (Banque mondiale) + tendance linéaire jusqu'en 2046
     const iso = pays?.countryCode;
     if (iso) {
-      const j = await prendre(`https://api.worldbank.org/v2/country/${iso}/indicator/SP.POP.TOTL?format=json&date=2006:2030&per_page=40`);
+      const j = await prendre(`${(/\.vercel\.app$/.test(location.hostname) ? "/wb" : "https://api.worldbank.org/v2")}/country/${iso}/indicator/SP.POP.TOTL?format=json&date=2006:2030&per_page=40`);
       const pts = (j?.[1] || []).filter((p) => p.value != null).map((p) => [+p.date, p.value]).sort((x, y) => x[0] - y[0]);
       if (pts.length > 3 && fiche.dataset.climat === "1") {
         const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;

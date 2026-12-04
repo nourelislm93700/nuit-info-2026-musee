@@ -21,7 +21,9 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
 (function () {
   const $ = (s) => document.querySelector(s);
   const AN = 365.25 * 86400; // secondes par an
-  const API = "https://api.worldbank.org/v2";
+  // En ligne (Vercel), on passe par le proxy /wb défini dans vercel.json : même origine, donc ni CORS ni blocage
+  // par un bloqueur de pub ; en local (Spring), appel direct à la Banque mondiale.
+  const API = /\.vercel\.app$/.test(location.hostname) ? "/wb" : "https://api.worldbank.org/v2";
   const langue = () => document.documentElement.lang || "fr";
   const nombre = (n) => Math.floor(n).toLocaleString(langue());
 
@@ -31,7 +33,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_POPULATION)) {
       if (c && Date.now() - c.quand < 864e5) return c.donnees;
     } catch { /* recharge */ }
     const ctrl = new AbortController();
-    const m = setTimeout(() => ctrl.abort(), 10000);
+    const m = setTimeout(() => ctrl.abort(), 30000); // l'API de la Banque mondiale peut être lente sur les listes de pays
     try {
       const r = await fetch(url, { signal: ctrl.signal });
       if (!r.ok) throw new Error("HTTP " + r.status);

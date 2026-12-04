@@ -3,7 +3,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "musee-2046.onrender.com/api/:path*"
+      "destination": "https://musee-2046.onrender.com/api/:path*"
+    },
+    {
+      "source": "/wb/:path*",
+      "destination": "https://api.worldbank.org/v2/:path*"
     }
   ],
   "headers": [

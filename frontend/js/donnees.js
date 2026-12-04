@@ -84,7 +84,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_DONNEES)) {
 
   /* ---------- Banque mondiale : % d'internautes ---------- */
   async function internet() {
-    const api = "https://api.worldbank.org/v2/country/WLD/indicator/IT.NET.USER.ZS?format=json&date=2006:2030&per_page=40";
+    const api = `${(/\.vercel\.app$/.test(location.hostname) ? "/wb" : "https://api.worldbank.org/v2")}/country/WLD/indicator/IT.NET.USER.ZS?format=json&date=2006:2030&per_page=40`; // proxy /wb sur Vercel
     const liste = $("#internet-liste");
     try {
       const { donnees, quand } = await charger(api, { cle: "cache-bm-internet", duree: 864e5 });
