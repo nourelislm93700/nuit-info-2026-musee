@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://REMPLACE-MOI.onrender.com/api/:path*"
+      "destination": "musee-2046.onrender.com/api/:path*"
     }
   ],
   "headers": [
