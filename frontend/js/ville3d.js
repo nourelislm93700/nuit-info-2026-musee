@@ -57,7 +57,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_VILLE)) {
   let THREE, rendu, scene, camera, horloge, racine, anime = null, ouvert = false;
   let touches = {}, rects = [], cercles = [], missions = [], decouverts = new Set(), repereProche = null, voitureProche = null;
   let vehicules = [], pietons = [], train = null, joueur = null, perso = null, aPied = false, pluie = null;
-  let radar, rctx, audio = null, moteur = null, sonActif = true, argent = 0, minutesJeu = 19 * 60 + 30, quartierCourant = "";
+  let radar, rctx, audio = null, moteur = null, sonActif = true, minutesJeu = 19 * 60 + 30, quartierCourant = "";
   const G = {}; // géométries partagées
 
   // ---------- Textures dessinées ----------
@@ -569,6 +569,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_VILLE)) {
       if (v.mode !== "trafic") continue;
       v.cap = Math.atan2(-(v.axe === "x" ? v.dir : 0), -(v.axe === "z" ? v.dir : 0));
       let libre = !devant(v, cible, 10);
+      if (libre) for (const p of pietons) if (p.etat && devant(v, p.mesh.position, 11)) { libre = false; break; }
       if (libre) for (const o of vehicules) if (o !== v && devant(v, o, 8.5)) { libre = false; break; }
       if (!libre) { v.attente += dt; if (v.attente > 5) libre = true; } else v.attente = 0;
       if (v.attente > 1.5 && !v.klaxon) { v.klaxon = true; if (Math.hypot(v.x - camera.position.x, v.z - camera.position.z) < 40) klaxon(0.25); }
@@ -612,23 +613,95 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_VILLE)) {
       pietons.push(p);
     }
   }
+  // Piétons : marche sur le trottoir, esquive, et accidents (ils tombent, restent au sol, se relèvent en colère)
+  const CRIS = { fr: ["Aïe !", "Hé !", "Attention !", "Non mais ça va pas ?"], en: ["Ouch!", "Hey!", "Watch out!", "Are you crazy?"], es: ["¡Ay!", "¡Oye!", "¡Cuidado!"], it: ["Ahi!", "Ehi!", "Attenzione!"], pt: ["Ai!", "Ei!", "Cuidado!"], ar: ["آه!", "انتبه!"], zh: ["哎哟！", "小心！"] };
+  let secousse = 0, texEx = null;
+  function crier() {
+    if (!sonActif || !window.speechSynthesis || speechSynthesis.speaking) return;
+    const l = CRIS[langue()] ? langue() : "en", liste = CRIS[l];
+    const u = new SpeechSynthesisUtterance(liste[Math.floor(Math.random() * liste.length)]);
+    u.lang = { fr: "fr-FR", en: "en-US", es: "es-ES", it: "it-IT", pt: "pt-PT", ar: "ar-SA", zh: "zh-CN" }[l]; u.volume = 0.7; u.pitch = 0.8 + Math.random() * 0.6; u.rate = 1.15;
+    speechSynthesis.speak(u);
+  }
+  function choc() { // bruit sourd du choc
+    if (!audio || !sonActif) return;
+    const now = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(140, now); o.frequency.exponentialRampToValueAtTime(45, now + 0.25);
+    g.gain.setValueAtTime(0.25, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+    o.connect(g).connect(audio.destination); o.start(now); o.stop(now + 0.32);
+  }
+  function exclamation(p) { // « ! » au-dessus de la tête quand le piéton est en colère
+    if (!texEx) texEx = textureTexte("!", "#ff5c5c", 128, 128, 110);
+    if (!p.ex3) { p.ex3 = new THREE.Sprite(new THREE.SpriteMaterial({ map: texEx, depthWrite: false })); p.ex3.scale.set(0.8, 0.8, 1); p.ex3.position.y = 2.5; p.mesh.add(p.ex3); }
+    return p.ex3;
+  }
+  function renverser(p, v, x, z) {
+    const fx = -Math.sin(v.cap), fz = -Math.cos(v.cap), s = Math.abs(v.vitesse);
+    const ax = x + p.ex - v.x, az = z + p.ez - v.z, d = Math.hypot(ax, az) || 1;
+    p.etat = "tombe"; p.t = 0; p.y = 0;
+    p.vx = fx * s * 0.65 * Math.sign(v.vitesse || 1) + (ax / d) * 2.5; p.vz = fz * s * 0.65 * Math.sign(v.vitesse || 1) + (az / d) * 2.5; p.vy = 2.5 + s * 0.12;
+    p.dirChute = Math.atan2(p.vx, p.vz);
+    v.vx *= 0.72; v.vz *= 0.72; secousse = Math.min(0.6, 0.15 + s * 0.015);
+    choc(); crier();
+    // les passants autour prennent peur et s'écartent
+    for (const q of pietons) {
+      if (q === p || q.etat) continue;
+      const dx = q.mesh.position.x - x, dz = q.mesh.position.z - z, dq = Math.hypot(dx, dz);
+      if (dq < 14) { q.vx = (dx / (dq || 1)) * 6; q.vz = (dz / (dq || 1)) * 6; q.fuite = 1.2; }
+    }
+  }
   function marchePietons(dt) {
     const menace = aPied ? null : joueur;
     for (const p of pietons) {
       const l = p.x1 - p.x0, per = 4 * l;
-      p.s = (((p.s + p.sens * p.v * dt) % per) + per) % per;
+      if (!p.etat) p.s = (((p.s + p.sens * p.v * dt) % per) + per) % per;
       let x, z, r;
       if (p.s < l) { x = p.x0 + p.s; z = p.z0; r = -Math.PI / 2; } else if (p.s < 2 * l) { x = p.x1; z = p.z0 + p.s - l; r = Math.PI; }
       else if (p.s < 3 * l) { x = p.x1 - (p.s - 2 * l); z = p.z1; r = Math.PI / 2; } else { x = p.x0; z = p.z1 - (p.s - 3 * l); r = 0; }
       if (p.sens < 0) r += Math.PI;
-      // un piéton plonge sur le côté quand une voiture arrive trop vite
-      if (menace && p.fuite <= 0) {
-        const dx = x + p.ex - menace.x, dz = z + p.ez - menace.z;
-        if (dx * dx + dz * dz < 30 && Math.abs(menace.vitesse) > 4) { const d = Math.hypot(dx, dz) || 1; p.vx = (dx / d) * 7; p.vz = (dz / d) * 7; p.fuite = 0.7; }
+
+      if (p.etat === "tombe") { // projeté puis allongé au sol
+        p.t += dt;
+        p.ex += p.vx * dt; p.ez += p.vz * dt; p.vy -= 22 * dt; p.y = Math.max(0, p.y + p.vy * dt);
+        if (p.y === 0) { p.vy = 0; p.vx *= Math.max(0, 1 - 5 * dt); p.vz *= Math.max(0, 1 - 5 * dt); }
+        p.mesh.position.set(x + p.ex, 0.12 + p.y, z + p.ez);
+        p.mesh.rotation.set(-Math.min(Math.PI / 2, p.t * 7), p.dirChute, 0, "YXZ");
+        p.mesh.userData.bras.forEach((b, k) => (b.rotation.x = -1.2 - k * 0.6));
+        if (p.t > 3.6) { p.etat = "releve"; p.t = 0; }
+        continue;
+      }
+      if (p.etat === "releve") { // se relève doucement
+        p.t += dt;
+        p.mesh.rotation.set(-Math.PI / 2 * Math.max(0, 1 - p.t / 0.9), p.dirChute, 0, "YXZ");
+        p.mesh.position.set(x + p.ex, 0.18, z + p.ez);
+        if (p.t > 0.9) { p.etat = "colere"; p.t = 0; exclamation(p).visible = true; }
+        continue;
+      }
+      if (p.etat === "colere") { // bras en l'air, se tourne vers la voiture
+        p.t += dt;
+        const cible = menace || joueur;
+        p.mesh.rotation.set(0, Math.atan2(cible.x - p.mesh.position.x, cible.z - p.mesh.position.z), 0);
+        const a = Math.sin(p.t * 14) * 0.3;
+        p.mesh.userData.bras[0].rotation.x = -2.7 + a; p.mesh.userData.bras[1].rotation.x = -2.7 - a;
+        p.mesh.userData.jambes.forEach((j) => (j.rotation.x = 0));
+        if (p.t > 2.2) { p.etat = null; if (p.ex3) p.ex3.visible = false; }
+        continue;
+      }
+
+      if (menace) {
+        const dx = x + p.ex - menace.x, dz = z + p.ez - menace.z, d2 = dx * dx + dz * dz, vit = Math.abs(menace.vitesse);
+        // choc : trop vite, trop près
+        if (d2 < 2.4 * 2.4 && vit > 5) { renverser(p, menace, x, z); continue; }
+        // esquive : décidée une fois quand la voiture approche (impossible si elle roule très vite)
+        if (d2 < 30 && vit > 4 && !p.decide && p.fuite <= 0) {
+          p.decide = true;
+          if (vit < 13 && Math.random() < 0.55) { const d = Math.sqrt(d2) || 1; p.vx = (dx / d) * 7; p.vz = (dz / d) * 7; p.fuite = 0.7; }
+        }
+        if (d2 > 80) p.decide = false;
       }
       if (p.fuite > 0) { p.fuite -= dt; p.ex += p.vx * dt; p.ez += p.vz * dt; r = Math.atan2(p.vx, p.vz) + Math.PI; }
       else { p.ex *= 1 - Math.min(1, dt * 0.6); p.ez *= 1 - Math.min(1, dt * 0.6); }
-      p.mesh.position.set(x + p.ex, 0.18, z + p.ez); p.mesh.rotation.y = r;
+      p.mesh.position.set(x + p.ex, 0.18, z + p.ez); p.mesh.rotation.set(0, r, 0);
       animerMarche(p.mesh, p.fuite > 0 ? 6 : p.v, dt);
     }
   }
@@ -759,6 +832,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_VILLE)) {
       regard = new THREE.Vector3(joueur.x + fx * 5, 1.4, joueur.z + fz * 5);
     }
     camera.position.lerp(cible, Math.min(1, dt * (aPied ? 6 : 4.5)));
+    if (secousse > 0) { camera.position.x += (Math.random() - 0.5) * secousse; camera.position.y += (Math.random() - 0.5) * secousse; secousse = Math.max(0, secousse - dt * 1.5); }
     camera.lookAt(regard);
   }
 
@@ -787,7 +861,6 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_VILLE)) {
 
   async function decouvrir(m) {
     decouverts.add(m.ev.id);
-    argent += 1000;
     try { localStorage.setItem("ville-decouverts", JSON.stringify([...decouverts])); } catch { /* indisponible */ }
     const tx = window.textesEvenement ? await window.textesEvenement(m.ev) : langue() === "fr" ? m.ev.fr : m.ev.en;
     const grand = $(".vi-grand", racine);
@@ -812,7 +885,6 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_VILLE)) {
     $(".vi-prochaine", racine).textContent = p ? `${t("vi_suivant")} : ${p.ev.annee}` : "";
     const h = Math.floor(minutesJeu / 60) % 24, mn = Math.floor(minutesJeu % 60);
     $(".vi-heure", racine).textContent = `${String(h).padStart(2, "0")}:${String(mn).padStart(2, "0")}`;
-    $(".vi-argent", racine).textContent = "$" + String(argent).padStart(8, "0");
   }
 
   // Radar rond qui tourne avec le joueur (le haut = devant)
@@ -903,7 +975,7 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_VILLE)) {
     racine.innerHTML = `
       <div class="vi-scene"></div>
       <div class="vi-haut"><strong class="vi-titre"></strong><span class="vi-compteur"></span><span class="vi-prochaine"></span><span class="vi-fleche" aria-hidden="true">➤</span></div>
-      <div class="vi-coin"><span class="vi-heure"></span><span class="vi-argent"></span></div>
+      <div class="vi-coin"><span class="vi-heure"></span></div>
       <canvas class="vi-carte" width="190" height="190" aria-hidden="true"></canvas>
       <p class="vi-grand" role="status"></p>
       <p class="vi-quartier" aria-hidden="true"></p>
@@ -967,7 +1039,6 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_VILLE)) {
         camera = new THREE.PerspectiveCamera(62, 1, 0.3, 1400);
         horloge = new THREE.Clock();
         try { JSON.parse(localStorage.getItem("ville-decouverts") || "[]").forEach((id) => decouverts.add(id)); } catch { /* vide */ }
-        argent = decouverts.size * 1000;
         construire();
         camera.position.set(joueur.x, 6, joueur.z + 14);
       }
@@ -996,7 +1067,8 @@ for (const [langue, textes] of Object.entries(TRADUCTIONS_VILLE)) {
   }
 
   window.ouvrirVille3D = ouvrir;
-  window.ouvrirVille3D.etat = () => ({ aPied, vehicules: vehicules.map((v) => [v.mode, Math.round(v.x), Math.round(v.z)]), pietons: pietons.length, joueur: joueur && [Math.round(joueur.x), Math.round(joueur.z), joueur.vitesse] });
+  window.ouvrirVille3D._dev = () => ({ pietons, joueur }); // pour les tests automatiques
+  window.ouvrirVille3D.etat = () => ({ aPied, vehicules: vehicules.map((v) => [v.mode, Math.round(v.x), Math.round(v.z)]), pietons: pietons.length, auSol: pietons.filter((p) => p.etat).length, joueur: joueur && [Math.round(joueur.x), Math.round(joueur.z), joueur.vitesse] });
   document.addEventListener("DOMContentLoaded", () => {
     // L'icône et l'entrée de menu ouvrent la ville en plein écran (et non une fenêtre)
     document.addEventListener("click", (e) => { if (e.target.closest("[data-ville3d]")) { e.preventDefault(); ouvrir(); } });
