@@ -27,14 +27,29 @@ Résultat contrôlé : **les naissances par seconde**.
 3. **Décision** : accepter la correction ou laisser à vérifier, avec un motif. Le journal est conservé (localStorage) et exportable en JSON.
 
 ## DocAgent · `DocAgent.exe`
-Un orchestrateur enchaîne 5 agents sur une fiche du musée ou un texte collé, avec un journal de leur travail :
-1. **Analyste** : phrases, mots, lisibilité (Kandel-Moles en français, Flesch sinon), langue, entités.
-2. **Correcteur** : LanguageTool (API libre) + règles typographiques locales ; chaque correction s'applique d'un clic.
-3. **Cohérence** : contradictions avec la base du musée (ex. « Higgs en 2013 » alors que la base dit 2012), années hors période, valeurs divergentes pour une même unité, informations manquantes (année, source).
-4. **Structurant** : fiche JSON (titre, langue, années, nombres, entités, phrases clés).
-5. **Synthèse** : IA intégrée au navigateur (Summarizer, sur l'appareil) si disponible, sinon résumé extractif.
-- **Mode confidentiel** (RGPD) : aucun texte ne quitte l'appareil (LanguageTool désactivé).
-- **Export** : rapport Markdown, fiche JSON, copie du texte corrigé.
+Assistant documentaire multi-agents pour rédiger et relire les textes du musée (cartels, panneaux, fiches). Deux moteurs, avec repli automatique en **trois niveaux** : **Mistral** (API) → **Ollama** (modèle local) → **agents du navigateur** (sans IA générative). Le moteur actif est affiché dans la fenêtre (🟢 Mistral, 🟠 Ollama, ⚪ navigateur) et peut être forcé.
+
+**Agents IA (backend Spring, `backend/.../docagent/`)**, orchestrés en deux phases parallèles, progression affichée en direct dans le journal :
+1. **Analyste** : type de texte, public, ton, lisibilité, structure, entités, points clés.
+2. **Correcteur** : orthographe, grammaire, typographie, simplification (texte accessible à tous) ; chaque correction cite le passage exact.
+3. **Relecteur** : contrôle le Correcteur ; écarte automatiquement les corrections inventées (passage absent du texte), en double ou sans effet, puis un second appel au modèle rejette celles qui changent le sens, un chiffre ou un nom.
+4. **Cohérence** : contradictions internes et **avec la base du musée** (les œuvres de `oeuvres.json` sont données au modèle : RAG léger), chiffres, dates hors période 2006–2046, futur présenté comme réel, informations manquantes ; gravité et score sur 100.
+5. **Structurant** : transforme le texte en **fiche d'œuvre au format du musée** (`id`, `annee`, `epoque`, `titre`, `texte`) + synthèse ; le serveur calcule l'identifiant et l'époque, vérifie la période et signale un doublon avec une œuvre existante. Bouton « Copier pour oeuvres.json ».
+6. **Assistant en langage naturel** : « simplifie pour un enfant de 10 ans », « écris-le en FALC », « quelles informations manquent ? »… sur tout le texte ou **seulement la sélection**.
+
+**Validation humaine** : toute modification proposée (assistant, « Tout appliquer », cartel généré) s'affiche d'abord en **aperçu des différences** mot à mot (ajouts en vert, suppressions en rouge) ; rien n'est appliqué sans « Valider ». Bouton Annuler (historique des versions).
+
+**Agents du navigateur** (repli, ou choix explicite) : Analyste (Kandel-Moles / Flesch), Correcteur (LanguageTool + règles typographiques), Cohérence (contradictions avec la base du musée, années, unités), Structurant, Synthèse (IA intégrée au navigateur si disponible, sinon résumé extractif). Si un seul agent IA échoue, seul cet agent est remplacé.
+
+**Mode confidentiel** (RGPD) : aucun texte ne part vers une API externe : seul le modèle local Ollama est utilisé, sinon les agents du navigateur (LanguageTool désactivé).
+
+**Sécurité** : clé API côté serveur uniquement (`backend/docagent.properties`, non versionné) ; texte analysé encadré et traité comme une donnée (protection contre l'injection de prompt) ; affichage en `textContent` (pas d'injection HTML).
+
+**Import** `.txt .md .html .json`, **export** rapport Markdown, fiche JSON, texte corrigé. Interface traduite (FR, EN ; les autres langues retombent sur le français) et réponses de l'IA dans la langue du musée.
+
+**API** : `GET /api/docagent/etat[?verifier=1]`, `POST /api/docagent/fournisseur {mode}`, `POST /api/docagent/analyser {texte, langue, confidentiel}` (flux NDJSON), `POST /api/docagent/discuter {texte, message, selection?, historique?, langue, confidentiel}`. Tests : `DocAgentTest`.
+
+**Mise en route de l'IA** : copier `backend/docagent.properties.exemple` en `backend/docagent.properties`, y mettre la clé Mistral (console.mistral.ai). Secours local : installer Ollama puis `ollama pull qwen2.5:7b`. Sans aucun des deux, DocAgent fonctionne avec les agents du navigateur.
 
 ## GreenSkill · `.claude/skills/greenskill-analyser/`
 Skill au sens de Claude : `SKILL.md` (méthode, priorités, règles), `references/regles.md` (grille détaillée avec exemples du projet), `scripts/analyser.py` (détection automatique JS, CSS, Java).

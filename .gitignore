@@ -7,4 +7,6 @@ target/
 *.iml
 .vscode/
 
+# DocAgent : clés API
 backend/docagent.properties
+

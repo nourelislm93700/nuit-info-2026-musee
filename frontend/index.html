@@ -425,8 +425,46 @@
             <label><span data-i18n="da_charger">Charger une fiche</span> <select id="da-fiche"></select></label>
             <label class="da-confid"><input type="checkbox" id="da-confidentiel"> <span data-i18n="da_confidentiel">Mode confidentiel</span></label>
           </div>
+          <div class="da-ligne">
+            <label><span data-i18n="da_moteur">Moteur</span>
+              <select id="da-mode">
+                <option value="auto" data-i18n="da_m_auto">Auto : Mistral → Ollama → navigateur</option>
+                <option value="principal" data-i18n="da_m_principal">IA Mistral</option>
+                <option value="secours" data-i18n="da_m_secours">IA locale (Ollama)</option>
+                <option value="navigateur" data-i18n="da_m_navigateur">Agents du navigateur (sans IA générative)</option>
+              </select></label>
+            <span id="da-moteur-etat" class="da-moteur-etat" aria-live="polite"></span>
+          </div>
           <textarea id="da-texte" spellcheck="false" aria-labelledby="da-titre"></textarea>
-          <div class="da-ligne"><button type="button" class="btn btn-primary" id="da-lancer" data-i18n="da_lancer">▶ Lancer les agents</button></div>
+          <div class="da-diff" id="da-diff" hidden>
+            <div class="da-ligne"><b data-i18n="da_diff_titre">Modifications proposées</b> <small id="da-diff-stats"></small></div>
+            <div class="da-diff-vue" id="da-diff-vue"></div>
+            <div class="da-ligne">
+              <button type="button" class="btn btn-primary" id="da-valider" data-i18n="da_valider">✓ Valider</button>
+              <button type="button" class="btn" id="da-refuser" data-i18n="da_refuser">✕ Refuser</button>
+            </div>
+          </div>
+          <div class="da-ligne">
+            <button type="button" class="btn btn-primary" id="da-lancer" data-i18n="da_lancer">▶ Lancer les agents</button>
+            <label class="btn" for="da-fichier" data-i18n="da_importer">Importer</label>
+            <input type="file" id="da-fichier" accept=".txt,.md,.html,.htm,.json,.csv" hidden>
+            <button type="button" class="btn" id="da-annuler" data-i18n="da_annuler" disabled>↶ Annuler</button>
+          </div>
+        </div>
+        <div class="da-chat" id="da-chat">
+          <h3 id="da-chat-titre" data-i18n="da_chat_titre">Demander à DocAgent</h3>
+          <div class="da-chat-log" id="da-chat-log" aria-live="polite"></div>
+          <div class="da-chips" id="da-chips">
+            <button type="button" class="btn mini" data-i18n="da_chip1">Simplifie pour un enfant de 10 ans</button>
+            <button type="button" class="btn mini" data-i18n="da_chip2">Écris-le en FALC (facile à lire et à comprendre)</button>
+            <button type="button" class="btn mini" data-i18n="da_chip3">Quelles informations manquent ?</button>
+            <button type="button" class="btn mini" data-i18n="da_chip4">Rédige un cartel de 3 phrases</button>
+          </div>
+          <p class="da-chat-sel" id="da-chat-sel" hidden></p>
+          <form class="da-ligne" id="da-chat-form">
+            <input type="text" id="da-chat-entree" autocomplete="off" aria-labelledby="da-chat-titre">
+            <button type="submit" class="btn" data-i18n="da_envoyer">Envoyer</button>
+          </form>
         </div>
         <ol class="da-journal" id="da-journal" aria-live="polite"></ol>
         <div class="da-resultats" id="da-resultats"></div>
